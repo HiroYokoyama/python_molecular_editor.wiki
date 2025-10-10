@@ -24,17 +24,18 @@ This application is a tool for easily drawing molecular structures and visually 
 
 ### **2\. Keyboard Shortcuts**
 
-| Key | Action | Notes |  
-| 1/2/3 | Change bond order | Single/Double/Triple bond |  
-| W/D | Change to stereochemical bond | Wedge / Dash bond |  
-| Delete / Backspace | Delete item(s) | Deletes selected or hovered items |  
-| . | Toggle radical | 0 → 1 → 2 → 0 |  
-| \+/- | Increase/Decrease charge | Change formal charge |  
-| C, N, O, etc. | Change atom symbol | Applies to atom under cursor or selection |  
-| 4 | Place benzene ring | One-shot placement on atom/bond under cursor |  
-| Ctrl+J | Perform 2D optimization | |  
-| Ctrl+K | Perform 3D conversion | |  
-| Ctrl+L | Perform 3D optimization | |
+| Key | Action | Notes |
+| :--- | :--- | :--- |
+| `1`/`2`/`3` | Change bond order | Single/Double/Triple bond |
+| `W`/`D` | Change to stereochemical bond | Wedge / Dash bond |
+| `Delete` / `Backspace` | Delete item(s) | Deletes selected or hovered items |
+| `.` | Toggle radical | 0 → 1 → 2 → 0 |
+| `+`/`-` | Increase/Decrease charge | Change formal charge |
+| `C`, `N`, `O`, etc. | Change atom symbol | Applies to atom under cursor or selection |
+| `4` | Place benzene ring | One-shot placement on atom/bond under cursor |
+| `Ctrl+J` | Perform 2D optimization | |
+| `Ctrl+K` | Perform 3D conversion | |
+| `Ctrl+L` | Perform 3D optimization | |
 
 ### **3\. 2D Structure Optimization**
 
