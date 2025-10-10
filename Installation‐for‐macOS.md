@@ -52,7 +52,7 @@ With all the necessary dependencies in place, install moleditpy itself using pip
    If you want to install specific versions that are confirmed to be compatible, run this command:  
    ```shell
    pip install numpy==2.3.3 openbabel-wheel==3.1.1.22 PyQt6==6.9.1 QtPy==2.4.3 rdkit==2025.3.6 vtk==9.5.2 pyvista==0.46.3 pyvistaqt==0.11.3 moleditpy==1.2.6
-   ```shell
+   ```
 
 ## **Step 3: Launch moleditpy**
 
