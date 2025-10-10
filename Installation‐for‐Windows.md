@@ -48,17 +48,14 @@ With all the necessary dependencies in place, install moleditpy itself using pip
 
 1. Install moleditpy with pip  
    Run the following command in the activated conda environment.  
+```powershell
    pip install moleditpy
-
+```
    If you want to install specific versions that are confirmed to be compatible, run this command:  
 ```powershell
    pip install numpy==2.3.3 openbabel-wheel==3.1.1.22 PyQt6==6.9.1 QtPy==2.4.3 rdkit==2025.3.6 vtk==9.5.2 pyvista==0.46.3 pyvistaqt==0.11.3 moleditpy==1.2.6
 ```
-   
-   Otherwise,
-```powershell
-   pip install moleditpy
-```
+
 ## **Step 3: Launch moleditpy**
 
 Once the installation is complete, launch moleditpy as a GUI application. The initial launch may take some time.
