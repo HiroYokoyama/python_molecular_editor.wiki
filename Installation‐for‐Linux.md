@@ -26,7 +26,7 @@ To avoid this compilation issue, we strongly recommend using Python 3.11-3.13 fo
 1. Create and activate a virtual environment  
    Open a terminal and run the following commands to create and activate a new virtual environment named moleditpy.  
    ```shell
-   python3 \-m venv moleditpy  
+   python3 -m venv moleditpy  
    source moleditpy/bin/activate
    ```
 2. Install the package  
