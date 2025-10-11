@@ -61,6 +61,8 @@ This application is a tool for easily drawing molecular structures and visually 
 ### **Wiki Pages**
 
 * **Installation Guide**  
-  * [Install on Windows](./Installation‐for‐Windows)  
-  * [Install on macOS](./Installation‐for‐macOS)  
-  * [Install on Linux](./Installation‐for‐Linux)  
+  * [Install with Docker](./Installation-with-Docker)  
+
+  * [Install on Windows](./Installation-for-Windows)  
+  * [Install on macOS](./Installation-for-macOS)  
+  * [Install on Linux](./Installation-for-Linux)  
