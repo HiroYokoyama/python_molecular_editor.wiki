@@ -30,7 +30,7 @@ First, clone this repository to your local machine.
 
 ```bash
 git clone https://github.com/HiroYokoyama/python_molecular_editor_docker.git
-cd moleditpy-app
+cd python_molecular_editor_docker
 ```
 
 ### Step 2: Build the Docker Image
