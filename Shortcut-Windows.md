@@ -1,13 +1,13 @@
 # Windows Shortcut and File Association Guide
 
-This document explains how to associate files with a specific extension (**.pmeraw**) with a Python application (`moleditpy.exe`) so they can be opened by double-clicking, and how to set the icon to be used.
+This document explains how to associate files with a specific extension (**.pmeprj**) with a Python application (`moleditpy.exe`) so they can be opened by double-clicking, and how to set the icon to be used.
 
 ## 1. Target Executable and File Association
 
 | Item                 | Details                                                                              |
 | :------------------- | :----------------------------------------------------------------------------------- |
 | **Executable File** | `C:\Users\%USERNAME%\AppData\Local\Programs\Python\PythonXX\Scripts\moleditpy.exe` |
-| **File Extension** | **`.pmeraw`** |
+| **File Extension** | **`.pmeprj`** |
 
 > **Replacing Placeholders:**
 >
