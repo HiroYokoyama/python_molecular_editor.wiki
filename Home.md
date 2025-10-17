@@ -56,13 +56,17 @@ This application is a tool for easily drawing molecular structures and visually 
 * Save 2D structures in MOL format.  
 * Save 3D structures in MOL / XYZ formats. These formats are widely supported as inputs for many DFT calculation software packages.  
 * Supports importing from MOL/SDF files.  
-* Supports importing from a SMILES string.
+* Supports importing from a SMILES/InChI string.
+* Supports exporting 2D and 3D displays as PNG images.
+* Supports exporting to STL/OBJ files for 3D printing.
 
 ### **Wiki Pages**
 
 * **Installation Guide**  
-  * [Install with Docker](./Installation-with-Docker)  
+Please note that Linux users should use 'pip install moleditpy-linux' to resolve OpenBabel's compatibility issues. OpenBabel is disabled for this version.
 
+
+  * [Install with Docker](./Installation-with-Docker)  
   * [Install on Windows](./Installation-for-Windows)  
   * [Install on macOS](./Installation-for-macOS)  
   * [Install on Linux](./Installation-for-Linux)  
