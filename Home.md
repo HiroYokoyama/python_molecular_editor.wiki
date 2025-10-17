@@ -63,11 +63,14 @@ This application is a tool for easily drawing molecular structures and visually 
 ### **Wiki Pages**
 
 * **Installation Guide**  
-
   * [Install with Docker](./Installation-with-Docker)  
   * [Install on Windows](./Installation-for-Windows)  
   * [Install on macOS](./Installation-for-macOS)  
   * [Install on Linux](./Installation-for-Linux)  
+
+* **Creating shortcut icon**
+  * [Creating shortcut on Windows](./Shortcut-Windows)
+  * [Creating shortcut on MacOS](./Shortcut-Mac)
 
 
 Please note that Linux users must use `moleditpy-linux` to resolve OpenBabel's library conflicts issues. OpenBabel is disabled for this version.
