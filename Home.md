@@ -52,7 +52,7 @@ This application is a tool for easily drawing molecular structures and visually 
 
 ### **5\. File I/O**
 
-* **Project File (.pmeraw):** Allows you to completely save and load the editing state, including 2D drawing data, 3D structure, charges, radicals, and chiral label states.  
+* **Project File (.pmeprj):** Allows you to completely save and load the editing state, including 2D drawing data, 3D structure, charges, radicals, and chiral label states.  
 * Save 2D structures in MOL format.  
 * Save 3D structures in MOL / XYZ formats. These formats are widely supported as inputs for many DFT calculation software packages.  
 * Supports importing from MOL/SDF files.  
