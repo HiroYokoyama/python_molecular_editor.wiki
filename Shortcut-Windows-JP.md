@@ -1,13 +1,13 @@
 # Windows ショートカットとファイル関連付けガイド
 
-このドキュメントでは、特定のPythonアプリケーション（`moleditpy.exe`）に対し、特定の拡張子（**.pmeraw**）のファイルを関連付け、ダブルクリックで開けるようにする手順と、使用するアイコンについて説明します。
+このドキュメントでは、特定のPythonアプリケーション（`moleditpy.exe`）に対し、特定の拡張子（**.pmeprj**）のファイルを関連付け、ダブルクリックで開けるようにする手順と、使用するアイコンについて説明します。
 
 ## 1\. 実行ファイルと関連付けるファイル
 
 | 項目 | 詳細 |
 | :--- | :--- |
 | **実行ファイル** (Target Application) | `C:\Users\%USERNAME%\AppData\Local\Programs\Python\PythonXX\Scripts\moleditpy.exe` |
-| **関連付けたい拡張子** (File Extension) | **`.pmeraw`** |
+| **関連付けたい拡張子** (File Extension) | **`.pmeprj`** |
 
 > **プレースホルダーの置き換え:**
 >
