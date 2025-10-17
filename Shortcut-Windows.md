@@ -26,11 +26,11 @@ Specify the following icon file for file associations and shortcuts.
 
 ## 3. File Association Steps (Windows)
 
-To open **`.pmeraw`** files with `moleditpy.exe` by double-clicking, follow these steps to **associate the file type**.
+To open **`.pmeprj`** files with `moleditpy.exe` by double-clicking, follow these steps to **associate the file type**.
 
-### Step 1: Find any `.pmeraw` file
+### Step 1: Find any `.pmeprj` file
 
-In File Explorer, **right-click** a file with the extension you want to associate (e.g., `sample.pmeraw`).
+In File Explorer, **right-click** a file with the extension you want to associate (e.g., `sample.pmeprj`).
 
 ### Step 2: Change the Association
 
@@ -71,7 +71,7 @@ These are the steps to create an application shortcut and set its icon.
 
 ### Step 3: Name the Shortcut
 
-Give the shortcut a name (e.g., `moleditpy`) and click **"Finish"**.
+Give the shortcut a name (e.g., `MoleditPy`) and click **"Finish"**.
 
 ### Step 4: Change the Icon
 
@@ -120,7 +120,7 @@ Placing the shortcut here will make it appear in the Start Menu for all users on
 
 ### Step 3: Verify
 
-Click the Start button and check that the shortcut with the name you provided (e.g., `moleditpy`) has been added to the program list.
+Click the Start button and check that the shortcut with the name you provided (e.g., `MoleditPy`) has been added to the program list.
 
 -----
 
