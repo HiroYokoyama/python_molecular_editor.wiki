@@ -63,7 +63,7 @@ This application is a tool for easily drawing molecular structures and visually 
 ### **Wiki Pages**
 
 * **Installation Guide**  
-Please note that Linux users should use 'pip install moleditpy-linux' to resolve OpenBabel's compatibility issues. OpenBabel is disabled for this version.
+Please note that Linux users should use `pip install moleditpy-linux` to resolve OpenBabel's compatibility issues. OpenBabel is disabled for this version.
 
 
   * [Install with Docker](./Installation-with-Docker)  
