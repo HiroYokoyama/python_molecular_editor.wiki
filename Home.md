@@ -1,4 +1,4 @@
-# **MoleditPy — Python Molecular Editor**
+# **MoleditPy — A Python Molecular Editor**
 
 A cross-platform, simple, and intuitive molecular structure editor built in Python. It allows 2D molecular drawing and 3D structure visualization. It supports exporting structure files, and its interactive 3D editing capabilities allow for the intuitive creation of desired conformations, making it **ideal for preparing inputs for DFT calculation software**.
 
@@ -76,4 +76,8 @@ This application is a tool for easily drawing molecular structures and visually 
 
 * **Tips**
   * [3D conformational change](./Tips-for-3D-editing)
+
+* **User manual**
+  * [Manual EN](https://hiroyokoyama.github.io/python_molecular_editor/manual/manual)
+  * [Manual JP](https://hiroyokoyama.github.io/python_molecular_editor/manual/manual-JP)
 
