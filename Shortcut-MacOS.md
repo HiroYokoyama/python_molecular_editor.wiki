@@ -1,4 +1,4 @@
-# How to Create a .app from a Python CLI App on macOS using Automator (moleditpy)
+# macOS Shortcut Guide
 
 This guide explains how to make a Python app installed with `pip install moleditpy` runnable as a `.app` application on macOS and how to set a custom icon.
 
