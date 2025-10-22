@@ -1,4 +1,4 @@
-# macOSでPython CLIアプリをAutomator経由で.app化する方法（moleditpy）
+# macOS ショートカット作成ガイド
 
 この手順では、`pip install moleditpy` でインストールしたPythonアプリをmacOS上で`.app`アプリケーションとして使えるようにし、独自アイコンを設定します。
 
