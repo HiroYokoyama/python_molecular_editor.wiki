@@ -72,7 +72,7 @@ This application is a tool for easily drawing molecular structures and visually 
 
 * **Creating shortcut icon**
   * [Creating shortcut on Windows](./Shortcut-Windows)
-  * [Creating shortcut on MacOS](./Shortcut-MacOS)
+  * [Creating shortcut on macOS](./Shortcut-MacOS)
 
 * **Tips**
   * [3D conformational change](./Tips-for-3D-editing)
