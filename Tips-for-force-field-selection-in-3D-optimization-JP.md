@@ -12,7 +12,7 @@
 
 ---
 
-### 💊 MMFF (Merck Molecular Force Field)
+### MMFF (Merck Molecular Force Field)
 
 * **特徴**:
     * 製薬会社メルク（Merck）によって、**医薬品設計（ドラッグデザイン）**のために開発された力場です。
@@ -39,7 +39,7 @@
 
 ---
 
-### 🧪 UFF (Universal Force Field)
+### UFF (Universal Force Field)
 
 * **特徴**:
     * 「Universal（普遍的）」という名前の通り、**周期表のほぼ全ての元素に対応**していることが最大の強みです。
