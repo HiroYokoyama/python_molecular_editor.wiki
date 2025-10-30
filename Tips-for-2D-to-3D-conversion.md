@@ -15,7 +15,7 @@ MoleditPy supports multiple external libraries (backends) to generate 3D structu
 
 ---
 
-### 🧪 RDKit
+### RDKit
 
 RDKit is a powerful cheminformatics library for generating high-quality 3D coordinates.
 
@@ -26,7 +26,7 @@ RDKit is a powerful cheminformatics library for generating high-quality 3D coord
 
 ---
 
-### ⚡ Open Babel
+### Open Babel
 
 Open Babel is renowned for its high-speed chemical format conversion and structure generation.
 
@@ -42,7 +42,7 @@ Open Babel is renowned for its high-speed chemical format conversion and structu
 
 After generating a 3D structure algorithmically, or after modifying it manually, structural adjustments may be necessary.
 
-### 👐 Manual Adjustment (3D Drag)
+### Manual Adjustment (3D Drag)
 
 This feature allows the user to intuitively modify the 3D structure using mouse operations.
 
@@ -56,7 +56,7 @@ This feature allows the user to intuitively modify the 3D structure using mouse 
 
 ---
 
-### 💻 Re-optimization (Cleanup)
+### Re-optimization (Cleanup)
 
 This feature automatically corrects distorted structures (from manual dragging) or initial structures (from fast generation like Open Babel) into a chemically more plausible state.
 
