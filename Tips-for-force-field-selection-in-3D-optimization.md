@@ -12,7 +12,7 @@ For 3D structure "Re-optimization (Cleanup)," you must select a "Force Field" to
 
 ---
 
-### 💊 MMFF (Merck Molecular Force Field)
+### MMFF (Merck Molecular Force Field)
 
 * **Description**:
     * Developed by the Merck pharmaceutical company specifically for **drug design**.
@@ -39,7 +39,7 @@ For 3D structure "Re-optimization (Cleanup)," you must select a "Force Field" to
 
 ---
 
-### 🧪 UFF (Universal Force Field)
+### UFF (Universal Force Field)
 
 * **Description**:
     * As its "Universal" name implies, its greatest strength is its **coverage of nearly the entire periodic table**.
