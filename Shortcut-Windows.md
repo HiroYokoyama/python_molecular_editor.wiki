@@ -97,7 +97,7 @@ Enter one of the following paths into the File Explorer address bar and press En
 
 Placing the shortcut here will make it appear only in the Start Menu for the currently logged-in user.
 
-````
+```
 
 %APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs
 
