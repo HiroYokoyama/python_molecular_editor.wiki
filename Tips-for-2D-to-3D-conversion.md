@@ -12,6 +12,7 @@ MoleditPy supports multiple external libraries (backends) to generate 3D structu
 | :--- | :--- | :--- | :--- |
 | **RDKit** | Slower (esp. for strained molecules) | Relatively Accurate | Generates chemically plausible initial structures based on Distance Geometry. |
 | **Open Babel** | Very Fast | **Requires Re-adjustment** | Generates coordinates rapidly, but requires optimization with a force field. |
+| **Direct Method** | **Instantaneous** | **Depends on 2D Drawing** | Bypasses 3D embedding. Uses 2D (X,Y) coordinates directly. |
 
 ---
 
@@ -35,6 +36,21 @@ Open Babel is renowned for its high-speed chemical format conversion and structu
 * **Cons**:
     * The immediately generated 3D structure is not necessarily the most energetically stable conformation.
     * Therefore, **"re-adjustment" via structure optimization** (using a force field like MMFF94 or UFF) is essential afterward to obtain a more realistic structure.
+
+---
+
+### Direct Method (2D Coordinate Transfer)
+
+This method is not a generation algorithm; it directly transfers the 2D drawing coordinates into the 3D viewer.
+
+* **What it does**: This method **bypasses all 3D embedding algorithms**. It takes the (X, Y) coordinates from the 2D editor canvas, sets the Z-coordinate to 0 for all atoms, and adds hydrogens.
+* **Pros**:
+    * **Instantaneous** processing speed.
+    * Gives the user **total control** over the 3D layout by preserving the exact 2D drawing.
+* **Cons**:
+    * The resulting structure is "flat" (planar) and possesses **no inherent chemical or stereochemical realism** (e.g., tetrahedral carbons will be flat).
+* **Primary Use Cases**:
+    * This method is **extremely powerful for complex structures** where standard 2D-to-3D embedding algorithms often fail.
 
 ---
 
