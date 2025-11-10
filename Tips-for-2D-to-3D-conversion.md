@@ -12,7 +12,7 @@ MoleditPy supports multiple external libraries (backends) to generate 3D structu
 | :--- | :--- | :--- | :--- |
 | **RDKit** | Slower (esp. for strained molecules) | Relatively Accurate | Generates chemically plausible initial structures based on Distance Geometry. |
 | **Open Babel** | Very Fast | **Requires Re-adjustment** | Generates coordinates rapidly, but requires optimization with a force field. |
-| **Direct Method** | **Instantaneous** | **Depends on 2D Drawing** | Bypasses 3D embedding. Uses 2D (X,Y) coordinates directly. |
+| **Direct Method** | Instantaneous | Depends on 2D Drawing | Bypasses 3D embedding. Uses 2D (X,Y) coordinates directly. |
 
 ---
 
