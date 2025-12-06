@@ -70,6 +70,12 @@ This application is a tool for easily drawing molecular structures and visually 
 
   Please note that Linux users must use `moleditpy-linux` to resolve OpenBabel's library conflicts issues. OpenBabel is disabled for this version.
 
+  The following command will automatically install the correct `moleditpy` (for Win/Mac) or `moleditpy-linux` (for Linux) as a dependency.
+
+    ```bash
+    pip install moleditpy-installer
+    ```
+
   Initial launch may take time. This is often due to one-time setup processes, such as:
   1.  **Matplotlib building its font cache** (you may see a relevant message), and
   2.  **Python generating bytecode cache files (``.pyc``)** for large libraries (e.g., RDKit, OpenBabel, PyQt6) upon first import.
