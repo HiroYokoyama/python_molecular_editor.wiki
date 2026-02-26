@@ -91,7 +91,7 @@ This application is a tool for easily drawing molecular structures and visually 
   * [2D to 3D conversion](./Tips-for-2D-to-3D-conversion)
   * [Force field selection for 3D optimization](./Tips-for-force-field-selection-in-3D-optimization)
   * [3D conformational change](./Tips-for-3D-editing)
-  * [Tips for working with Dummy Atoms](./Tips-for-working-with-Dummy-Atoms)
+  * [Working with Dummy Atoms](./Tips-for-working-with-Dummy-Atoms)
 
 * **User manual**
   * [Manual EN](https://hiroyokoyama.github.io/python_molecular_editor/manual/manual)
