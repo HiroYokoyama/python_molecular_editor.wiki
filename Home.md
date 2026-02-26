@@ -6,6 +6,43 @@ Author: HiroYokoyama
 License: GPL-3.0  
 Repository: https://github.com/HiroYokoyama/python_molecular_editor
 
+## **Wiki Pages**
+
+* **Installation Guide**  
+  * [Install with Docker](./Installation-with-Docker)  
+  * [Install on Windows](./Installation-for-Windows)  
+  * [Install on macOS](./Installation-for-macOS)  
+  * [Install on Linux](./Installation-for-Linux)  
+
+  Please note that Linux users must use `moleditpy-linux` to resolve OpenBabel's library conflicts issues. OpenBabel is disabled for this version.
+
+  The following command will automatically install the correct `moleditpy` (for Win/Mac) or `moleditpy-linux` (for Linux) as a dependency.
+
+    ```bash
+    pip install moleditpy-installer
+    ```
+
+  Initial launch may take time. This is often due to one-time setup processes, such as:
+  1.  **Matplotlib building its font cache** (you may see a relevant message), and
+  2.  **Python generating bytecode cache files (``.pyc``)** for large libraries (e.g., RDKit, OpenBabel, PyQt6) upon first import.
+
+  This delay should only occur on the very first run.
+
+* **Creating shortcut icon**
+  * [Creating shortcut on Windows](./Shortcut-Windows)
+  * [Creating shortcut on macOS](./Shortcut-MacOS)
+  * [Creating shortcut on Linux](./Shortcut-Linux)
+
+* **Tips**
+  * [2D to 3D conversion](./Tips-for-2D-to-3D-conversion)
+  * [Force field selection for 3D optimization](./Tips-for-force-field-selection-in-3D-optimization)
+  * [3D conformational change](./Tips-for-3D-editing)
+  * [Working with Dummy Atoms](./Tips-for-working-with-Dummy-Atoms)
+
+* **User manual**
+  * [Manual EN](https://hiroyokoyama.github.io/python_molecular_editor/manual/manual)
+  * [Manual JP](https://hiroyokoyama.github.io/python_molecular_editor/manual/manual-JP)
+
 ## **Overview**
 
 This application is a tool for easily drawing molecular structures and visually inspecting their three-dimensional shapes. It combines a modern GUI by **PyQt6**, powerful chemical calculations by **RDKit**, and high-performance 3D rendering by **PyVista**.
@@ -60,40 +97,5 @@ This application is a tool for easily drawing molecular structures and visually 
 * Supports exporting 2D and 3D displays as PNG images.
 * Supports exporting to STL/OBJ files for 3D printing.
 
-### **Wiki Pages**
 
-* **Installation Guide**  
-  * [Install with Docker](./Installation-with-Docker)  
-  * [Install on Windows](./Installation-for-Windows)  
-  * [Install on macOS](./Installation-for-macOS)  
-  * [Install on Linux](./Installation-for-Linux)  
-
-  Please note that Linux users must use `moleditpy-linux` to resolve OpenBabel's library conflicts issues. OpenBabel is disabled for this version.
-
-  The following command will automatically install the correct `moleditpy` (for Win/Mac) or `moleditpy-linux` (for Linux) as a dependency.
-
-    ```bash
-    pip install moleditpy-installer
-    ```
-
-  Initial launch may take time. This is often due to one-time setup processes, such as:
-  1.  **Matplotlib building its font cache** (you may see a relevant message), and
-  2.  **Python generating bytecode cache files (``.pyc``)** for large libraries (e.g., RDKit, OpenBabel, PyQt6) upon first import.
-
-  This delay should only occur on the very first run.
-
-* **Creating shortcut icon**
-  * [Creating shortcut on Windows](./Shortcut-Windows)
-  * [Creating shortcut on macOS](./Shortcut-MacOS)
-  * [Creating shortcut on Linux](./Shortcut-Linux)
-
-* **Tips**
-  * [2D to 3D conversion](./Tips-for-2D-to-3D-conversion)
-  * [Force field selection for 3D optimization](./Tips-for-force-field-selection-in-3D-optimization)
-  * [3D conformational change](./Tips-for-3D-editing)
-  * [Working with Dummy Atoms](./Tips-for-working-with-Dummy-Atoms)
-
-* **User manual**
-  * [Manual EN](https://hiroyokoyama.github.io/python_molecular_editor/manual/manual)
-  * [Manual JP](https://hiroyokoyama.github.io/python_molecular_editor/manual/manual-JP)
 
