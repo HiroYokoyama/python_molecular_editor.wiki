@@ -7,20 +7,6 @@ This installation method uses a version of moleditpy with OpenBabel disabled to 
 * Python 3.x is installed.  
 * pip and venv are available.
 
-### **⚠️ Notice Regarding Python 3.14 Installation Issues**
-
-Users attempting to install this project with Python 3.14 may encounter installation failures.
-
-#### **The Reason**
-
-The issue stems from a specific dependency conflict. A package this project depends on requires an older version of NumPy (e.g., numpy\<2.0). However, no pre-compiled binary packages (wheels) are available for these older NumPy versions on Python 3.14.
-
-Consequently, pip attempts to build this older NumPy from source, which will fail on most standard user environments.
-
-#### **Recommendation**
-
-To avoid this compilation issue, we strongly recommend using Python 3.11-3.13 for this project.
-
 ## **Installation Steps**
 
 1. Create and activate a virtual environment  
