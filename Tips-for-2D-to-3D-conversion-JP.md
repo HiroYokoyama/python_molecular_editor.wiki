@@ -14,6 +14,10 @@ MoleditPyは、3D構造を生成するために複数の外部ライブラリ（
 | **Open Babel** | 非常に速い | **再調整が必要** | 座標を迅速に生成するが、力場による最適化が必要。 |
 | **Direct** | 瞬時 | 2D描画に依存 | 3D埋め込みをバイパス。2D（X,Y）座標を直接使用する。 |
 
+これらはメニューの `Settings` \> `3D Conversion` から切り替えます（[ユーザーマニュアル](./User-Manual-JP#51-2d-から-3d-への変換)にも記載があります）。デフォルトは **Fallback** モードで、RDKit → Open Babel（利用可能な場合）→ Direct の順に自動で試行します。迷ったときはこのままで問題ありませんが、分子の性質が分かっている場合は明示的に選んだ方が良い結果になることがあります（例：大きく歪んだ環系はまず Open Babel で生成してから再最適化する方が速いことが多い、埋め込みが繰り返し失敗する構造には Direct が有効）。
+
+> **Linux での注意:** `moleditpy-linux` パッケージはライブラリ競合によるセグメンテーション違反を避けるため、Open Babel を無効化した状態で配布されています（[Installation for Linux](./Installation-for-Linux) 参照）。Linux では `Settings` \> `3D Conversion` の Open Babel 関連の項目は無効化され、RDKit と Direct のみが利用できます。
+
 ---
 
 ### RDKit

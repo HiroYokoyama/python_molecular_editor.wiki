@@ -24,3 +24,19 @@ In contrast, terminal atoms, such as hydrogens or carbons in a methyl group, are
   - → In this case, the optimization will almost certainly force the structure back into its original, more stable chair conformation.
 
 **As a general rule, remember to "move the leaves of the tree, not the trunk."** This principle will help you succeed with conformation changes in a wide variety of molecules.
+
+## A More Reliable Alternative: Constrained Optimization
+
+If dragging a terminal atom still doesn't produce a stable result (e.g. the ring keeps relaxing back, or the conformation you want is a higher-energy state that the optimizer actively avoids), use **`3D Edit` \> `Constrained Optimization...`** instead of the plain `Optimize 3D` button.
+
+1.  Open the dialog and select the atoms defining the geometry you want to hold (2 atoms for a distance, 3 for an angle, 4 for a dihedral).
+2.  Click **Add Constraint** to lock in that value.
+3.  Run **Optimize** — the force field will relax every other degree of freedom while keeping your chosen distances/angles/dihedrals fixed.
+
+This lets you *force* a specific dihedral angle (e.g. to hold a ring in boat form, or set a torsion for a rotamer scan) instead of relying on the optimizer landing there by chance. See [5.8. Constrained Optimization](./User-Manual#58-constrained-optimization) in the User Manual for the full dialog reference.
+
+## Other Relevant 3D Editing Tools
+
+  * **`3D Edit` \> `Move Selected Atoms...` / `Move Group...`**: useful for moving/rotating a whole fragment (e.g. a substituent) into place before optimizing, rather than dragging individual atoms one at a time. `Move Group` in particular lets you left-drag a connected fragment (translate) or right-drag it (rotate about its own center of mass), which is often a gentler way to seed a new conformation than single-atom dragging.
+  * **Real-time 3D Drag setting** (`Settings` \> `Settings...` \> Scene tab): with this on (the default for molecules ≤ 300 atoms), the structure redraws continuously as you drag, which makes it easier to see when you've pulled an atom far enough into a new energy well. For very large structures this is automatically disabled (updates apply only on mouse release) since per-frame redraws would be slower than the drag itself.
+  * **Alt key**: hold `Alt` in the 3D view to temporarily enter 3D Drag mode without toggling the toolbar button — handy for a quick one-off nudge.
