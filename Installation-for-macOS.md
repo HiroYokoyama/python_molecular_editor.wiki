@@ -1,6 +1,61 @@
 # **Installation Guide for macOS**
 
-This document provides instructions for installing the GUI software moleditpy in a stable execution environment using the package manager Conda.
+MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15"`). On Python 3.9 specifically, PyQt6 is pinned to `<6.10` (all other supported versions use `<6.12`); pip resolves this automatically.
+
+There are two supported ways to install MoleditPy on macOS:
+
+* **Recommended: `moleditpy-installer`** — installs the `moleditpy` package for you and creates a `MoleditPy.app` launcher (in `~/Applications` or `/Applications`) plus the `.pmeprj` file association. See [Method A](#method-a-moleditpy-installer-recommended) below.
+* **Conda-based install** — a manually managed environment. See [Method B](#method-b-conda-environment).
+
+-----
+
+## **Method A: moleditpy-installer (Recommended)**
+
+1.  **Install the Python package**
+
+    ```bash
+    pip install moleditpy-installer
+    ```
+
+    This automatically installs the `moleditpy` package as a dependency.
+
+2.  **Run the installer**
+
+    ```bash
+    moleditpy-installer
+    ```
+
+    In an interactive terminal this opens a TUI where you pick the components (Desktop shortcut, `.pmeprj` file association) and scope (per-user `~/Applications` or system-wide `/Applications`), then press **Install**. For scripted use: `moleditpy-installer --no-tui` (defaults), `moleditpy-installer --desktop` (also add a Desktop copy), or `sudo moleditpy-installer --system` (system-wide).
+
+    The generated `MoleditPy.app` pairs the `moleditpy` script with the Python interpreter of its own environment (detected from the adjacent interpreter or the script's shebang), and is ad-hoc code-signed after configuration — required for the app to launch on Apple Silicon. MoleditPy always opens inside a **Terminal window** so Python output and errors stay visible; the first launch shows a one-time macOS consent prompt ("MoleditPy wants access to control Terminal") — click OK.
+
+3.  **Launch**
+
+    Double-click `MoleditPy.app` in Applications, or from the terminal:
+
+    ```bash
+    moleditpy
+    ```
+
+4.  **Upgrade**
+
+    ```bash
+    pip install --upgrade moleditpy moleditpy-installer
+    moleditpy-installer          # re-run to refresh the app bundle/signature if needed
+    ```
+
+5.  **Uninstall**
+
+    ```bash
+    moleditpy-installer --uninstall
+    pip uninstall moleditpy
+    ```
+
+See the [moleditpy-installer README](https://github.com/HiroYokoyama/python_molecular_editor_installer) for the full option list, or **[Shortcut (macOS)](./Shortcut-MacOS)** to build the `.app` launcher manually with Automator.
+
+-----
+
+## **Method B: Conda Environment**
 
 This procedure is designed to ensure library compatibility, which can often be an issue with GUI applications.
 
@@ -8,7 +63,7 @@ This procedure is designed to ensure library compatibility, which can often be a
 
 * Anaconda or Miniconda must be installed on your Mac.
 
-## **Step 1: Create and Activate a New Conda Environment**
+### **Step 1: Create and Activate a New Conda Environment**
 
 First, create a clean virtual environment dedicated to moleditpy.
 
@@ -26,7 +81,7 @@ First, create a clean virtual environment dedicated to moleditpy.
    ```
    Confirm that the terminal prompt now starts with (moleditpy-env).
 
-## **Step 2: Install moleditpy**
+### **Step 2: Install moleditpy**
 
 With all the necessary dependencies in place, install moleditpy itself using pip.
 
@@ -40,7 +95,7 @@ With all the necessary dependencies in place, install moleditpy itself using pip
    pip install numpy==2.3.3 openbabel-wheel==3.1.1.22 PyQt6==6.9.1 QtPy==2.4.3 rdkit==2025.3.6 vtk==9.5.2 pyvista==0.46.3 pyvistaqt==0.11.3 moleditpy
    ```
 
-## **Step 3: Launch moleditpy**
+### **Step 3: Launch moleditpy**
 
 Once the installation is complete, launch moleditpy as a GUI application.
 
@@ -50,4 +105,18 @@ Once the installation is complete, launch moleditpy as a GUI application.
    moleditpy
    ```
 
-   If the moleditpy GUI window appears, the environment setup is successful.
+   If the moleditpy GUI window appears, the environment setup is successful. Confirm the installed version with `moleditpy --version`.
+
+### **Upgrading and Uninstalling (Conda method)**
+
+```shell
+conda activate moleditpy-env
+pip install --upgrade moleditpy
+```
+
+To remove the environment entirely:
+
+```shell
+conda deactivate
+conda env remove -n moleditpy-env
+```
