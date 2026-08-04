@@ -1,6 +1,6 @@
 # Troubleshooting Launch Issues on Raspberry Pi
 
-This guide addresses issues where `moleditpy` crashes immediately upon launch or fails to display the window when running on Raspberry Pi (Raspberry Pi OS).
+This guide addresses issues where `moleditpy` crashes immediately upon launch or fails to display the window when running on Raspberry Pi (Raspberry Pi OS). It assumes you installed via **[Installation for Linux](./Installation-for-Linux)** (the `moleditpy-linux` package). As of this writing, the workarounds below still need to be applied manually — the app does not yet auto-detect Raspberry Pi's GPU/driver and apply them itself.
 
 ## Symptoms
 
