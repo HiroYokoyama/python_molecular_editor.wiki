@@ -8,5 +8,5 @@ However, you can still visualize and process dummy atoms by using the XYZ Editor
  * Adjust position: Use the built-in "3D Edit" feature to interactively fine-tune the coordinates of the dummy atom in the 3D viewer.
 
 ## Requirements
- * MoleditPy: Version 2 or higher is required to run the plugin functions.
- * Plugin Download: You can find and install the XYZ Editor plugin from the [MoleditPy Plugins Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?q=XYZ+Editor).
+ * MoleditPy: the XYZ Editor plugin declares `PLUGIN_SUPPORTED_MOLEDITPY_VERSION = ">=4.0.0, <5.0.0"`, so any MoleditPy 4.x release works (the current release is 4.5.1).
+ * Plugin Download: You can find and install the XYZ Editor plugin from the [MoleditPy Plugins Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?q=XYZ+Editor), or see it listed on **[Official Plugins](./Official-Plugins)**. Installation itself works the same way as any other plugin — see **[Using Plugins](./Using-Plugins)**.

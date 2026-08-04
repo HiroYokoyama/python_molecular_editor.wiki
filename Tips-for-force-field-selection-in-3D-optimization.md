@@ -48,4 +48,21 @@ For 3D structure "Re-optimization (Cleanup)," you must select a "Force Field" to
     * Often the only choice for optimizing structures that MMFF does not support, such as **metal complexes**, **inorganic compounds**, and **organometallics**.
 * **Cons**:
     * Because the parameters are general, its accuracy for common organic molecules (especially conformational energy differences) is generally lower than that of the highly-tuned MMFF.
-    
+
+---
+
+### Where to Choose the Force Field
+
+The force field/backend selectors live in `Settings` \> `3D Optimization Settings` (sets the default for the **Optimize 3D** button and `Ctrl+L`), and in `3D Edit` \> `Constrained Optimization...` (per-run "Force Field" dropdown, defaulting to the Settings value). **Right-click** the **Optimize 3D** button for a one-off run with a different method without changing your default. See [5.2. 3D Structure Optimization](./User-Manual#52-3d-structure-optimization) in the User Manual.
+
+### Backends and Their Force Fields
+
+| Backend | Available Force Fields |
+| :--- | :--- |
+| **RDKit** (always available) | MMFF94s (default), MMFF94, UFF |
+| **Open Babel** (optional dependency) | MMFF94s, MMFF94, UFF, **GAFF** (General Amber Force Field), **Ghemical** |
+| **Plugins** | Some installed plugins register their own optimizers, which then appear alongside the built-in force fields in both menus above. |
+
+> **Linux note:** the `moleditpy-linux` package ships with Open Babel disabled (see [Installation for Linux](./Installation-for-Linux)), so on Linux only the RDKit force fields (MMFF94s/MMFF94/UFF) — and any plugin-provided optimizers — are available; GAFF and Ghemical require Open Babel and won't appear.
+
+If MMFF94/MMFF94s setup fails because the molecule contains an element the parameterization doesn't cover (most transition metals), MoleditPy automatically falls back to UFF rather than crashing — you'll typically want to just switch to UFF yourself for such molecules going forward.
