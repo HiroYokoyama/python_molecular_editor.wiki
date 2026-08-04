@@ -1,5 +1,7 @@
 # Linux でのショートカット作成とファイル関連付けガイド
 
+> **ヒント:** `moleditpy-installer` v3.0 以降では、`moleditpy-installer` を実行するだけで、アプリケーションメニューへの `.desktop` エントリ作成、任意のデスクトップショートカット（`--desktop`）、専用アイコン付きの `.pmeprj` MIME タイプ登録（ユーザー単位は `~/.local/share/applications`、システム全体は `sudo moleditpy-installer --system`）までを自動で行えます。詳しくは **[Installation for Linux](./Installation-for-Linux)** を参照してください。以下の手順は `.desktop` ファイルを手動で作成する場合のためのものです。
+
 ## 1\. `.desktop` エントリーファイル (moleditpy.desktop) の作成
 
 まず、アプリケーションランチャーの定義ファイル（`.desktop` ファイル）を作成します。テキストエディタを開き、以下の内容を `moleditpy.desktop` という名前で保存します。

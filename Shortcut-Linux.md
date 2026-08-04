@@ -1,5 +1,7 @@
 # Guide to Creating Shortcuts and File Associations on Linux
 
+> **Tip:** As of `moleditpy-installer` v3.0, running `moleditpy-installer` does all of the following automatically — an application-menu `.desktop` entry, optional Desktop shortcut (`--desktop`), and a `.pmeprj` MIME type registration with its own file icon (per-user via `~/.local/share/applications`, or system-wide with `sudo moleditpy-installer --system`). See **[Installation for Linux](./Installation-for-Linux)**. The manual steps below are for building the `.desktop` file by hand.
+
 ## 1\. Creating the .desktop Entry File (moleditpy.desktop)
 
 First, create the application launcher's definition file (.desktop file). Open a text editor and save the following content as `moleditpy.desktop`.
