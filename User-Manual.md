@@ -1,59 +1,63 @@
-# MoleditPy User Manual
+# MoleditPy user manual
 
-## Table of Contents
+This is the complete reference for MoleditPy's features, mirroring the structure of the published manual in the main app repository (`manual/manual.md`). It is for anyone using the application, from first launch through advanced 3D editing.
+
+## Table of contents
 
 - [1. Introduction](#1-introduction)
-- [2. Installation and Launch](#2-installation-and-launch)
-- [3. Screen Layout](#3-screen-layout)
-- [4. Basic Operations (2D Edit View)](#4-basic-operations-2d-edit-view)
-  - [4.1. Selecting a Drawing Mode](#41-selecting-a-drawing-mode)
-  - [4.2. Atom and Bond Operations](#42-atom-and-bond-operations)
-  - [4.3. Using Templates](#43-using-templates)
-  - [4.4. Undo/Redo](#44-undoredo)
-  - [4.5. Copy/Cut/Paste](#45-copycutpaste)
-  - [4.6. Other Edit/View Functions](#46-other-editview-functions)
-- [5. 3D Functions](#5-3d-functions)
-  - [5.1. 2D to 3D Conversion](#51-2d-to-3d-conversion)
-  - [5.2. 3D Structure Optimization](#52-3d-structure-optimization)
-  - [5.3. Changing 3D Display Style](#53-changing-3d-display-style)
-  - [5.4. 3D View Operations](#54-3d-view-operations)
-  - [5.5. 3D Measurement Function ("3D Select" Mode)](#55-3d-measurement-function-3d-select-mode)
-  - [5.6. 3D Editing Function ("3D Drag" Mode / Alt Key)](#56-3d-editing-function-3d-drag-mode--alt-key)
-  - [5.7. Other 3D Editing Functions (Menu `3D Edit`)](#57-other-3d-editing-functions-menu-3d-edit)
-  - [5.8. Constrained Optimization](#58-constrained-optimization)
-  - [5.9. Displaying Atom Information](#59-displaying-atom-information)
-- [6. File Operations](#6-file-operations)
-  - [6.1. Project Files (.pmeprj)](#61-project-files-pmeprj)
+- [2. Installation and launch](#2-installation-and-launch)
+- [3. Screen layout](#3-screen-layout)
+- [4. Basic operations (2D edit view)](#4-basic-operations-2d-edit-view)
+  - [4.1. Selecting a drawing mode](#41-selecting-a-drawing-mode)
+  - [4.2. Atom and bond operations](#42-atom-and-bond-operations)
+  - [4.3. Using templates](#43-using-templates)
+  - [4.4. Undo/redo](#44-undoredo)
+  - [4.5. Copy/cut/paste](#45-copycutpaste)
+  - [4.6. Other edit/view functions](#46-other-editview-functions)
+- [5. 3D functions](#5-3d-functions)
+  - [5.1. 2D to 3D conversion](#51-2d-to-3d-conversion)
+  - [5.2. 3D structure optimization](#52-3d-structure-optimization)
+  - [5.3. Changing 3D display style](#53-changing-3d-display-style)
+  - [5.4. 3D view operations](#54-3d-view-operations)
+  - [5.5. 3D measurement function ("3D Select" mode)](#55-3d-measurement-function-3d-select-mode)
+  - [5.6. 3D editing function ("3D Drag" mode / Alt key)](#56-3d-editing-function-3d-drag-mode--alt-key)
+  - [5.7. Other 3D editing functions (menu 3D Edit)](#57-other-3d-editing-functions-menu-3d-edit)
+  - [5.8. Constrained optimization](#58-constrained-optimization)
+  - [5.9. Displaying atom information](#59-displaying-atom-information)
+- [6. File operations](#6-file-operations)
+  - [6.1. Project files (.pmeprj)](#61-project-files-pmeprj)
   - [6.2. Import](#62-import)
   - [6.3. Export](#63-export)
-- [7. Molecular Analysis](#7-molecular-analysis)
+- [7. Molecular analysis](#7-molecular-analysis)
 - [8. Settings](#8-settings)
-- [9. Menu Reference](#9-menu-reference)
-- [10. Plugin System](#10-plugin-system)
-- [11. Keyboard Shortcuts](#11-keyboard-shortcuts)
-- [12. Version / License](#12-version--license)
+- [9. Plugin system](#9-plugin-system)
+  - [9.1. Plugin management](#91-plugin-management)
+  - [9.2. Installing plugins](#92-installing-plugins)
+  - [9.3. Finding plugins](#93-finding-plugins)
+- [10. Keyboard shortcuts](#10-keyboard-shortcuts)
+- [11. Version / license](#11-version--license)
 
-## 1\. Introduction
+## 1. Introduction
 
-MoleditPy is a molecular editing software developed in Python. Through an intuitive interface, it allows for the drawing and editing of molecular structures in 2D, as well as the generation, display, and editing of 3D structures.
+MoleditPy is a molecular editing application written in Python. Through an intuitive interface, it lets you draw and edit molecular structures in 2D, and generate, display, and edit 3D structures.
 
-**Main Features:**
+**Main features:**
 
-  * **2D Molecular Editing:** Add, delete, or modify atoms and bonds; create structures using templates. Also supports user templates, allowing users to save and use their own specified structures.
-  * **3D Structure Generation:** Generate 3D coordinates from 2D structures and perform structure optimization using RDKit or Open Babel (optional).
-  * **3D Molecular Display:** Display 3D molecules in multiple styles, including Ball & Stick, CPK (Space-filling), Wireframe, and Stick.
-  * **File Operations:** Save and load projects in a proprietary format (.pmeprj). Supports import and export of standard chemical file formats (MOL, SDF, XYZ) and SMILES, InChI strings. Exported files can be used for DFT calculations. Also supports exporting as images (PNG/SVG) or 3D models (STL, OBJ) for 3D printing. See **[File Formats and Import/Export](./File-Formats-and-Import-Export)** for the full format reference.
-  * **Molecular Analysis:** Display basic molecular properties such as SMILES, InChI, Molecular Formula, Molecular Weight, LogP, and TPSA.
-  * **3D Measurement:** Measure distances between atoms, angles between three atoms, and dihedral angles between four atoms in the 3D view.
-  * **3D Editing:** Translate the entire molecule, planarize selected atoms, align to specific axes, adjust bond lengths, angles, and dihedral angles, and create mirror images.
-  * **Customization:** Configure 2D and 3D display settings such as background color, lighting, and detailed display styles.
-  * **Plugin System:** Extend functionality with Python scripts. Place custom scripts in `~/.moleditpy/plugins` to add new features to the "Plugin" menu — see **[Using Plugins](./Using-Plugins)** and **[Official Plugins](./Official-Plugins)**.
+- **2D molecular editing** — add, delete, or modify atoms and bonds; create structures using templates, including your own saved user templates.
+- **3D structure generation** — generate 3D coordinates from 2D structures and optimize them using RDKit or Open Babel (optional).
+- **3D molecular display** — Ball & Stick, CPK (space-filling), Wireframe, and Stick styles.
+- **File operations** — save and load projects in a proprietary format (`.pmeprj`). Import/export standard chemical file formats (MOL, SDF, XYZ) and SMILES/InChI strings, suitable as input for DFT calculation software. Export as images (PNG/SVG) or 3D models (STL, OBJ) for 3D printing. See [File Formats and Import/Export](./File-Formats-and-Import-Export) for the full reference.
+- **Molecular analysis** — SMILES, InChI, molecular formula, molecular weight, LogP, TPSA, and more.
+- **3D measurement** — distances, angles, and dihedral angles in the 3D view.
+- **3D editing** — translate the whole molecule, planarize selected atoms, align to specific axes, adjust bond lengths/angles/dihedral angles, and create mirror images.
+- **Customization** — 2D and 3D display settings such as background color, lighting, and display styles.
+- **Plugin system** — extend functionality with Python scripts placed in `~/.moleditpy/plugins`, added to the **Plugin** menu. See [Using Plugins](./Using-Plugins).
 
------
+![MoleditPy main window](https://raw.githubusercontent.com/HiroYokoyama/python_molecular_editor/main/manual/img/main.png)
 
-## 2\. Installation and Launch
+## 2. Installation and launch
 
-The recommended way to install MoleditPy on any OS is via `moleditpy-installer`, which installs the correct package for your platform and can set up a desktop/menu shortcut and the `.pmeprj` file association:
+The recommended way to install MoleditPy on any OS is via `moleditpy-installer`, which installs the correct package for your platform (`moleditpy` on Windows/macOS, `moleditpy-linux` on Linux) and can set up a desktop/menu shortcut and the `.pmeprj` file association:
 
 ```bash
 pip install moleditpy-installer
@@ -62,10 +66,10 @@ moleditpy-installer
 
 See the per-OS guides for full details and alternatives (Conda-based install, Docker):
 
-  * **[Installation for Windows](./Installation-for-Windows)**
-  * **[Installation for macOS](./Installation-for-macOS)**
-  * **[Installation for Linux](./Installation-for-Linux)** (uses the dedicated `moleditpy-linux` package)
-  * **[Installation with Docker](./Installation-with-Docker)**
+- [Installation for Windows](./Installation-for-Windows)
+- [Installation for macOS](./Installation-for-macOS)
+- [Installation for Linux](./Installation-for-Linux) (uses the dedicated `moleditpy-linux` package)
+- [Installation with Docker](./Installation-with-Docker)
 
 **Launch:**
 
@@ -73,316 +77,261 @@ See the per-OS guides for full details and alternatives (Conda-based install, Do
 moleditpy
 ```
 
-**(Note: The first launch may take some time while libraries like RDKit are initialized.)**
+The first launch may take some time while libraries like RDKit are initialized; see [Troubleshooting Common Issues](./Troubleshooting-Common-Issues#first-launch-is-slow).
 
-For all command-line flags (`--safe`, `--install-plugin`, `--version`, opening a file at startup, etc.), see **[Command-Line Options](./Command-Line-Options)**.
+**Command-line options:**
 
------
+| Option | Description |
+| --- | --- |
+| `moleditpy [file]` | Open the specified file on startup |
+| `moleditpy --version` | Print the version number and exit |
+| `moleditpy --safe` | Start in safe mode: all plugins are skipped on launch. Use this if a plugin is causing a crash or preventing startup |
+| `moleditpy --install-plugin PATH` | Install a plugin from a `.py`, `.zip`, or folder in headless mode (requires manual confirmation) |
 
-## 3\. Screen Layout
+See [Command-Line Options](./Command-Line-Options) for the complete reference, including environment variables.
+
+## 3. Screen layout
 
 The MoleditPy main window is primarily composed of the following elements:
 
-1.  **Menu Bar:** Contains functions for file operations, editing, viewing, analysis, 3D editing, plugins, settings, and help.
-2.  **Main Toolbar:** Provides basic tools for selecting atom/bond drawing modes, setting charges/radicals, and changing 3D display styles.
-3.  **Template Toolbar:** Contains buttons for selecting templates such as ring structures.
-4.  **2D Edit View:** The main canvas for drawing and editing molecular structures. You can add and edit atoms and bonds using mouse operations.
-5.  **3D View:** Displays the 3D structure of the generated or loaded molecule. You can rotate, zoom, and pan with the mouse. 3D measurement and editing are also performed in this view.
-6.  **Splitter:** The boundary line between the 2D view and the 3D view. You can drag it to resize the display area of each view. You can also quickly switch split ratios via `View` \> `Panel Layout` (or Ctrl+1, 2, 3), or hide the 2D panel entirely with Ctrl+H.
-7.  **Status Bar:** Displays the current operating mode, messages, and the molecular formula/atom count being calculated.
+1. **Menu bar** — file operations, editing, viewing, analysis, 3D editing, plugins, settings, and help.
+2. **Main toolbar** — atom/bond drawing modes, charge/radical buttons, 3D display style selector.
+3. **Template toolbar** — buttons for selecting templates such as ring structures.
+4. **2D edit view** — the main canvas for drawing and editing molecular structures with the mouse.
+5. **3D view** — displays the 3D structure of the generated or loaded molecule; rotate/zoom/pan with the mouse. 3D measurement and editing are also performed here.
+6. **Splitter** — the boundary between the 2D and 3D views. Drag it to resize either view, or use **View > Panel Layout** (`Ctrl+1`/`2`/`3`) to switch preset ratios, or `Ctrl+H` to hide the 2D panel entirely.
+7. **Status bar** — current operating mode, messages, and the molecular formula/atom count.
 
------
+## 4. Basic operations (2D edit view)
 
-## 4\. Basic Operations (2D Edit View)
+In the 2D edit view, you create and edit molecular structures using the mouse, toolbar, and keyboard shortcuts.
 
-In the 2D Edit View, you create and edit molecular structures using the mouse, toolbar, and keyboard shortcuts.
-
-### 4.1. Selecting a Drawing Mode
+### 4.1. Selecting a drawing mode
 
 Select a drawing mode by clicking a button on the main toolbar or pressing the corresponding keyboard shortcut.
 
-  * **Select (Space):** Mode for selecting and moving atoms or bonds.
-  * **Atom buttons (C, H, N, O, etc.):** Mode for adding the corresponding element's atom. Click to place an atom; drag to add an atom and a bond.
-  * **Bond buttons (Single bond, Double bond, etc.):** Mode for adding or changing the corresponding type of bond. Drag between atoms to create a bond; click an existing bond to change its type.
-  * **Charge buttons (+/-):** Mode for increasing or decreasing the charge on an atom by clicking it. Right-click to reset the charge to 0.
-  * **Radical button (Radical):** Mode for toggling the number of radical electrons on an atom (0 -\> 1 -\> 2 -\> 0) by clicking it. Right-click to reset to 0.
-  * **Template buttons (Benzene ring, etc.):** Mode for adding a template structure by clicking on the canvas. It can also snap to and merge with existing atoms or bonds.
+- **Select** (`Space`) — select and move atoms or bonds.
+- **Atom buttons** (`C`, `H`, `N`, `O`, etc.) — add the corresponding element. Click to place an atom; drag to add an atom and a bond.
+- **Bond buttons** (single bond, double bond, etc.) — add or change a bond type. Drag between atoms to create a bond; click an existing bond to change its type.
+- **Charge buttons** (`+`/`-`) — increase or decrease the charge on an atom by clicking it; right-click to reset to 0.
+- **Radical button** — toggle the number of radical electrons on an atom (0 → 1 → 2 → 0) by clicking it; right-click to reset to 0.
+- **Template buttons** (benzene ring, etc.) — add a template structure by clicking the canvas; can snap to and merge with existing atoms or bonds.
 
-### 4.2. Atom and Bond Operations
+### 4.2. Atom and bond operations
 
-  * **Adding an Atom:**
-    1.  Select the desired element button from the toolbar (e.g., 'C').
-    2.  Click anywhere on the canvas to place an atom of that element.
-  * **Adding a Bond:**
-    1.  Select the desired bond button from the toolbar (e.g., Single bond).
-    2.  Press the mouse button on Atom A, drag to Atom B, and release to create a bond between A and B.
-    3.  Start dragging in an empty area and release on Atom A to create a new atom (default Carbon) at the start point, bonded to Atom A.
-    4.  Start dragging on Atom A and release in an empty area to create a new atom (default Carbon) at the release point, bonded to Atom A.
-  * **Selecting Atoms/Bonds:**
-    1.  Select 'Select' mode from the toolbar.
-    2.  Click an atom or bond to select it (Shift + Click for multiple selections).
-    3.  Drag in an empty area of the canvas to make a rectangular selection.
-  * **Moving:**
-    1.  In 'Select' mode, drag the selected atom or bond. When an atom is moved, its connected bonds follow.
-  * **Deleting:**
-    1.  In 'Select' mode or any drawing mode (except template, charge, or radical), **right-click** the atom or bond you want to delete.
-    2.  In 'Select' mode, select items and press the `Delete` or `Backspace` key.
-  * **Changing an Element:**
-    1.  Select the button for the element you want to change to from the toolbar.
-    2.  Click an existing atom to change its element.
-    3.  Alternatively, hover the mouse cursor over an atom and press the keyboard shortcut (e.g., 'N' for Nitrogen).
-  * **Changing Bond Order:**
-    1.  Select the button for the bond type you want to change to from the toolbar.
-    2.  Click an existing bond to change its type.
-    3.  Alternatively, in 'Select' mode, select a bond and press a keyboard shortcut (e.g., '2' for a double bond).
-  * **Setting Stereo Bonds (Wedge/Dash):**
-    1.  Select the Wedge (solid) or Dash (dashed) button from the toolbar.
-    2.  Click an existing single bond to set the stereo display. Click again to reverse the direction.
-    3.  Alternatively, in 'Select' mode, select a single bond and press 'W' (Wedge) or 'D' (Dash).
-  * **E/Z Configuration of Double Bonds:**
-    1.  Select the 'Toggle E/Z' button (Z⇌E icon) from the toolbar.
-    2.  Click an existing double bond to toggle its stereo configuration in the order Z -\> E -\> (unspecified).
-    3.  Alternatively, hover the mouse cursor over the bond and press the 'Z' or 'E' key.
+- **Adding an atom** — select the element button (e.g. `C`), then click anywhere on the canvas.
+- **Adding a bond** — select the bond button, then press on Atom A, drag to Atom B, and release to bond them. Dragging from empty space onto an atom, or from an atom into empty space, creates a new carbon atom bonded to the existing one.
+- **Selecting atoms/bonds** — in **Select** mode, click an item (`Shift`+click for multiple), or drag over empty canvas for a rectangular selection.
+- **Moving** — in **Select** mode, drag the selected atom or bond; connected bonds follow.
+- **Deleting** — right-click an atom/bond in **Select** mode or any drawing mode (except template, charge, or radical), or select items and press `Delete`/`Backspace`.
+- **Changing an element** — select the target element button and click an existing atom, or hover over an atom and press its shortcut key (e.g. `N`).
+- **Changing bond order** — select the target bond-type button and click an existing bond, or select a bond and press its shortcut key (e.g. `2` for double).
+- **Setting stereo bonds (wedge/dash)** — select the Wedge or Dash button and click a single bond; click again to reverse direction. Or select a bond and press `W`/`D`.
+- **E/Z configuration of double bonds** — select **Toggle E/Z** and click a double bond to cycle Z → E → unspecified, or hover the bond and press `Z`/`E`.
 
-### 4.3. Using Templates
+### 4.3. Using templates
 
-  * **Standard Templates:** Click a button on the template toolbar (benzene ring, cyclohexane ring, etc.) to select the mode, then click on the canvas to place it. Clicking on an existing atom or bond allows you to merge the structures. Template snapping distance and fusing settings can be adjusted in the `Settings` menu. Hold down the `Alt` key to temporarily bypass atom fusing; the template preview will deform to show fusing points visually unless the `Alt` key is pressed.
+- **Standard templates** — click a template-toolbar button (benzene ring, cyclohexane ring, etc.), then click the canvas to place it. Clicking an existing atom or bond merges the structures. Snapping distance and fusing settings are adjustable in **Settings**. Hold `Alt` to temporarily bypass atom fusing.
+- **User templates** — click **USER** on the template toolbar, or use **File > Save 2D as Template...**, to save the current structure as a template. Clicking **USER** opens the user template dialog; click a template to enter its placement mode, then click the canvas. The dialog stays open so you can place several templates in a row.
 
-  * **User Templates:**
+![Template placement](https://raw.githubusercontent.com/HiroYokoyama/python_molecular_editor/main/manual/img/template.png)
 
-    1.  Click the 'USER' button on the template toolbar or use the menu `File` \> `Save 2D as Template...` to save the current structure as a template.
-    2.  Clicking the 'USER' button opens the user template dialog.
-    3.  Click the template you want to use in the dialog to enter that template's mode. Click on the canvas to place it. The dialog remains open, allowing you to continuously use different templates.
+### 4.4. Undo/redo
 
-### 4.4. Undo/Redo
+Use **Edit > Undo** (`Ctrl+Z`) and **Edit > Redo** (`Ctrl+Y` on Windows, `Ctrl+Shift+Z` on macOS/Linux). The undo/redo stack works by serializing the full application state (2D + 3D + constraints) at each step.
 
-  * Use `Edit` \> `Undo` (Ctrl+Z) and `Redo` (Ctrl+Y / Ctrl+Shift+Z) from the menu to undo or redo operations. The undo/redo stack works by serializing the full application state (2D + 3D + constraints) at each step.
+### 4.5. Copy/cut/paste
 
-### 4.5. Copy/Cut/Paste
+In **Select** mode, select atoms or bonds and use **Edit > Copy** (`Ctrl+C`) or **Edit > Cut** (`Ctrl+X`). **Edit > Paste** (`Ctrl+V`) pastes the clipboard contents at the cursor position. This is internal copy/paste within MoleditPy only.
 
-  * In 'Select' mode, select atoms or bonds and execute `Edit` \> `Copy` (Ctrl+C) or `Cut` (Ctrl+X) from the menu.
-  * Execute `Edit` \> `Paste` (Ctrl+V) from the menu to paste the clipboard contents at the cursor's position. This supports internal copy & paste within MoleditPy.
+### 4.6. Other edit/view functions
 
-### 4.6. Other Edit/View Functions
+- **Clean Up 2D** — click the **Clean Up 2D** button at bottom left, or press `Ctrl+J`, to re-layout the 2D structure with RDKit's `Compute2DCoords`.
+- **Rotate 2D...** — **Edit > Rotate 2D...** (`Ctrl+R`) opens a dialog to rotate the 2D molecule by a specified angle.
+- **Add Hydrogens** — **Edit > Add Hydrogens** adds explicit hydrogen atoms based on each atom's current implicit valence (RDKit's `AddHs`).
+- **Remove Hydrogens** — **Edit > Remove Hydrogens** removes all hydrogen atoms.
+- **Select All / Clear All** — **Edit > Select All** (`Ctrl+A`) selects everything; **Edit > Clear All** (`Ctrl+Shift+C`) deletes everything on the canvas.
+- **Show Chiral Labels** — **View > Show Chiral Labels** displays R/S labels for chiral centers in the 3D view.
 
-  * **Clean Up 2D:** To tidy up the 2D structure, click the `Clean Up 2D` button at the bottom left or press `Ctrl+J`.
-  * **Rotate 2D...:** Select `Edit` \> `Rotate 2D...` (Ctrl+R) from the menu to open a dialog for rotating the 2D molecule by a specified angle.
-  * **Add Hydrogens:** Select `Edit` \> `Add Hydrogens` from the menu to explicitly add hydrogen atoms based on RDKit's implicit hydrogen counts.
-  * **Remove Hydrogens:** Select `Edit` \> `Remove Hydrogens` from the menu to remove all hydrogen atoms.
-  * **Select All / Clear All:** `Edit` \> `Select All` (Ctrl+A) selects every atom and bond; `Edit` \> `Clear All` (Ctrl+Shift+C) deletes all atoms and bonds on the canvas.
-  * **Show Chiral Labels:** Check `View` \> `Show Chiral Labels` from the menu to display R/S labels for chiral centers in the 3D view.
-
------
-
-## 5\. 3D Functions
+## 5. 3D functions
 
 MoleditPy provides functions to generate, display, measure, and edit 3D structures from the drawn 2D structure.
 
-### 5.1. 2D to 3D Conversion
+### 5.1. 2D to 3D conversion
 
-1.  Draw a molecular structure in the 2D Edit View.
-2.  Click the **Convert 2D to 3D** button in the bottom left, or select `Edit` \> `Convert 2D to 3D` (Ctrl+K) from the menu.
-3.  The calculation begins, and progress is displayed in the status bar. 3D coordinates are generated using RDKit (ETKDGv2 algorithm), and a simple structure optimization is performed using a force field (MMFF94 or UFF).
-4.  Upon success, the generated 3D structure is displayed in the 3D View.
+1. Draw a molecular structure in the 2D edit view.
+2. Click **Convert 2D to 3D** at bottom left, or **Edit > Convert 2D to 3D** (`Ctrl+K`).
+3. Progress is shown in the status bar. 3D coordinates are generated using RDKit (ETKDGv2 algorithm), then lightly optimized with a force field (MMFF94 or UFF).
+4. On success, the generated 3D structure appears in the 3D view.
 
-**(Settings):** You can set the priority of libraries (RDKit, Open Babel) used for conversion, or select the "Direct" mode (use 2D coords + add H), from the menu `Settings` \> `3D Conversion`. If Open Babel is not installed, related options will be disabled.
+**Settings:** choose the library priority (RDKit, Open Babel) or the **Direct** mode (use 2D coordinates + add H) from **Settings > 3D Conversion**. If Open Babel isn't installed, its options are disabled.
 
-**Conversion Modes:**
+**Conversion modes:**
 
-  * **Fallback Mode (Default)**: Automatically tries RDKit first, then Open Babel (if available), and finally falls back to Direct Mode.
-  * **RDKit Mode**: Uses RDKit's ETKDGv2 (Experimental-Torsion Knowledge Distance Geometry) algorithm for conformer generation. If the initial embedding fails, it applies bounds matrix triangle smoothing with explicit stereochemistry constraints before trying again.
-  * **Open Babel Mode**: Uses Open Babel's `make3D()` coordinate generator run in a secure, isolated background subprocess to prevent application hangs or crashes.
-  * **Direct Mode**: Bypasses 3D conformer embedding to retain your exact 2D layout. Atoms are placed on the Z = 0.0 plane, with missing hydrogen atoms added geometrically. Stereochemistry is preserved by adding offset Z-coordinates (Z = ±1.5 Å) to wedge/dash atoms.
+| Mode | Behavior |
+| --- | --- |
+| **Fallback (default)** | Tries RDKit first, then Open Babel (if available), then Direct |
+| **RDKit** | RDKit's ETKDGv2 (Experimental-Torsion Knowledge Distance Geometry) conformer generation; retries with bounds-matrix triangle smoothing and explicit stereochemistry constraints if the first embedding fails |
+| **Open Babel** | Open Babel's `make3D()` generator, run in an isolated background subprocess to prevent application hangs or crashes |
+| **Direct** | Bypasses 3D embedding; keeps your exact 2D layout (Z = 0), adds missing hydrogens geometrically, and preserves stereochemistry via offset Z-coordinates (±1.5 Å) on wedge/dash atoms |
 
-See **[Tips for 2D-to-3D conversion](./Tips-for-2D-to-3D-conversion)** for guidance on choosing between these.
+See [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion) for guidance on choosing between these.
 
-### 5.2. 3D Structure Optimization
+### 5.2. 3D structure optimization
 
-  * With a 3D structure displayed, click the **Optimize 3D** button in the bottom right, or select `Edit` \> `Optimize 3D` (Ctrl+L) from the menu.
-  * A more detailed structure optimization calculation is performed using the selected force field (MMFF or UFF).
-  * If an optimization method fails, an interactive fallback prompt may appear, offering a temporary UFF override.
-  * When completed, the optimized structure is redrawn in the 3D view.
+- With a 3D structure displayed, click **Optimize 3D** at bottom right, or **Edit > Optimize 3D** (`Ctrl+L`).
+- A more detailed optimization runs using the selected force field (MMFF or UFF).
+- If the method fails, an interactive fallback prompt may offer a temporary UFF override.
+- The optimized structure is redrawn in the 3D view when complete.
 
-**(Settings):** You can select the force field calculation library and method (RDKit MMFF94/MMFF94s/UFF, Open Babel MMFF94/MMFF94s/UFF/GAFF/Ghemical) from the menu `Settings` \> `3D Optimization Settings`.
+**Settings:** choose the force-field library and method (RDKit MMFF94/MMFF94s/UFF, Open Babel MMFF94/MMFF94s/UFF/GAFF/Ghemical) from **Settings > 3D Optimization Settings**.
 
-**(Quick select):** **Right-click** the **Optimize 3D** button to run any available method once, without changing your default selection.
+**Quick select:** right-click **Optimize 3D** to run any available method once, without changing your default.
 
-**Optimization Methods:**
+**Optimization methods:**
 
-  * **RDKit Backend**: Supports **MMFF94s** (spectroscopic/default), **MMFF94**, and **UFF** (Universal Force Field). If MMFF94s fails setup due to unsupported elements (such as transition metals), the system automatically falls back to UFF to prevent crashes.
-  * **Open Babel Backend**: Supports **MMFF94s**, **MMFF94**, **UFF**, **GAFF** (General Amber Force Field), and **Ghemical**. It performs 100 iterations of Steepest Descent to clear major atomic collisions, followed by Conjugate Gradients minimization.
-  * **Plugin methods**: Installed plugins can add their own optimizers. When present, they appear in `Settings` \> `3D Optimization Settings` (selectable as the default) and in the **Optimize 3D** right-click menu, alongside the built-in force fields.
+| Backend | Supports | Notes |
+| --- | --- | --- |
+| RDKit | MMFF94s (default), MMFF94, UFF | Falls back to UFF automatically if MMFF94s can't be set up (e.g. transition metals) |
+| Open Babel | MMFF94s, MMFF94, UFF, GAFF, Ghemical | 100 Steepest Descent iterations to clear major clashes, then Conjugate Gradients minimization |
+| Plugins | Any optimizer a plugin registers | Appears in **Settings > 3D Optimization Settings** and the **Optimize 3D** right-click menu alongside the built-ins |
 
-See **[Tips for force-field selection in 3D optimization](./Tips-for-force-field-selection-in-3D-optimization)** for a comparison of MMFF vs. UFF and when to use each.
+See [Force Field Selection: MMFF vs. UFF](./Tips-for-force-field-selection-in-3D-optimization) for a comparison and when to use each.
 
-### 5.3. Changing 3D Display Style
+### 5.3. Changing 3D display style
 
-You can select the display style from the **3D Style** dropdown menu on the right side of the main toolbar.
+Select the display style from the **3D Style** dropdown on the right of the main toolbar.
 
-  * **Ball & Stick:** Displays atoms as spheres (a scaled-down version of van der Waals radii) and bonds as sticks. This is the standard style.
-  * **CPK (Space-filling):** Displays atoms as space-filling spheres based on their van der Waals radii. Suitable for visualizing the volume and shape of the molecule.
-  * **Wireframe:** Displays only bonds as thin lines. Atoms are not displayed.
-  * **Stick:** Displays bonds as thick sticks and atoms as small spheres.
-  * **Aromatic Ring:** By default, aromatic rings (e.g. benzene) are displayed as single bonds. You can change this to show aromatic circles (torus) or Kekulé structures (alternating double bonds) in Settings.
+- **Ball & Stick** — atoms as scaled-down van der Waals spheres, bonds as sticks (the standard style).
+- **CPK (space-filling)** — atoms as full van der Waals spheres, useful for visualizing molecular volume/shape.
+- **Wireframe** — bonds only, as thin lines; atoms not displayed.
+- **Stick** — thick bond sticks, small atom spheres.
+- **Aromatic ring** — aromatic rings display as single bonds by default; **Settings** can switch this to circles (torus) or Kekulé structures (alternating double bonds).
 
-**(Settings):** Details for each display style (atom size, bond radius, multiple bond offsets, rendering quality, etc.) can be adjusted from the menu `Settings` \> `Settings...`. You can also change **CPK Colors** from `Settings` \> `CPK Colors...`.
+**Settings:** per-style details (atom size, bond radius, multiple-bond offsets, rendering quality) are in **Settings > Settings...**; atom colors are in **Settings > CPK Colors...**.
 
-### 5.4. 3D View Operations
+### 5.4. 3D view operations
 
-  * **Rotate:** Left mouse button drag.
-  * **Zoom:** Mouse wheel scroll (or Ctrl + Wheel).
-  * **Pan (Move):** Middle mouse button drag, or Shift + Left mouse button drag.
-  * **Reset View:** `View` \> `Reset 3D View` (Ctrl+Shift+R) from the menu resets the camera position and zoom to their initial state.
-  * **Redraw 3D Molecule:** `View` \> `Redraw 3D Molecule` from the menu forces a redraw of the 3D structure.
+| Action | Input |
+| --- | --- |
+| Rotate | Left-drag |
+| Zoom | Mouse wheel, or `Ctrl`+wheel |
+| Pan | Middle-drag, or `Shift`+left-drag |
+| Reset view | **View > Reset 3D View** (`Ctrl+Shift+R`) |
+| Redraw 3D molecule | **View > Redraw 3D Molecule** |
 
-### 5.5. 3D Measurement Function ("3D Select" Mode)
+### 5.5. 3D measurement function ("3D Select" mode)
 
-1.  Click the **3D Select** button on the main toolbar to enable selection and measurement.
+1. Click **3D Select** on the main toolbar to enable selection and measurement.
+2. Click atoms in the 3D view to select them; selected atoms show red labels in order (1, 2, 3, 4).
+3. Measurements appear in the upper-left corner of the 3D view depending on selection count:
 
-2.  Click atoms in the 3D view to select them. Selected atoms are displayed with red labels in order (1, 2, 3, 4).
+| Atoms selected | Measurement shown |
+| --- | --- |
+| 2 | Distance (Å) |
+| 3 | Distance (1-2) and angle (1-2-3) (°) |
+| 4 | Distance (1-2), angle (1-2-3), and dihedral angle (1-2-3-4) (°) |
 
-3.  Depending on the number of selected atoms, the following measurements are calculated and displayed in the upper-left corner of the 3D view:
+4. Clicking elsewhere, or clicking **3D Select** again to exit, clears the selection and measurements.
 
-      * **2 atoms selected:** Distance between atoms (Å)
-      * **3 atoms selected:** Distance (1-2) and Angle (1-2-3) (°)
-      * **4 atoms selected:** Distance (1-2), Angle (1-2-3), and Dihedral Angle (1-2-3-4) (°)
+![3D measurement](https://raw.githubusercontent.com/HiroYokoyama/python_molecular_editor/main/manual/img/measurement.png)
 
-4.  Clicking anywhere other than an atom, or clicking the **3D Select** button again to exit the mode will clear the selection and measurements.
+### 5.6. 3D editing function ("3D Drag" mode / Alt key)
 
-### 5.6. 3D Editing Function ("3D Drag" Mode / Alt Key)
+Turn on **3D Drag** on the main toolbar, or hold `Alt`, to directly edit atomic coordinates: click and drag an atom to move it in 3D space; the position is confirmed on release.
 
-You can directly edit the atomic coordinates of the 3D structure. Turn on the **3D Drag** button on the main toolbar, or perform operations **while holding down the Alt key**.
+See [Tips for 3D editing](./Tips-for-3D-editing) for advice on making conformational changes stick after optimization.
 
-  * **Atom Drag:** In 3D Drag mode, clicking and dragging an atom allows you to move it in 3D space. The position is confirmed when you release the mouse button.
+### 5.7. Other 3D editing functions (menu 3D Edit)
 
-See **[Tips for 3D editing](./Tips-for-3D-editing)** for advice on making conformational changes stick after optimization.
+Available from the **3D Edit** menu when a 3D structure is displayed. Many open a dialog where you select atoms or input parameters.
 
-### 5.7. Other 3D Editing Functions (Menu `3D Edit`)
+- **Translation...** — translate the whole molecule or a selected group, by relative shift or to an absolute position.
+- **Move Selected Atoms...** — translate/rotate only the selected atoms, numerically (dX/dY/dZ in Å, rotation in degrees around the centroid) or interactively (left-drag to translate, right-drag to rotate).
+- **Move Group...** — select and manipulate connected molecular fragments: left-click an atom to select its group (highlighted yellow); `Ctrl`+left-click to add/remove groups; left-drag to move, right-drag to rotate around the combined center of mass; or use the dialog for numeric input.
+- **Align to > Axis > (X/Y/Z)-axis...** — rotate/move the molecule so the line through two selected atoms aligns with the chosen axis.
+- **Align to > Plane > (XY/XZ/YZ)-plane...** — rotate the molecule so the plane through three or more selected atoms becomes parallel to the chosen coordinate plane.
+- **Mirror...** — create a mirror image with respect to a specified plane (XY, XZ, YZ).
+- **Adjust Bond Length...** — change the distance between two selected atoms, fixing one side or moving both, with an interactive slider.
+- **Adjust Angle...** — change the angle formed by three selected atoms (1-2-3), rotating one side or both, with an interactive slider.
+- **Adjust Dihedral Angle...** — change the dihedral angle formed by four selected atoms (1-2-3-4), rotating one side or both, with an interactive slider.
+- **Planarize...** — project three or more selected atoms onto their best-fit plane.
 
-These functions are available from the menu when a 3D structure is displayed. Many open a dedicated dialog where you can select atoms or input parameters.
+![3D Edit menu](https://raw.githubusercontent.com/HiroYokoyama/python_molecular_editor/main/manual/img/3d-edit-menu.png)
 
-  * **Translation...:** Translates the entire molecule or a selected group of atoms. You can specify translation using relative coordinates (shift amount) or absolute coordinate mode to move the selection to an exact position in 3D space. An option to translate only the selected atoms is also available.
+### 5.8. Constrained optimization
 
-  * **Move Selected Atoms...:** Translates or rotates only the selected atoms. You can input numeric translation values (dX, dY, dZ in Å) and rotation angles (around X/Y/Z in degrees) around the selected atoms' centroid, or interactively drag the selected atoms in the 3D view (left-drag to translate, right-drag to rotate).
+An advanced feature that optimizes the structure (force-field calculation) while holding specific distances, angles, or dihedral angles fixed.
 
-  * **Move Group...:** Allows for the selection and manipulation of connected molecular fragments (groups).
+- **Adding constraints** — select **3D Edit > Constrained Optimization...**, click 2/3/4 atoms in the 3D view (for distance/angle/dihedral), then press **Add Constraint** to record the current value in the table.
+- **Editing and deleting** — double-click (or select + `Enter`) the **Value** column to edit directly; select row(s) and press **Remove Selected** or `Delete`/`Backspace` to remove; selecting a row highlights its atoms in cyan.
+- **Running** — pick the force field (MMFF94s, MMFF94, or UFF; default from **Settings**), then press **Optimize** (or `Enter`) to optimize while preserving all listed constraints.
 
-      * **Selection:** In the 3D view, **left-click** an atom to select its entire connected group (highlighted in yellow). **Ctrl + left-click** allows for adding/removing groups from the selection.
-      * **Interactive Move:** **Left-drag** a highlighted atom to move all selected groups.
-      * **Interactive Rotate:** **Right-drag** a highlighted atom to rotate all selected groups around their combined center of mass.
-      * **Numeric Input:** Use the dialog to apply precise translation (Å) or rotation (degrees) to all selected groups.
+![Constrained optimization](https://raw.githubusercontent.com/HiroYokoyama/python_molecular_editor/main/manual/img/constrained-opt.png)
 
-  * **Align to \> Axis \> (X/Y/Z)-axis...:** Rotates and moves the entire molecule so that the line connecting two selected atoms aligns with the specified coordinate axis (X, Y, or Z) (the first atom is placed at the origin, the second on the axis).
+### 5.9. Displaying atom information
 
-  * **Align to \> Plane \> (XY/XZ/YZ)-plane...:** Rotates the entire molecule so that the plane containing three or more selected atoms becomes parallel to the specified coordinate plane (XY, XZ, or YZ).
+From **View > 3D Atom Info Display**, choose what to show above each atom in the 3D view: **Show Index** (internal RDKit index), **Show Original ID** (2D-editor ID), **Show XYZ Index** (index in the imported XYZ file), **Show Coordinates (X,Y,Z)**, **Show Element Symbol**, and an **Index Base** submenu (0-based / 1-based). Selecting the same item again turns it off.
 
-  * **Mirror...:** Creates a mirror image of the entire molecule with respect to a specified plane (XY, XZ, YZ).
+## 6. File operations
 
-  * **Adjust Bond Length...:** Changes the distance between two selected atoms to a specified value. You can choose to fix one atom (or its connected group) or move both. Includes an interactive slider for real-time adjustments.
+Perform file operations from the **File** menu. See [File Formats and Import/Export](./File-Formats-and-Import-Export) for the complete list of supported formats and their import/export details.
 
-  * **Adjust Angle...:** Changes the angle formed by three selected atoms (1-2-3) to a specified value. You can choose to rotate the atom 3 side (or its connected group) or rotate both arms equally. Includes an interactive slider for real-time adjustments.
+### 6.1. Project files (.pmeprj)
 
-  * **Adjust Dihedral Angle...:** Changes the dihedral angle formed by four selected atoms (1-2-3-4) to a specified value. You can choose to rotate the atom 4 side (or its connected group) or rotate both groups equally. Includes an interactive slider for real-time adjustments.
-
-  * **Planarize...:** Calculates the best-fit plane for three or more selected atoms and projects those atoms onto that plane.
-
-### 5.8. Constrained Optimization
-
-This is an advanced feature that performs a molecular structure optimization (force field calculation) while keeping the values of specific atomic distances, angles, or dihedral angles fixed (constrained).
-
-  * **Adding Constraints:**
-    1.  Select `3D Edit` \> `Constrained Optimization...` to open the dialog.
-    2.  In the 3D view, click 2 atoms (for distance), 3 atoms (for angle), or 4 atoms (for dihedral) to select them. The selected atoms are highlighted with yellow labels (A1, A2...).
-    3.  Press the "Add Constraint" button (e.g., "Add Distance Constraint"), and the current structural value will be added to the table.
-  * **Editing and Deleting Constraints:**
-      * **Edit:** Double-click (or select and press Enter) the "Value" column in the table to edit the constraint value directly.
-      * **Delete:** Select the constraint row(s) you wish to remove in the table and press the "Remove Selected" button or the `Delete` / `Backspace` key.
-      * **Verify:** Selecting a row in the table highlights the corresponding atoms in the 3D view in cyan.
-  * **Running the Optimization:**
-    1.  Select the desired force field (MMFF94s, MMFF94, or UFF) from the "Force Field" dropdown. (The default value is loaded from the `Settings` menu.)
-    2.  Press the "Optimize" button (or the `Enter` key) to run the optimization while preserving all constraints listed in the table.
-
-### 5.9. Displaying Atom Information
-
-From the menu `View` \> `3D Atom Info Display`, you can select the information to be displayed above each atom in the 3D view.
-
-  * **Show Index:** Displays the internal RDKit atom index.
-  * **Show Original ID:** Displays the original ID assigned in the 2D editor.
-  * **Show XYZ Index:** Displays the index within the imported XYZ file.
-  * **Show Coordinates (X,Y,Z):** Displays the 3D coordinates of each atom.
-  * **Show Element Symbol:** Displays the element symbol for each atom.
-  * **Index Base:** A submenu to switch the starting index (0-based / 1-based) for the displayed indices.
-
-Selecting the same menu item again will turn off the display.
-
------
-
-## 6\. File Operations
-
-Perform various file operations from the `File` menu in the menu bar. See **[File Formats and Import/Export](./File-Formats-and-Import-Export)** for the complete list of supported formats and their import/export details.
-
-### 6.1. Project Files (.pmeprj)
-
-  * **New (Ctrl+N):** Clears all current work and starts a new session. A confirmation dialog will appear if there are unsaved changes.
-  * **Open Project... (Ctrl+O):** Opens a previously saved project file (.pmeprj or .pmeraw).
-  * **Save Project (Ctrl+S):** Overwrites the current project file with the current work (2D structure, generated 3D structure, etc.). If no file name is set, the "Save As" dialog will open. **.pmeprj (JSON format) is the recommended format.**
-  * **Save Project As... (Ctrl+Shift+S):** Saves the current work as a project file (.pmeprj) with a new name or location.
+- **New** (`Ctrl+N`) — clears all current work and starts a new session (confirms first if there are unsaved changes).
+- **Open Project...** (`Ctrl+O`) — opens a previously saved project file (`.pmeprj` or `.pmeraw`).
+- **Save Project** (`Ctrl+S`) — overwrites the current project file (opens **Save As** if none is set yet). `.pmeprj` (JSON) is the recommended format.
+- **Save Project As...** (`Ctrl+Shift+S`) — saves the current work as a project file under a new name or location.
 
 ### 6.2. Import
 
-  * **Import \> MOL/SDF File...:** Loads a MOL or SDF file and displays it as a 2D structure. Even if the file contains 3D coordinates, 2D coordinates will be recalculated (stereochemistry is preserved). The imported molecule is automatically appended to the current canvas without overwriting existing structures.
-  * **Import \> SMILES...:** Opens a dialog to input a SMILES string and displays the input molecule as a 2D structure. The imported molecule is automatically appended to the current canvas.
-  * **Import \> InChI...:** Opens a dialog to input an InChI string and displays the input molecule as a 2D structure. The imported molecule is automatically appended to the current canvas.
-  * **Import \> 3D MOL/SDF (3D View Only)...:** Loads a MOL/SDF file with 3D coordinates and displays it **in the 3D view only** (the 2D editor is cleared). This enters 3D viewer mode.
-  * **Import \> 3D XYZ (3D View Only)...:** Loads an XYZ file and displays it **in the 3D view only** (the 2D editor is cleared). Bonds are estimated based on interatomic distances. This enters 3D viewer mode.
+- **Import > MOL/SDF File...** — loads a MOL/SDF file as a 2D structure (2D coordinates are recalculated; stereochemistry is preserved). Appended to the canvas, not overwritten.
+- **Import > SMILES...** / **Import > InChI...** — dialog to input a string, added to the canvas as a 2D structure.
+- **Import > 3D MOL/SDF (3D View Only)...** — loads a MOL/SDF file with 3D coordinates into the 3D view only (clears the 2D editor); enters 3D viewer mode.
+- **Import > 3D XYZ (3D View Only)...** — loads an XYZ file into the 3D view only, with bonds estimated from interatomic distances; enters 3D viewer mode.
 
 ### 6.3. Export
 
-  * **Export \> PME Raw Format...:** Saves project data in the legacy binary format (.pmeraw). This format uses Python pickle — only open `.pmeraw` files you created yourself.
-  * **Export \> 2D Formats \> MOL File...:** Saves the current 2D structure as a MOL file.
-  * **Export \> 2D Formats \> PNG Image...:** Saves the current 2D Edit View content as a PNG image file. You can choose whether to make the background transparent.
-  * **Export \> 2D Formats \> SVG Image...:** Saves the current 2D Edit View content as an SVG vector image file. You can choose whether to make the background transparent.
-  * **Export \> 3D Formats \> MOL File...:** Saves the currently displayed 3D structure as a MOL file with 3D coordinates.
-  * **Export \> 3D Formats \> XYZ File...:** Saves the currently displayed 3D structure as an XYZ file.
-  * **Export \> 3D Formats \> PNG Image...:** Saves the current 3D View content as a PNG image file. You can choose whether to make the background transparent.
-  * **Export \> 3D Formats \> STL File...:** Saves the current 3D model as an STL file (no color, e.g., for 3D printing).
-  * **Export \> 3D Formats \> OBJ/MTL (with colors)...:** Saves the current 3D model as an OBJ file and an MTL file (with color information).
+- **Export > PME Raw Format...** — legacy binary format (`.pmeraw`, Python pickle — only open files you created yourself).
+- **Export > 2D Formats > MOL File...** — current 2D structure as a MOL file.
+- **Export > 2D Formats > PNG/SVG Image...** — current 2D edit view, with an optional transparent background.
+- **Export > 3D Formats > MOL File...** / **XYZ File...** — currently displayed 3D structure.
+- **Export > 3D Formats > PNG Image...** — current 3D view, with an optional transparent background.
+- **Export > 3D Formats > STL File...** — current 3D model with no color, for 3D printing.
+- **Export > 3D Formats > OBJ/MTL (with colors)...** — current 3D model as a companion OBJ/MTL pair with color information.
 
------
+## 7. Molecular analysis
 
-## 7\. Molecular Analysis
+**Analysis > Show Analysis...** opens a dialog that calculates and displays properties of the molecule currently shown in the 3D view (not available for structures loaded from XYZ files), including:
 
-Selecting `Analysis` \> `Show Analysis...` from the menu will open a dialog that calculates and displays the basic properties of the molecule currently displayed in the 3D view (excluding those from XYZ files).
+- SMILES string
+- InChI string / InChIKey
+- Molecular formula
+- Molecular weight
+- Exact mass
+- Heavy atom count
+- Number of rings
+- LogP (octanol-water partition coefficient)
+- TPSA (topological polar surface area)
+- Number of hydrogen bond donors/acceptors
 
-Example of displayed information:
+Each value has a **Copy** button next to it.
 
-  * SMILES String
-  * InChI String / InChIKey
-  * Molecular Formula
-  * Molecular Weight
-  * Exact Mass
-  * Heavy Atom Count
-  * Number of Rings
-  * LogP (Octanol-water partition coefficient)
-  * TPSA (Topological Polar Surface Area)
-  * Number of Hydrogen Bond Donors/Acceptors
+![Molecular analysis](https://raw.githubusercontent.com/HiroYokoyama/python_molecular_editor/main/manual/img/analysis.png)
 
-You can copy each value to the clipboard using the **Copy** button next to it.
+## 8. Settings
 
------
+Configure 2D and 3D display settings via **Settings > Settings...**. Click **Apply** to reflect changes immediately, or **OK** to apply and close. **Reset Current Tab** / **Reset All** revert to defaults (also available from **Settings > Reset All Settings**). Settings persist across launches.
 
-## 8\. Settings
-
-You can configure various 2D and 3D display settings via `Settings` \> `Settings...` in the menu. Click **Apply** to reflect changes immediately, or **OK** to apply and close the dialog. **Reset Current Tab** / **Reset All** revert settings to their defaults (also available from `Settings` \> `Reset All Settings` in the menu bar). Settings persist across launches (stored under your user config directory).
-
-**2D Settings Tab:**
+**2D Settings tab:**
 
 | Setting | Default |
-| :--- | :--- |
+| --- | --- |
 | 2D canvas background color | `#FFFFFF` |
 | Bond color | `#222222` |
 | Bond width | `2.0` |
-| Double/Triple bond spacing | `3.5` |
+| Double/triple bond spacing | `3.5` |
 | Bond cap style (Round/Flat/Square) | `Round` |
 | Wedge bond width | `6.0` |
 | Dash count | `8` |
@@ -395,93 +344,89 @@ You can configure various 2D and 3D display settings via `Settings` \> `Settings
 | Enable atom fusing for templates | On |
 | Template fusing distance (px) | `7.0` |
 
-**Scene (3D) Tab:**
+**Scene (3D) tab:**
 
 | Setting | Default |
-| :--- | :--- |
+| --- | --- |
 | Background color | `#919191` |
 | Show/hide 3D axes | Shown |
 | Lighting enabled | On |
 | Light intensity | `1.0` |
-| Specular (shininess) / Specular power | `0.20` / `20` |
+| Specular (shininess) / specular power | `0.20` / `20` |
 | Camera projection mode | Perspective |
 | Mouse rotation sensitivity | `1.0` (window-size independent multiplier) |
-| Real-time 3D drag | On — updates the structure continuously while dragging an atom or group; turn off to only apply the move on mouse release. Structures larger than 300 atoms always use release-only updates, since redrawing them every frame would be slower than the drag itself. |
-| Rotate Groups: Follow Mouse | Off — when on, right-drag rotation must start on an atom of the group and that atom follows the cursor; when off (default), right-dragging anywhere rotates the group. |
+| Real-time 3D drag | On — updates the structure continuously while dragging; turn off to only apply the move on release. Structures larger than 300 atoms always use release-only updates |
+| Rotate Groups: Follow Mouse | Off — when on, right-drag rotation must start on an atom of the group and that atom follows the cursor |
 
-**Display Style Tabs (Ball & Stick, CPK, Wireframe, Stick):**
+**Display style tabs (Ball & Stick, CPK, Wireframe, Stick):**
 
 | Style | Atom scale | Bond radius | Resolution | Notes |
-| :--- | :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- | --- |
 | Ball & Stick | `1.0` | `0.1` | `16` | Double/triple bond offset factor `2.0`; radius factor `0.8`/`0.75` |
 | CPK | `1.0` | — | `32` | Space-filling van der Waals spheres |
 | Wireframe | — | `0.02` | `6` | Double/triple bond offset factor `3.0`; radius factor `0.8`/`0.75` |
 | Stick | — | `0.15` | `16` | Double/triple bond offset factor `1.5`/`1.0`; radius factor `0.6`/`0.4` |
 
-**Other Tab:**
+**Other tab:**
 
 | Setting | Default |
-| :--- | :--- |
+| --- | --- |
 | Skip chemical validity checks on XYZ import | Off |
 | Display aromatic rings as Kekulé structures | Off |
 | Display aromatic rings as circles (torus) in 3D | Off |
 | Aromatic torus thickness factor | `0.6` |
 
-You can also change atom colors via `Settings` \> `CPK Colors...`, and the default 2D→3D conversion / 3D optimization method via `Settings` \> `3D Conversion` and `Settings` \> `3D Optimization Settings` (see [5.1](#51-2d-to-3d-conversion) and [5.2](#52-3d-structure-optimization)).
+You can also change atom colors via **Settings > CPK Colors...**, and the default 2D-to-3D conversion / 3D optimization method via **Settings > 3D Conversion** and **Settings > 3D Optimization Settings** (see [5.1](#51-2d-to-3d-conversion) and [5.2](#52-3d-structure-optimization)).
 
------
+![3D settings](https://raw.githubusercontent.com/HiroYokoyama/python_molecular_editor/main/manual/img/3d-setting.png)
 
-## 9\. Menu Reference
+## 9. Plugin system
 
-Quick summary of the menu bar (each menu is also described in context above):
+MoleditPy supports extending its functionality through Python scripts.
 
-| Menu | Contents |
-| :--- | :--- |
-| **File** | New, Open/Save/Save As Project, Save 2D as Template, Import (MOL/SDF, SMILES, InChI, 3D MOL/SDF, 3D XYZ), Export (PME Raw, 2D/3D formats) |
-| **Edit** | Undo/Redo, Cut/Copy/Paste, Add/Remove Hydrogens, Rotate 2D, Clean Up 2D, Convert 2D to 3D, Optimize 3D, Select All, Clear All |
-| **View** | Panel Layout (50:50 / 70:30 / 30:70), Toggle 2D Panel, Reset 3D View, Redraw 3D Molecule, Show Chiral Labels, 3D Atom Info Display (+ Index Base submenu) |
-| **Analysis** | Show Analysis... |
-| **3D Edit** | Translation, Move Selected Atoms, Move Group, Align to (Axis/Plane), Mirror, Adjust Bond Length/Angle/Dihedral Angle, Planarize, Constrained Optimization |
-| **Plugin** | Plugin Manager and one entry per installed plugin's registered menu actions — see [Using Plugins](./Using-Plugins) |
-| **Settings** | Settings..., CPK Colors..., 3D Conversion, 3D Optimization Settings, Reset All Settings |
-| **Help** | About, GitHub, GitHub Wiki, User Manual |
+### 9.1. Plugin management
 
------
+Open the Plugin Manager via **Plugin > Plugin Manager...** to view, reload, and remove installed plugins, and see each one's load status. See [Using Plugins](./Using-Plugins) for the full picture, including safe mode.
 
-## 10\. Plugin System
+### 9.2. Installing plugins
 
-MoleditPy supports extending its functionality through Python scripts placed in `~/.moleditpy/plugins`, or installed via the Plugin Manager (`Plugin` \> `Plugin Manager...`). See:
+- **Drag & drop** — open the Plugin Manager and drop a `.py`/`.zip` file (or folder) onto the window; it shows the SHA-256 hash for you to verify before confirming.
+- **Command line** — `moleditpy --install-plugin PATH` installs headlessly, with a terminal confirmation prompt.
+- **Manual install** — place custom scripts directly in `~/.moleditpy/plugins`.
 
-  * **[Using Plugins](./Using-Plugins)** — installing, managing, and writing plugins.
-  * **[Official Plugins](./Official-Plugins)** — the curated plugin collection (ORCA/Gaussian/PySCF input generators, result analyzers, XYZ/Bond/Charge editors, and more), browsable from the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/).
+### 9.3. Finding plugins
 
------
+Browse and download official plugins from the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/), or install and use the **Plugin Installer** plugin to browse and install updates directly from inside MoleditPy — it verifies the SHA-256 hash of every download against the official registry. See the [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) for the full catalogue.
 
-## 11\. Keyboard Shortcuts
+## 10. Keyboard shortcuts
 
-See **[Keyboard Shortcuts](./Keyboard-Shortcuts)** for the complete reference table. The most-used shortcuts:
+See [Keyboard Shortcuts](./Keyboard-Shortcuts) for the complete reference. The most-used shortcuts:
 
 | Key | Action |
-| :--- | :--- |
+| --- | --- |
 | `Space` | Select mode / Select All |
-| `1` / `2` / `3` | Single / Double / Triple bond |
-| `W` / `D` | Wedge / Dash bond |
+| `1` / `2` / `3` | Single / double / triple bond |
+| `W` / `D` | Wedge / dash bond |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / Redo |
 | `Ctrl+J` | Clean Up 2D |
 | `Ctrl+K` | Convert 2D to 3D |
 | `Ctrl+L` | Optimize 3D |
 | `Alt` (hold, in 3D view) | Temporary 3D Drag mode |
 
------
+## 11. Version / license
 
-## 12\. Version / License
+- **Version:** 4.5.1
+- **Author:** Hiromichi Yokoyama
+- **License:** GPL-3.0
+- **Repository:** <https://github.com/HiroYokoyama/python_molecular_editor>
+- **DOI:** 10.5281/zenodo.17268532
 
-  * **Version:** 4.5.1
-  * **Author:** Hiromichi Yokoyama
-  * **License:** GPL-3.0 (GPLv3)
-  * **Repository:** [https://github.com/HiroYokoyama/python\_molecular\_editor](https://github.com/HiroYokoyama/python_molecular_editor)
-  * **DOI:** 10.5281/zenodo.17268532
+Check the version from **Help > About**, or via `moleditpy --version` on the command line.
 
-You can check the version information from the `Help` \> `About` menu, or via `moleditpy --version` on the command line.
+## See also
 
------
+- [File Formats and Import/Export](./File-Formats-and-Import-Export) — full format reference
+- [Keyboard Shortcuts](./Keyboard-Shortcuts) — every shortcut, including 2D-editor context-sensitive keys
+- [Using Plugins](./Using-Plugins) — installing, managing, and using plugins
+- [Command-Line Options](./Command-Line-Options) — every CLI flag and environment variable
+- [Troubleshooting Common Issues](./Troubleshooting-Common-Issues)
