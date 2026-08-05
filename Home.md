@@ -8,38 +8,52 @@ Repository: https://github.com/HiroYokoyama/python_molecular_editor
 
 ## **Wiki Pages**
 
-* **Installation Guide**  
-  * [Install with Docker](./Installation-with-Docker)  
-  * [Install on Windows](./Installation-for-Windows)  
-  * [Install on macOS](./Installation-for-macOS)  
-  * [Install on Linux](./Installation-for-Linux)  
+Pages marked **JP** have a Japanese counterpart.
 
-  Please note that Linux users must use `moleditpy-linux` to resolve OpenBabel's library conflicts issues. OpenBabel is disabled for this version.
+* **Installation**
+  * [Install on Windows](./Installation-for-Windows)
+  * [Install on macOS](./Installation-for-macOS)
+  * [Install on Linux](./Installation-for-Linux)
+  * [Install with Docker](./Installation-with-Docker) — [JP](./Installation-with-Docker-JP)
 
-  The following command will automatically install the correct `moleditpy` (for Win/Mac) or `moleditpy-linux` (for Linux) as a dependency.
+  Linux users need `moleditpy-linux`, which resolves the Open Babel library conflict. Open Babel is disabled in that build.
+
+  This command installs the correct package for the platform — `moleditpy` on Windows/macOS, `moleditpy-linux` on Linux:
 
     ```bash
     pip install moleditpy-installer
     ```
 
-  Initial launch may take time. This is often due to one-time setup processes, such as:
-  1.  **Matplotlib building its font cache** (you may see a relevant message), and
-  2.  **Python generating bytecode cache files (``.pyc``)** for large libraries (e.g., RDKit, OpenBabel, PyQt6) upon first import.
+  The first launch is slow, once. Matplotlib builds its font cache and Python writes bytecode caches (`.pyc`) for RDKit, PyQt6 and Open Babel. Later launches are not affected.
 
-  This delay should only occur on the very first run.
+* **Creating a shortcut icon**
+  * [On Windows](./Shortcut-Windows) — [JP](./Shortcut-Windows-JP)
+  * [On macOS](./Shortcut-MacOS) — [JP](./Shortcut-MacOS-JP)
+  * [On Linux](./Shortcut-Linux) — [JP](./Shortcut-Linux-JP)
 
-* **Creating shortcut icon**
-  * [Creating shortcut on Windows](./Shortcut-Windows)
-  * [Creating shortcut on macOS](./Shortcut-MacOS)
-  * [Creating shortcut on Linux](./Shortcut-Linux)
+* **Using the application**
+  * [User Manual](./User-Manual) — [JP](./User-Manual-JP)
+  * [Keyboard Shortcuts](./Keyboard-Shortcuts) — [JP](./Keyboard-Shortcuts-JP)
+  * [File Formats and Import/Export](./File-Formats-and-Import-Export) — [JP](./File-Formats-and-Import-Export-JP)
+  * [Command-Line Options](./Command-Line-Options) — [JP](./Command-Line-Options-JP)
 
 * **Tips**
-  * [2D to 3D conversion](./Tips-for-2D-to-3D-conversion)
-  * [Force field selection for 3D optimization](./Tips-for-force-field-selection-in-3D-optimization)
-  * [3D conformational change](./Tips-for-3D-editing)
-  * [Working with Dummy Atoms](./Tips-for-working-with-Dummy-Atoms)
+  * [2D to 3D conversion](./Tips-for-2D-to-3D-conversion) — [JP](./Tips-for-2D-to-3D-conversion-JP)
+  * [Force field selection for 3D optimization](./Tips-for-force-field-selection-in-3D-optimization) — [JP](./Tips-for-force-field-selection-in-3D-optimization-JP)
+  * [3D conformational change](./Tips-for-3D-editing) — [JP](./Tips-for-3D-editing-JP)
+  * [Working with dummy atoms](./Tips-for-working-with-Dummy-Atoms)
 
-* **User manual**
+* **Plugins**
+  * [Using Plugins](./Using-Plugins) — [JP](./Using-Plugins-JP) — installing, managing and removing plugins
+
+  The official plugins are documented in their own collection, so each project keeps its own reference:
+  * [Official plugin catalogue and per-plugin guides](https://github.com/HiroYokoyama/moleditpy-plugins/wiki)
+
+* **Troubleshooting**
+  * [Common issues](./Troubleshooting-Common-Issues) — [JP](./Troubleshooting-Common-Issues-JP)
+  * [Launch issues on Raspberry Pi](./Troubleshooting-Launch-Issues-on-Raspberry-Pi) — [JP](./Troubleshooting-Launch-Issues-on-Raspberry-Pi-JP)
+
+* **Published manual**
   * [Manual EN](https://hiroyokoyama.github.io/python_molecular_editor/manual/manual)
   * [Manual JP](https://hiroyokoyama.github.io/python_molecular_editor/manual/manual-JP)
 
