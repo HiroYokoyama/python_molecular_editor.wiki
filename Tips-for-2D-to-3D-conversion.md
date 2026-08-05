@@ -14,9 +14,9 @@ MoleditPy supports multiple external libraries (backends) to generate 3D structu
 | **Open Babel** | Very Fast | **Requires Re-adjustment** | Generates coordinates rapidly, but requires optimization with a force field. |
 | **Direct Method** | Instantaneous | Depends on 2D Drawing | Bypasses 3D embedding. Uses 2D (X,Y) coordinates directly. |
 
-You choose between these from `Settings` \> `3D Conversion` (also documented in the [User Manual](./User-Manual#51-2d-to-3d-conversion)). There is also a **Fallback** mode (the default), which tries RDKit first, then Open Babel if available, then falls back to Direct — a reasonable default if you don't want to think about it. Set the mode explicitly if you know which backend suits your molecule (e.g. large/strained rings often benefit from starting with Open Babel + re-optimization; molecules where 3D embedding keeps failing benefit from Direct).
+You choose between these from **Settings > 3D Conversion** (also documented in the [User Manual](./User-Manual#51-2d-to-3d-conversion)). There is also a **Fallback** mode (the default), which tries RDKit first, then Open Babel if available, then falls back to Direct — a reasonable default if you don't want to think about it. Set the mode explicitly if you know which backend suits your molecule (e.g. large/strained rings often benefit from starting with Open Babel + re-optimization; molecules where 3D embedding keeps failing benefit from Direct).
 
-> **Linux note:** the `moleditpy-linux` package ships with Open Babel disabled to avoid a library-conflict segfault (see [Installation for Linux](./Installation-for-Linux)). On Linux, only the RDKit and Direct options are available — the Open Babel entries in `Settings` \> `3D Conversion` will be disabled.
+> **Linux note:** the `moleditpy-linux` package ships with Open Babel disabled to avoid a library-conflict segfault (see [Installation for Linux](./Installation-for-Linux)). On Linux, only the RDKit and Direct options are available — the Open Babel entries in **Settings > 3D Conversion** will be disabled.
 
 ---
 
