@@ -1,4 +1,4 @@
-# Windows Shortcut and File Association Guide
+# Shortcut for Windows
 
 > **Tip:** As of `moleditpy-installer` v3.0, running `moleditpy-installer` (or `moleditpy-installer --no-tui`) does all of the following automatically — Start Menu shortcut, optional Desktop shortcut (`--desktop`), and the `.pmeprj` file association with its own icon — with no registry editing required. See **[Installation for Windows](./Installation-for-Windows)**. The manual steps below are for setting things up by hand (e.g. custom shortcut placement, or if you installed with plain `pip install moleditpy` and skipped the installer).
 
@@ -127,3 +127,9 @@ Click the Start button and check that the shortcut with the name you provided (e
 -----
 
 You have now completed the process, from creating a desktop shortcut to placing it in the Start Menu.
+
+## See also
+
+- [Installation for Windows](./Installation-for-Windows) — the `moleditpy-installer` route that automates all of this
+- [Shortcut for macOS](./Shortcut-MacOS) / [Linux](./Shortcut-Linux)
+- [Keyboard Shortcuts](./Keyboard-Shortcuts)

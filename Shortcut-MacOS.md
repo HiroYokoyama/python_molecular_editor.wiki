@@ -1,4 +1,4 @@
-# macOS Shortcut Guide
+# Shortcut for macOS
 
 > **Tip:** As of `moleditpy-installer` v3.0, running `moleditpy-installer` builds and signs a `MoleditPy.app` launcher for you (in `~/Applications`, or `/Applications` with `--system`), including the `.pmeprj` document type/icon and Launch Services registration. It also correctly pairs the launcher with the Python interpreter of its own environment, which the manual Automator method below cannot do automatically. See **[Installation for macOS](./Installation-for-macOS)**. Use the manual steps below only if you want to build the `.app` by hand.
 
@@ -6,7 +6,7 @@ This guide explains how to make a Python app installed with `pip install moledit
 
 -----
 
-## 1\. Locate the Binary
+## 1. Locate the Binary
 
 The executable file (binary) is typically located at a path like this:
 
@@ -16,7 +16,7 @@ The executable file (binary) is typically located at a path like this:
 
 -----
 
-## 2\. Create a New Application in Automator
+## 2. Create a New Application in Automator
 
 1.  **Open Automator**
 2.  Select "New Document" → "Application"
@@ -24,7 +24,7 @@ The executable file (binary) is typically located at a path like this:
 
 -----
 
-## 3\. Configure the Script
+## 3. Configure the Script
 
 Enter the following into the script area:
 
@@ -37,7 +37,7 @@ Enter the following into the script area:
 
 -----
 
-## 4\. Save as an Application
+## 4. Save as an Application
 
 1.  From the menu, select "File" → "Save"
 2.  Name it `moleditpy.app`
@@ -45,7 +45,7 @@ Enter the following into the script area:
 
 -----
 
-## 5\. Move to the Applications Folder
+## 5. Move to the Applications Folder
 
 After saving, copy the created app to the system's main Applications folder.
 
@@ -66,7 +66,7 @@ sudo cp -R ~/Desktop/moleditpy.app /Applications/
 
 -----
 
-## 6\. Set the Icon
+## 6. Set the Icon
 
 Location of the icon image:
 
@@ -105,7 +105,7 @@ iconutil -c icns icon.iconset
 
 -----
 
-## 7\. Check Execution Permissions (If Necessary)
+## 7. Check Execution Permissions (If Necessary)
 
 If the application fails to launch, run the following command:
 
@@ -115,6 +115,12 @@ chmod +x /Users/<username>/Library/Python/<python_version>/bin/moleditpy
 
 -----
 
-## 8\. Done
+## 8. Done
 
 You can now run the Python app simply by double-clicking `moleditpy.app` located in your `/Applications` folder.
+
+## See also
+
+- [Installation for macOS](./Installation-for-macOS) — the `moleditpy-installer` route that automates all of this
+- [Shortcut for Windows](./Shortcut-Windows) / [Linux](./Shortcut-Linux)
+- [Keyboard Shortcuts](./Keyboard-Shortcuts)
