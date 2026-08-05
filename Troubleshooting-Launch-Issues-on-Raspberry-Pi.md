@@ -29,7 +29,7 @@ The issue stems from compatibility conflicts between the Raspberry Pi graphics d
 
 You can resolve these issues by setting specific environment variables before launching the application.
 
-### Method 1: Temporary (Command Line)
+### Method 1: temporary (command line)
 
 Run the following commands in your terminal to set the variables and launch the app:
 
@@ -43,7 +43,7 @@ moleditpy
   * `QT_QPA_PLATFORM=xcb`: Forces Qt to use the X11 backend instead of Wayland.
   * `MESA_GL_...`: Overrides the reported OpenGL version to 3.2 (GLSL 1.50), allowing the driver to attempt compiling the required shaders.
 
-### Method 2: Startup Script (Recommended)
+### Method 2: startup script (recommended)
 
 To avoid typing these commands every time, create a shell script (e.g., `run_moleditpy.sh`).
 
@@ -67,7 +67,7 @@ To avoid typing these commands every time, create a shell script (e.g., `run_mol
 
 -----
 
-## Note for Developers
+## Note for developers
 
 If you are modifying the source code, you can fix the root cause of the shader error by **disabling Multi-Sampling (MSAA)**. This removes the need for the `MESA_...` environment overrides, as the complex shaders will not be generated.
 
@@ -81,3 +81,8 @@ render_window.SetMultiSamples(0)
 *Note: The `QT_QPA_PLATFORM=xcb` variable may still be required depending on the specific OS version and Qt environment.*
 
 -----
+
+## See also
+
+- [Installation for Linux](./Installation-for-Linux)
+- [Troubleshooting Common Issues](./Troubleshooting-Common-Issues) — OpenGL/VTK and Qt-platform-plugin issues on other platforms

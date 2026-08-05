@@ -78,3 +78,8 @@ render_window.SetMultiSamples(0)
 ```
 
 ※ `QT_QPA_PLATFORM=xcb` については、環境によっては依然として必要な場合があります。
+
+## 関連ページ
+
+- [Installation for Linux](./Installation-for-Linux)
+- [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) — 他のプラットフォームでの OpenGL/VTK や Qt platform plugin の問題
