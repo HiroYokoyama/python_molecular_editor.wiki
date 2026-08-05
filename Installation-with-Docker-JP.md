@@ -1,8 +1,10 @@
 # Installation with Docker
 
+このページは Docker で `moleditpy` を実行する方法を扱います。ほとんどのユーザーには `moleditpy-installer`（[Installation for Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [Linux](./Installation-for-Linux) を参照）を使うシンプルな方法をおすすめします。Docker は、ホスト環境に Python の依存関係をインストールせずに、隔離された再現性のある環境が欲しい場合の代替手段です。
+
 `moleditpy` のようなGUIアプリケーションは、グラフィックス、ウィンドウシステム、キーボード入力など、多くの複雑なシステムライブラリに依存しています。Dockerを使用することで、これらの依存関係がすべて含まれたコンテナが作成されるため、お使いの環境を汚すことなく、簡単かつ確実にアプリケーションを起動できます。
 
-## 1\. 前提条件
+## 前提条件
 
 インストールを開始する前に、お使いのシステムに以下のソフトウェアがインストールされていることを確認してください。
 
@@ -10,17 +12,17 @@
 
   * **Docker:** お使いのOSに合ったDockerをインストールしてください。
 
-      * [[Docker Desktop for Windows and macOS](https://www.docker.com/products/docker-desktop/)](https://www.docker.com/products/docker-desktop/)
-      * [[Docker Engine for Linux](https://docs.docker.com/engine/install/)](https://docs.docker.com/engine/install/)
+      * [Docker Desktop for Windows and macOS](https://www.docker.com/products/docker-desktop/)
+      * [Docker Engine for Linux](https://docs.docker.com/engine/install/)
 
   * **X11 Server (GUI表示に必須):**
     コンテナ内のGUIをデスクトップに表示するために必要です。
 
       * **Linux:** 通常、デスクトップ環境に標準で含まれています。追加のインストールは不要です。
-      * **macOS:** [[XQuartz](https://www.xquartz.org/)](https://www.xquartz.org/) をインストールし、起動しておいてください。
-      * **Windows:** [[VcXsrv](https://sourceforge.net/projects/vcxsrv/)](https://sourceforge.net/projects/vcxsrv/) などをインストールし、起動しておいてください。(WSL2とWSLgを利用する場合は不要なことがあります)
+      * **macOS:** [XQuartz](https://www.xquartz.org/) をインストールし、起動しておいてください。
+      * **Windows:** [VcXsrv](https://sourceforge.net/projects/vcxsrv/) などをインストールし、起動しておいてください。(WSL2とWSLgを利用する場合は不要なことがあります)
 
-## 2\. インストール手順
+## インストール手順
 
 ### ステップ1: リポジトリをクローン
 
@@ -49,7 +51,7 @@ docker build -t moleditpy-app .
 
 -----
 
-#### **Linux の場合**
+#### Linux
 
 1.  **（初回のみ）ホストPCでターミナルを開き、コンテナからの接続を許可します。**
 
@@ -70,7 +72,7 @@ docker build -t moleditpy-app .
 
 -----
 
-#### **macOS の場合**
+#### macOS
 
 1.  **XQuartzを起動します。**
     XQuartzの設定で、「セキュリティ」タブの「ネットワークからの接続を許可」にチェックが入っていることを確認してください。
@@ -91,7 +93,7 @@ docker build -t moleditpy-app .
 
 -----
 
-#### **Windows (VcXsrvを使用) の場合**
+#### Windows（VcXsrv を使用）
 
 1.  **VcXsrvを起動します。**
     起動時に "Disable access control" のチェックボックスをオンにすることをおすすめします。
@@ -110,7 +112,7 @@ docker build -t moleditpy-app .
 
 -----
 
-## 3\. トラブルシューティング
+## トラブルシューティング
 
   * **`Error: cannot open display` というエラーが出る場合:**
 
@@ -121,3 +123,8 @@ docker build -t moleditpy-app .
   * **`Cannot connect to the Docker daemon` というエラーが出る場合:**
 
       * Docker DesktopまたはDockerサービスが起動していることを確認してください。
+
+## 関連ページ
+
+- [Installation for Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [Linux](./Installation-for-Linux) — Docker を使わない方法
+- [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP)

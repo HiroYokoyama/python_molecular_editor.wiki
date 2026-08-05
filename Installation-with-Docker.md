@@ -1,10 +1,10 @@
 # Installation with Docker
 
-Using Docker is the recommended method for running `moleditpy`.
+This page covers running `moleditpy` in Docker. For most users, `moleditpy-installer` (see [Installation for Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [Linux](./Installation-for-Linux)) is the simpler route; Docker is an alternative if you want an isolated, reproducible environment without installing Python dependencies on your host system.
 
 GUI applications like `moleditpy` depend on many complex system libraries for graphics, windowing, and keyboard input. Using Docker creates a self-contained environment with all these dependencies included, allowing you to run the application easily and reliably without altering your host system.
 
-## 1\. Prerequisites
+## Prerequisites
 
 Before you begin, please ensure the following software is installed on your system:
 
@@ -12,19 +12,19 @@ Before you begin, please ensure the following software is installed on your syst
 
   * **Docker:** Please install Docker for your operating system.
 
-      * [[Docker Desktop for Windows and macOS](https://www.docker.com/products/docker-desktop/)](https://www.docker.com/products/docker-desktop/)
-      * [[Docker Engine for Linux](https://docs.docker.com/engine/install/)](https://docs.docker.com/engine/install/)
+      * [Docker Desktop for Windows and macOS](https://www.docker.com/products/docker-desktop/)
+      * [Docker Engine for Linux](https://docs.docker.com/engine/install/)
 
   * **X11 Server (Required for GUI Display):**
     An X11 server is necessary to display the application's GUI from within the container on your desktop.
 
       * **Linux:** Typically included by default in most desktop Linux distributions. No additional installation is required.
-      * **macOS:** Install and run [[XQuartz](https://www.xquartz.org/)](https://www.xquartz.org/).
-      * **Windows:** Install and run an X11 server like [[VcXsrv](https://sourceforge.net/projects/vcxsrv/)](https://sourceforge.net/projects/vcxsrv/). (This may not be necessary if you are using WSL2 with WSLg support.)
+      * **macOS:** Install and run [XQuartz](https://www.xquartz.org/).
+      * **Windows:** Install and run an X11 server like [VcXsrv](https://sourceforge.net/projects/vcxsrv/). (This may not be necessary if you are using WSL2 with WSLg support.)
 
-## 2\. Installation Steps
+## Installation steps
 
-### Step 1: Clone the Repository
+### Step 1: clone the repository
 
 First, clone this repository to your local machine.
 
@@ -33,7 +33,7 @@ git clone https://github.com/HiroYokoyama/python_molecular_editor_docker.git
 cd python_molecular_editor_docker
 ```
 
-### Step 2: Build the Docker Image
+### Step 2: build the Docker image
 
 In the root directory of the repository (where the `Dockerfile` is located), run the following command to build the Docker image.
 
@@ -45,13 +45,13 @@ docker build -t moleditpy-app .
   * The final `.` specifies that Docker should use the `Dockerfile` in the current directory.
   * The initial build may take several minutes.
 
-### Step 3: Run the Application
+### Step 3: run the application
 
 Follow the instructions for your operating system to launch the container and run `moleditpy`.
 
 -----
 
-#### **For Linux Users**
+#### Linux
 
 1.  **(One-time setup) Open a terminal on your host machine and allow connections from local containers:**
 
@@ -72,7 +72,7 @@ Follow the instructions for your operating system to launch the container and ru
 
 -----
 
-#### **For macOS Users**
+#### macOS
 
 1.  **Launch XQuartz.**
     In XQuartz's settings, ensure "Allow connections from network clients" is checked in the "Security" tab.
@@ -93,7 +93,7 @@ Follow the instructions for your operating system to launch the container and ru
 
 -----
 
-#### **For Windows Users (with VcXsrv)**
+#### Windows (with VcXsrv)
 
 1.  **Launch VcXsrv.**
     When launching, it is recommended to check the "Disable access control" box.
@@ -112,7 +112,7 @@ Follow the instructions for your operating system to launch the container and ru
 
 -----
 
-## 3\. Troubleshooting
+## Troubleshooting
 
   * **If you get an `Error: cannot open display` message:**
 
@@ -123,3 +123,8 @@ Follow the instructions for your operating system to launch the container and ru
   * **If you get a `Cannot connect to the Docker daemon` message:**
 
       * Make sure the Docker Desktop application or the Docker service is running.
+
+## See also
+
+- [Installation for Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [Linux](./Installation-for-Linux) — non-Docker alternatives
+- [Troubleshooting Common Issues](./Troubleshooting-Common-Issues)
