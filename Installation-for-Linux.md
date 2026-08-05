@@ -1,15 +1,15 @@
-# **Installation Guide for Linux**
+# Installation for Linux
 
 On Linux, MoleditPy is distributed as a separate package, **`moleditpy-linux`**, which ships with Open Babel disabled. This avoids segmentation faults caused by conflicts between Open Babel's native libraries and the system/Qt libraries on many distributions — this is still the current, recommended package for Linux (the plain `moleditpy` PyPI package is built for Windows/macOS only). Because Open Babel is unavailable, 2D-to-3D conversion and force-field optimization on Linux always use the RDKit backend (or Direct mode); see **[Tips for 2D-to-3D conversion](./Tips-for-2D-to-3D-conversion)**.
 
 MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15"`). On Python 3.9 specifically, PyQt6 is pinned to `<6.10` (all other supported versions use `<6.12`); pip resolves this automatically.
 
-### **Prerequisites**
+### Prerequisites
 
 * Python 3.x is installed.  
 * pip and venv are available.
 
-## **Method A: moleditpy-installer (Recommended)**
+## Method A: moleditpy-installer (recommended)
 
 `moleditpy-installer` installs `moleditpy-linux` automatically (it detects Linux via `sys_platform == 'linux'`) and can register an application-menu `.desktop` entry, a Desktop shortcut, and the `.pmeprj` MIME type/file association.
 
@@ -38,7 +38,7 @@ MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15
 
 See the [moleditpy-installer README](https://github.com/HiroYokoyama/python_molecular_editor_installer) for the full option list, or **[Shortcut (Linux)](./Shortcut-Linux)** to build the `.desktop` entry manually.
 
-## **Method B: Manual venv + pip**
+## Method B: Manual venv + pip
 
 1. Create and activate a virtual environment  
    Open a terminal and run the following commands to create and activate a new virtual environment named moleditpy.  
@@ -65,7 +65,7 @@ See the [moleditpy-installer README](https://github.com/HiroYokoyama/python_mole
    ```
    Confirm the installed version with `moleditpy --version`.
 
-### **Upgrading and Uninstalling**
+### Upgrading and uninstalling
 
 ```bash
 pip install --upgrade moleditpy-linux
@@ -76,6 +76,13 @@ moleditpy-installer --uninstall   # if you used the installer for shortcuts/MIME
 pip uninstall moleditpy-linux
 ```
 
-### **Raspberry Pi**
+### Raspberry Pi
 
-If MoleditPy crashes on launch or fails to render on Raspberry Pi OS, see **[Troubleshooting Launch Issues on Raspberry Pi](./Troubleshooting-Launch-Issues-on-Raspberry-Pi)**.
+If MoleditPy crashes on launch or fails to render on Raspberry Pi OS, see [Troubleshooting Launch Issues on Raspberry Pi](./Troubleshooting-Launch-Issues-on-Raspberry-Pi).
+
+## See also
+
+- [Shortcut (Linux)](./Shortcut-Linux) — creating a `.desktop` launcher and file association by hand
+- [Installation for Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [with Docker](./Installation-with-Docker)
+- [Troubleshooting Common Issues](./Troubleshooting-Common-Issues)
+- [Troubleshooting Launch Issues on Raspberry Pi](./Troubleshooting-Launch-Issues-on-Raspberry-Pi)

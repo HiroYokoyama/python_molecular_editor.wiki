@@ -1,4 +1,4 @@
-# Keyboard Shortcuts Reference
+# Keyboard Shortcuts
 
 This page is a complete reference of every keyboard shortcut wired into MoleditPy's main window (`ui/main_window_init.py`) and the 2D editor's `keyPressEvent` handler (`ui/molecular_scene_handler.py`, key maps defined in `ui/molecule_scene.py`). It does not cover the `Shortcut-*` pages, which are about creating **desktop launcher icons** (`.exe`/file-association shortcuts), a completely different topic.
 

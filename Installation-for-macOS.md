@@ -1,4 +1,4 @@
-# **Installation Guide for macOS**
+# Installation for macOS
 
 MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15"`). On Python 3.9 specifically, PyQt6 is pinned to `<6.10` (all other supported versions use `<6.12`); pip resolves this automatically.
 
@@ -9,7 +9,7 @@ There are two supported ways to install MoleditPy on macOS:
 
 -----
 
-## **Method A: moleditpy-installer (Recommended)**
+## Method A: moleditpy-installer (recommended)
 
 1.  **Install the Python package**
 
@@ -55,15 +55,15 @@ See the [moleditpy-installer README](https://github.com/HiroYokoyama/python_mole
 
 -----
 
-## **Method B: Conda Environment**
+## Method B: Conda environment
 
 This procedure is designed to ensure library compatibility, which can often be an issue with GUI applications.
 
-### **Prerequisites**
+### Prerequisites
 
 * Anaconda or Miniconda must be installed on your Mac.
 
-### **Step 1: Create and Activate a New Conda Environment**
+### Step 1: create and activate a new Conda environment
 
 First, create a clean virtual environment dedicated to moleditpy.
 
@@ -81,7 +81,7 @@ First, create a clean virtual environment dedicated to moleditpy.
    ```
    Confirm that the terminal prompt now starts with (moleditpy-env).
 
-### **Step 2: Install moleditpy**
+### Step 2: install moleditpy
 
 With all the necessary dependencies in place, install moleditpy itself using pip.
 
@@ -95,7 +95,7 @@ With all the necessary dependencies in place, install moleditpy itself using pip
    pip install numpy==2.3.3 openbabel-wheel==3.1.1.22 PyQt6==6.9.1 QtPy==2.4.3 rdkit==2025.3.6 vtk==9.5.2 pyvista==0.46.3 pyvistaqt==0.11.3 moleditpy
    ```
 
-### **Step 3: Launch moleditpy**
+### Step 3: launch moleditpy
 
 Once the installation is complete, launch moleditpy as a GUI application.
 
@@ -107,7 +107,7 @@ Once the installation is complete, launch moleditpy as a GUI application.
 
    If the moleditpy GUI window appears, the environment setup is successful. Confirm the installed version with `moleditpy --version`.
 
-### **Upgrading and Uninstalling (Conda method)**
+### Upgrading and uninstalling (Conda method)
 
 ```shell
 conda activate moleditpy-env
@@ -120,3 +120,9 @@ To remove the environment entirely:
 conda deactivate
 conda env remove -n moleditpy-env
 ```
+
+## See also
+
+- [Shortcut (macOS)](./Shortcut-MacOS) — creating a shortcut manually
+- [Installation for Windows](./Installation-for-Windows) / [Linux](./Installation-for-Linux) / [with Docker](./Installation-with-Docker)
+- [Troubleshooting Common Issues](./Troubleshooting-Common-Issues)
