@@ -1,8 +1,8 @@
 # 力場の選択: MMFF (94/94s) と UFF
 
-3D構造の「再度最適化（クリーンアップ）」では、分子のエネルギーを計算するための「力場（Force Field）」を選択します。力場によって得意分野と対応元素が大きく異なるため、目的に応じた選択が重要です。
+**Optimize 3D** を実行する際は、分子のエネルギーを計算するための力場を選択します。このページでは MMFF と UFF を比較し、分子に合った選択ができるようにします。
 
-### 概要: MMFF vs UFF
+## 概要: MMFF vs UFF
 
 | 特徴 | MMFF (Merck Molecular Force Field) | UFF (Universal Force Field) |
 | :--- | :--- | :--- |
@@ -12,7 +12,7 @@
 
 ---
 
-### MMFF (Merck Molecular Force Field)
+## MMFF (Merck Molecular Force Field)
 
 * **特徴**:
     * 製薬会社メルク（Merck）によって、**医薬品設計（ドラッグデザイン）**のために開発された力場です。
@@ -24,7 +24,7 @@
 
 ---
 
-### "94" と "94s" の違い
+## "94" と "94s" の違い
 
 `MMFF94`と`MMFF94s`は、どちらも同じMMFFのパラメータセットですが、わずかな違いがあります。
 
@@ -39,7 +39,7 @@
 
 ---
 
-### UFF (Universal Force Field)
+## UFF (Universal Force Field)
 
 * **特徴**:
     * 「Universal（普遍的）」という名前の通り、**周期表のほぼ全ての元素に対応**していることが最大の強みです。
@@ -51,11 +51,11 @@
 
 ---
 
-### 力場を選択する場所
+## 力場を選択する場所
 
-力場・バックエンドの選択は `Settings` \> `3D Optimization Settings`（**Optimize 3D** ボタンおよび `Ctrl+L` のデフォルトを設定）と、`3D Edit` \> `Constrained Optimization...`（実行ごとの「Force Field」ドロップダウン。デフォルトは Settings の値）の2箇所で行えます。**Optimize 3D** ボタンを**右クリック**すると、デフォルト設定を変更せずに別の手法で一度だけ実行できます。詳細はユーザーマニュアルの [5.2. 3D 構造の最適化](./User-Manual-JP#52-3d-構造の最適化) を参照してください。
+力場・バックエンドの選択は **Settings > 3D Optimization Settings**（**Optimize 3D** ボタンおよび `Ctrl+L` のデフォルトを設定）と、**3D Edit > Constrained Optimization...**（実行ごとの「Force Field」ドロップダウン。デフォルトは Settings の値）の 2 箇所で行えます。**Optimize 3D** ボタンを右クリックすると、デフォルト設定を変更せずに別の手法で一度だけ実行できます。詳細はユーザーマニュアルの [3D 構造の最適化](./User-Manual-JP#52-3d-構造の最適化) を参照してください。
 
-### バックエンドと対応する力場
+## バックエンドと対応する力場
 
 | バックエンド | 利用できる力場 |
 | :--- | :--- |
@@ -66,3 +66,10 @@
 > **Linux での注意:** `moleditpy-linux` パッケージは Open Babel を無効化した状態で配布されているため（[Installation for Linux](./Installation-for-Linux) 参照）、Linux では RDKit の力場（MMFF94s/MMFF94/UFF）とプラグイン提供の最適化手法のみが利用可能です。GAFF と Ghemical は Open Babel が必要なため表示されません。
 
 MMFF94/MMFF94s のパラメータが対応していない元素（多くの遷移金属など）を分子が含んでいてセットアップに失敗した場合、MoleditPy はクラッシュせずに自動的に UFF へフォールバックします。そのような分子を継続して扱う場合は、最初から UFF を選んでおくのがよいでしょう。
+
+## 関連ページ
+
+- [User Manual](./User-Manual-JP#52-3d-構造の最適化) — 3D 構造最適化の文脈での説明
+- [Tips for 3D editing](./Tips-for-3D-editing-JP)
+- [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion-JP)
+- [Installation for Linux](./Installation-for-Linux) — Linux で GAFF/Ghemical が使えない理由
