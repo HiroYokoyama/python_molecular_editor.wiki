@@ -1,8 +1,8 @@
-# 3D Structure Generation and Adjustment
+# Tips for 2D to 3D conversion
 
-Moleditpy provides features for generating 3D structures from 2D structural formulas and for subsequently refining those structures.
+MoleditPy provides several ways to generate a 3D structure from a 2D drawing, and to refine it afterward. This page helps you choose between them.
 
-## 1. 3D Structure Generation Methods
+## 3D structure generation methods
 
 MoleditPy supports multiple external libraries (backends) to generate 3D structures. The choice of library impacts the processing speed and the accuracy of the resulting structure.
 
@@ -43,7 +43,7 @@ Open Babel is renowned for its high-speed chemical format conversion and structu
 
 ---
 
-### Direct Method (2D Coordinate Transfer)
+### Direct method (2D coordinate transfer)
 
 This method is not a generation algorithm; it directly transfers the 2D drawing coordinates into the 3D viewer.
 
@@ -58,11 +58,11 @@ This method is not a generation algorithm; it directly transfers the 2D drawing 
 
 ---
 
-## 2. Post-Generation Structure Adjustment
+## Post-generation structure adjustment
 
 After generating a 3D structure algorithmically, or after modifying it manually, structural adjustments may be necessary.
 
-### Manual Adjustment (3D Drag)
+### Manual adjustment (3D drag)
 
 This feature allows the user to intuitively modify the 3D structure using mouse operations.
 
@@ -76,7 +76,7 @@ This feature allows the user to intuitively modify the 3D structure using mouse 
 
 ---
 
-### Re-optimization (Cleanup)
+### Re-optimization (cleanup)
 
 This feature automatically corrects distorted structures (from manual dragging) or initial structures (from fast generation like Open Babel) into a chemically more plausible state.
 
@@ -89,3 +89,10 @@ This feature automatically corrects distorted structures (from manual dragging) 
     2.  **After generating a 3D structure with Open Babel**: This is strongly recommended to obtain an energetically stable and realistic structure.
 * **Mechanism**:
     * It uses a **Force Field** (such as MMFF94 or UFF) to recalculate the coordinates of each atom, minimizing the molecule's overall potential energy. This process relieves strain and moves the structure toward a stable conformation.
+
+## See also
+
+- [User Manual](./User-Manual#51-2d-to-3d-conversion) — the 2D-to-3D conversion and optimization sections in full
+- [Tips for 3D editing](./Tips-for-3D-editing)
+- [Force Field Selection: MMFF vs. UFF](./Tips-for-force-field-selection-in-3D-optimization)
+- [Installation for Linux](./Installation-for-Linux) — why only RDKit/Direct are available there

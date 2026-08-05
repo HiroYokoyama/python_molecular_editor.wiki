@@ -1,8 +1,8 @@
-# 3D構造の生成と調整
+# Tips for 2D to 3D conversion
 
-Moleditpyは、2D構造式から3D構造を生成し、その後その構造を精密化（refining）するための機能を提供します。
+MoleditPy には、2D の描画から 3D 構造を生成するいくつかの方法と、その後に構造を精密化する機能があります。このページは、状況に応じた選び方を説明します。
 
-## 1. 3D構造の生成方法
+## 3D 構造の生成方法
 
 MoleditPyは、3D構造を生成するために複数の外部ライブラリ（バックエンド）をサポートしています。ライブラリの選択は、処理速度と結果として得られる構造の精度に影響します。
 
@@ -14,9 +14,9 @@ MoleditPyは、3D構造を生成するために複数の外部ライブラリ（
 | **Open Babel** | 非常に速い | **再調整が必要** | 座標を迅速に生成するが、力場による最適化が必要。 |
 | **Direct** | 瞬時 | 2D描画に依存 | 3D埋め込みをバイパス。2D（X,Y）座標を直接使用する。 |
 
-これらはメニューの `Settings` \> `3D Conversion` から切り替えます（[ユーザーマニュアル](./User-Manual-JP#51-2d-から-3d-への変換)にも記載があります）。デフォルトは **Fallback** モードで、RDKit → Open Babel（利用可能な場合）→ Direct の順に自動で試行します。迷ったときはこのままで問題ありませんが、分子の性質が分かっている場合は明示的に選んだ方が良い結果になることがあります（例：大きく歪んだ環系はまず Open Babel で生成してから再最適化する方が速いことが多い、埋め込みが繰り返し失敗する構造には Direct が有効）。
+これらは **Settings > 3D Conversion** から切り替えます（[ユーザーマニュアル](./User-Manual-JP#51-2d-から-3d-への変換)にも記載があります）。デフォルトは **Fallback** モードで、RDKit → Open Babel（利用可能な場合）→ Direct の順に自動で試行します。迷ったときはこのままで問題ありませんが、分子の性質が分かっている場合は明示的に選んだ方が良い結果になることがあります（例：大きく歪んだ環系はまず Open Babel で生成してから再最適化する方が速いことが多い、埋め込みが繰り返し失敗する構造には Direct が有効）。
 
-> **Linux での注意:** `moleditpy-linux` パッケージはライブラリ競合によるセグメンテーション違反を避けるため、Open Babel を無効化した状態で配布されています（[Installation for Linux](./Installation-for-Linux) 参照）。Linux では `Settings` \> `3D Conversion` の Open Babel 関連の項目は無効化され、RDKit と Direct のみが利用できます。
+> **Linux での注意:** `moleditpy-linux` パッケージはライブラリ競合によるセグメンテーション違反を避けるため、Open Babel を無効化した状態で配布されています（[Installation for Linux](./Installation-for-Linux) 参照）。Linux では **Settings > 3D Conversion** の Open Babel 関連の項目は無効化され、RDKit と Direct のみが利用できます。
 
 ---
 
@@ -43,7 +43,7 @@ Open Babelは、その高速な化学フォーマット変換と構造生成で�
 
 ---
 
-### Direct（2D座標の転送）
+### Direct（2D 座標の転送）
 
 このメソッドは生成アルゴリズムではありません。2Dの描画座標を3Dビューアに直接転送します。
 
@@ -58,11 +58,11 @@ Open Babelは、その高速な化学フォーマット変換と構造生成で�
 
 ---
 
-## 2. 生成後の構造調整
+## 生成後の構造調整
 
 アルゴリズムによって3D構造を生成した後、または手動で修正した後、構造の調整が必要になる場合があります。
 
-### 手動調整（3Dドラッグ）
+### 手動調整（3D ドラッグ）
 
 この機能により、ユーザーはマウス操作で直感的に3D構造を変更できます。
 
@@ -90,3 +90,9 @@ Open Babelは、その高速な化学フォーマット変換と構造生成で�
 * **メカニズム**:
     * （MMFF94やUFFなどの）**力場（Force Field）**を使用して各原子の座標を再計算し、分子全体のポテンシャルエネルギーを最小化します。このプロセスにより、歪みが緩和され、構造が安定なコンフォメーションに移行します。
 
+## 関連ページ
+
+- [User Manual](./User-Manual-JP#51-2d-から-3d-への変換) — 2D から 3D への変換と最適化のセクション全体
+- [Tips for 3D editing](./Tips-for-3D-editing-JP)
+- [Force Field Selection: MMFF vs. UFF](./Tips-for-force-field-selection-in-3D-optimization-JP)
+- [Installation for Linux](./Installation-for-Linux) — Linux で RDKit/Direct のみが利用可能な理由
