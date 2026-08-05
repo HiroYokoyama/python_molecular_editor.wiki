@@ -103,13 +103,13 @@
 
 ## 5. プラグインが追加するもの
 
-上記はメイン app 自体が読み書きできるすべての形式です。いくつかの公式プラグインはこれを大きく拡張します — 全カタログは [Official Plugins](./Official-Plugins-JP) を参照してください。特に注目すべきものとして：
+上記はメイン app 自体が読み書きできるすべての形式です。いくつかの公式プラグインはこれを大きく拡張します — 全カタログは [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) を参照してください。特に注目すべきものとして：
 
 - **OpenBabel Conversion Tool** — OpenBabel を介して多くの追加の化学形式をインポートし、複数分子（複数フレーム）にも対応。
 - **Paste from ChemDraw** — ChemDraw のクリップボード形式から直接構造を貼り付け。
 - **Animated XYZ Giffer** — 複数フレーム/トラジェクトリの XYZ ファイルを開き、GIF アニメーションとしてエクスポート。
 - **Blender Export** / **Blender Export Pro** / **POV-Ray Export** — 3D シーンを Blender Python スクリプトや POV-Ray シーンファイルとして外部レンダリング用にエクスポート。
-- **CIF Viewer** — `.cif` 結晶構造ファイルを開く（表示専用。[専用ページ](./Plugin-CIF-Viewer-JP) 参照）。
+- **CIF Viewer** — `.cif` 結晶構造ファイルを開く（表示専用。詳細は [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) を参照）。
 - **Cube File Viewer** / **Cube File Viewer Advanced** / **Mapped Cube Viewer** / **Orbital Comparator** — Gaussian の `.cube` 体積データファイルを開く。
 - **Gaussian FCHK Loader** / **Gaussian Freq Analyzer** / **Gaussian MO Analyzer** — Gaussian の `.fchk`/`.fch`/`.fck` ファイルを開く。
 - **ORCA Result Analyzer** / **ORCA Freq Analyzer** — ORCA の `.out` 出力ファイルを開く。
@@ -122,4 +122,4 @@
 
 - [User Manual](./User-Manual) — File メニューの文脈での解説
 - [Command-Line Options](./Command-Line-Options-JP) — コマンドラインから直接ファイルを開く方法
-- [Official Plugins](./Official-Plugins-JP) — 追加形式を提供するすべてのプラグイン
+- [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) — 追加形式を提供するすべてのプラグイン

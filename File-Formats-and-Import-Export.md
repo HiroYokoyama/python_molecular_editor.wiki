@@ -103,13 +103,13 @@ The **recommended, default** save format (`File ▸ Save Project` / `Ctrl+S`, `S
 
 ## 5. What plugins add on top
 
-The formats above are everything the **main app** itself reads/writes. Several official plugins extend this considerably — see [Official Plugins](./Official-Plugins) for the full catalogue, but notably:
+The formats above are everything the **main app** itself reads/writes. Several official plugins extend this considerably — see the [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) for the full catalogue, but notably:
 
 - **OpenBabel Conversion Tool** — imports many additional chemical formats via OpenBabel, with multi-molecule (multi-frame) support.
 - **Paste from ChemDraw** — pastes structures directly from the ChemDraw clipboard format.
 - **Animated XYZ Giffer** — opens multi-frame/trajectory XYZ files and exports GIF animations.
 - **Blender Export** / **Blender Export Pro** / **POV-Ray Export** — export the 3D scene as a Blender Python script or POV-Ray scene file for external rendering.
-- **CIF Viewer** — opens `.cif` crystal structure files (visualization only; see its [dedicated page](./Plugin-CIF-Viewer)).
+- **CIF Viewer** — opens `.cif` crystal structure files (visualization only; see the [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) for details).
 - **Cube File Viewer** / **Cube File Viewer Advanced** / **Mapped Cube Viewer** / **Orbital Comparator** — open Gaussian `.cube` volumetric-data files.
 - **Gaussian FCHK Loader** / **Gaussian Freq Analyzer** / **Gaussian MO Analyzer** — open Gaussian `.fchk`/`.fch`/`.fck` files.
 - **ORCA Result Analyzer** / **ORCA Freq Analyzer** — open ORCA `.out` output files.
@@ -122,4 +122,4 @@ The formats above are everything the **main app** itself reads/writes. Several o
 
 - [User Manual](./User-Manual) — walkthrough of the File menu in context
 - [Command-Line Options](./Command-Line-Options) — opening a file directly from the command line
-- [Official Plugins](./Official-Plugins) — every plugin that adds an additional format
+- [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) — every plugin that adds an additional format

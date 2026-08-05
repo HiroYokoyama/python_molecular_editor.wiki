@@ -84,9 +84,9 @@ MoleditPy の公式プラグインは、別リポジトリ [`moleditpy-plugins`]
 このコレクションからプラグインを入手する方法は 2 通りあります：
 
 1. **Plugin Explorer（ブラウザ）** — <https://hiroyokoyama.github.io/moleditpy-plugins/explorer/>。プラグインマネージャーの **Explore Plugins Online** ボタンから直接アクセスできます。タグ/説明で閲覧し、`.py`/`.zip` をダウンロードして、プラグインマネージャーのウィンドウにドラッグするか `--install-plugin` を使ってください。
-2. **Plugin Installer プラグイン** — これ自体が公式プラグインの1つです（[Official Plugins](./Official-Plugins-JP) 参照）。インストールすると、`Plugin ▸ Plugin Installer...` から、アプリを離れることなく **MoleditPy の中から** 更新確認とプラグインのインストール/更新ができます。同じ `plugins.json` レジストリを取得し、インストール済みバージョンと比較し、インストール前に各ダウンロードの SHA-256 をレジストリと照合します（不一致の場合はインストールを強制的にブロックします）。取得は常に `http`/`https` 経由のみです。
+2. **Plugin Installer プラグイン** — これ自体が公式プラグインの1つです（[moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) 参照）。インストールすると、`Plugin ▸ Plugin Installer...` から、アプリを離れることなく **MoleditPy の中から** 更新確認とプラグインのインストール/更新ができます。同じ `plugins.json` レジストリを取得し、インストール済みバージョンと比較し、インストール前に各ダウンロードの SHA-256 をレジストリと照合します（不一致の場合はインストールを強制的にブロックします）。取得は常に `http`/`https` 経由のみです。
 
-公式プラグインの全リスト（それぞれが何をするか、メニューのどこに現れるか、必要条件）については **[Official Plugins](./Official-Plugins-JP)** を参照してください。
+公式プラグインの全リスト（それぞれが何をするか、メニューのどこに現れるか、必要条件）については [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) を参照してください。
 
 -----
 
@@ -98,7 +98,7 @@ MoleditPy の公式プラグインは、別リポジトリ [`moleditpy-plugins`]
 
 ## 9. 関連ページ
 
-- [Official Plugins](./Official-Plugins-JP) — すべての公式プラグインの全カタログ
+- [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) — すべての公式プラグインの全カタログ
 - [Command-Line Options](./Command-Line-Options-JP) — `--safe` と `--install-plugin` の詳細
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) — 読み込みに失敗したプラグインの診断
 - `docs/PLUGIN_DEVELOPMENT_MANUAL_V4.md`（メイン app リポジトリ）— プラグイン開発者向け

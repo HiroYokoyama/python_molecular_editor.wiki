@@ -84,9 +84,9 @@ MoleditPy's official plugins live in a separate repository, [`moleditpy-plugins`
 Two ways to get plugins from this collection:
 
 1. **Plugin Explorer (browser)** — <https://hiroyokoyama.github.io/moleditpy-plugins/explorer/>, reachable directly from the Plugin Manager's **Explore Plugins Online** button. Browse by tag/description, download the `.py`/`.zip`, then drag it onto the Plugin Manager window or use `--install-plugin`.
-2. **Plugin Installer plugin** — itself one of the official plugins (see [Official Plugins](./Official-Plugins)); once installed, `Plugin ▸ Plugin Installer...` lets you check for updates and install/update plugins **from inside MoleditPy**, without leaving the app. It fetches the same `plugins.json` registry, compares your installed versions, verifies every download's SHA-256 against the registry before installing (a mismatch hard-blocks the install), and only ever fetches over `http`/`https`.
+2. **Plugin Installer plugin** — itself one of the official plugins (see the [plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki)); once installed, `Plugin ▸ Plugin Installer...` lets you check for updates and install/update plugins **from inside MoleditPy**, without leaving the app. It fetches the same `plugins.json` registry, compares your installed versions, verifies every download's SHA-256 against the registry before installing (a mismatch hard-blocks the install), and only ever fetches over `http`/`https`.
 
-For the full list of official plugins — what each one does, where it appears in the menus, and its requirements — see **[Official Plugins](./Official-Plugins)**.
+For the full list of official plugins — what each one does, where it appears in the menus, and its requirements — see the [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki).
 
 -----
 
@@ -98,7 +98,7 @@ Plugins run with the same privileges as MoleditPy itself and have no sandboxing 
 
 ## 9. See also
 
-- [Official Plugins](./Official-Plugins) — full catalogue of every official plugin
+- [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) — full catalogue of every official plugin
 - [Command-Line Options](./Command-Line-Options) — `--safe` and `--install-plugin` in full
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues) — diagnosing a plugin that fails to load
 - `docs/PLUGIN_DEVELOPMENT_MANUAL_V4.md` (main app repo) — for plugin authors
