@@ -17,7 +17,7 @@ Standard 2D-to-3D conversion (embedding) and 3D structural optimization using RD
 
 | Requirement | Detail |
 | --- | --- |
-| MoleditPy | The XYZ Editor plugin declares `PLUGIN_SUPPORTED_MOLEDITPY_VERSION = ">=4.0.0, <5.0.0"`, so any MoleditPy 4.x release works (the current release is 4.5.1) |
+| MoleditPy | The XYZ Editor plugin declares `PLUGIN_SUPPORTED_MOLEDITPY_VERSION = ">=4.0.0, <5.0.0"`, so any MoleditPy 4.x release works |
 | Plugin download | Find and install XYZ Editor from the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?q=XYZ+Editor), or browse the [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki). Installation works the same as any other plugin — see [Using Plugins](./Using-Plugins) |
 
 ## See also

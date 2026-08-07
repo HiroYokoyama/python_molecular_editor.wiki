@@ -417,7 +417,6 @@ MoleditPy は Python スクリプトによる機能拡張をサポートして�
 
 ## 11. バージョン情報・ライセンス
 
-- **バージョン:** 4.5.1
 - **作者:** Hiromichi Yokoyama
 - **ライセンス:** GPL-3.0
 - **リポジトリ:** <https://github.com/HiroYokoyama/python_molecular_editor>

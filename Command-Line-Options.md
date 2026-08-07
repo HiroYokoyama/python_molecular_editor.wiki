@@ -35,7 +35,7 @@ Standard argparse help text; prints usage and exits.
 
 ```bash
 moleditpy --version
-# MoleditPy 4.5.1
+# MoleditPy <version>
 ```
 
 ### `--safe`

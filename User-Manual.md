@@ -417,7 +417,6 @@ See [Keyboard Shortcuts](./Keyboard-Shortcuts) for the complete reference. The m
 
 ## 11. Version / license
 
-- **Version:** 4.5.1
 - **Author:** Hiromichi Yokoyama
 - **License:** GPL-3.0
 - **Repository:** <https://github.com/HiroYokoyama/python_molecular_editor>
