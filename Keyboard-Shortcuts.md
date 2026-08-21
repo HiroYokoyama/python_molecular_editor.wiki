@@ -99,7 +99,7 @@ These are standard `QAction` shortcuts, active anywhere in the main window (not 
 | :--- | :--- |
 | `Ctrl+N` | New |
 | `Ctrl+O` | Open Project... |
-| `Ctrl+S` | Save Project |
+| `Ctrl+S` | Save Project — on a document opened from `.pmeraw` this opens **Save As** instead, since 4.7.0 never writes the legacy pickle back |
 | `Ctrl+Shift+S` | Save Project As... |
 | `Ctrl+Q` | Quit |
 

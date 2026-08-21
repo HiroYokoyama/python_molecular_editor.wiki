@@ -283,8 +283,8 @@ Perform file operations from the **File** menu. See [File Formats and Import/Exp
 ### 6.1. Project files (.pmeprj)
 
 - **New** (`Ctrl+N`) — clears all current work and starts a new session (confirms first if there are unsaved changes).
-- **Open Project...** (`Ctrl+O`) — opens a previously saved project file (`.pmeprj` or `.pmeraw`).
-- **Save Project** (`Ctrl+S`) — overwrites the current project file (opens **Save As** if none is set yet). `.pmeprj` (JSON) is the recommended format.
+- **Open Project...** (`Ctrl+O`) — opens a previously saved project file (`.pmeprj` or `.pmeraw`). A `.pmeraw` file is a Python pickle and can execute arbitrary code when read, so opening one always asks for confirmation first (`Cancel` is the default button) — from the menu, a drag-and-drop, or the command line alike.
+- **Save Project** (`Ctrl+S`) — overwrites the current project file (opens **Save As** if none is set yet). `.pmeprj` (JSON) is the recommended format. A file opened from `.pmeraw` is read-only: `Ctrl+S` never writes the legacy pickle back and opens **Save As** (which only writes `.pmeprj`) instead.
 - **Save Project As...** (`Ctrl+Shift+S`) — saves the current work as a project file under a new name or location.
 
 ### 6.2. Import
@@ -343,7 +343,7 @@ Configure 2D and 3D display settings via **Settings > Settings...**. Click **App
 | Atom font bold / italic / underline | Bold on, italic/underline off |
 | Use bond color for atom labels | Off |
 | Template snapping distance (px) | `14.0` |
-| Bond (drag) snapping distance (px) | `14.0` |
+| Atom hit / snap distance (px) — screen pixels, zoom-independent; covers bond-drag snapping, keyboard instant-edit under the cursor, and hover highlight / click hit areas (called "Bond snapping distance" before 4.7.0) | `14.0` |
 | Enable atom fusing for templates | On |
 | Template fusing distance (px) | `7.0` |
 
