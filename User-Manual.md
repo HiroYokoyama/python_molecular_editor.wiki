@@ -343,7 +343,7 @@ Configure 2D and 3D display settings via **Settings > Settings...**. Click **App
 | Atom font bold / italic / underline | Bold on, italic/underline off |
 | Use bond color for atom labels | Off |
 | Template snapping distance (px) | `14.0` |
-| Atom hit / snap distance (px) — screen pixels, zoom-independent; covers bond-drag snapping, keyboard instant-edit under the cursor, and hover highlight / click hit areas (called "Bond snapping distance" before 4.7.0) | `14.0` |
+| Atom hit / snap distance (px) (was "Bond snapping distance") | `14.0` |
 | Enable atom fusing for templates | On |
 | Template fusing distance (px) | `7.0` |
 
