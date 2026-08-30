@@ -149,7 +149,7 @@ In **Select** mode, select atoms or bonds and use **Edit > Copy** (`Ctrl+C`) or 
 
 ### 4.6. Other edit/view functions
 
-- **Clean Up 2D** — click the **Clean Up 2D** button at bottom left, or press `Ctrl+J`, to re-layout the 2D structure with RDKit's `Compute2DCoords`.
+- **Clean Up 2D** — click the **Clean Up 2D** button at bottom left, or press `Ctrl+J`, to re-layout the 2D structure with RDKit's `Compute2DCoords`. The algorithm and its options are configurable in the **2D Cleanup** settings tab.
 - **Rotate 2D...** — **Edit > Rotate 2D...** (`Ctrl+R`) opens a dialog to rotate the 2D molecule by a specified angle.
 - **Add Hydrogens** — **Edit > Add Hydrogens** adds explicit hydrogen atoms based on each atom's current implicit valence (RDKit's `AddHs`).
 - **Remove Hydrogens** — **Edit > Remove Hydrogens** removes all hydrogen atoms.
@@ -333,19 +333,38 @@ Configure 2D and 3D display settings via **Settings > Settings...**. Click **App
 | --- | --- |
 | 2D canvas background color | `#FFFFFF` |
 | Bond color | `#222222` |
-| Bond width | `2.0` |
-| Double/triple bond spacing | `3.5` |
+| Bond width | `3.0` |
+| Double bond spacing | `5.0` |
+| Triple bond spacing | `6.0` |
 | Bond cap style (Round/Flat/Square) | `Round` |
-| Wedge bond width | `6.0` |
+| Wedge bond width | `8.0` |
 | Dash count | `8` |
-| Atom label font size | `20` |
+| Atom label font size | `22` |
 | Atom font family | `Arial` |
 | Atom font bold / italic / underline | Bold on, italic/underline off |
 | Use bond color for atom labels | Off |
 | Template snapping distance (px) | `14.0` |
 | Atom hit / snap distance (px) (was "Bond snapping distance") | `14.0` |
 | Enable atom fusing for templates | On |
-| Template fusing distance (px) | `7.0` |
+| Template fusing distance (px) | `5.0` |
+
+**2D Cleanup tab:**
+
+Controls how **Clean Up 2D** (`Ctrl+J`) regenerates the layout.
+
+| Setting | Default |
+| --- | --- |
+| Prefer CoordGen for cleanup | Off |
+| Canonical orientation | On |
+| Use ring templates | Off |
+| Straighten bonds | Off |
+| Avoid clashes | Off |
+
+- **Prefer CoordGen** switches to RDKit's CoordGen algorithm, which usually lays out rings more cleanly. CoordGen ignores *canonical orientation*, *ring templates* and *avoid clashes*, so those three are greyed out while it is on.
+- **Canonical orientation** rotates the result into RDKit's canonical orientation. Cleanup always regenerates coordinates from scratch, so turning this off yields the generator's raw orientation — it does *not* preserve the orientation from before cleanup.
+- **Use ring templates** applies RDKit's built-in shapes for strained polycyclic systems; only a small set of ring systems has a template, so most structures are unchanged.
+- **Straighten bonds** rotates the result so most bonds sit at 30°/90°. This applies with either generator.
+- **Avoid clashes** samples extra layouts to reduce overlap, mostly helping flexible acyclic chains, and is slower on large molecules.
 
 **Scene (3D) tab:**
 
