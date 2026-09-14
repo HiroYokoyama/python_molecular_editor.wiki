@@ -76,6 +76,19 @@ moleditpy-installer --uninstall   # if you used the installer for shortcuts/MIME
 pip uninstall moleditpy-linux
 ```
 
+### Latest Ubuntu: blank window / GL errors on launch
+
+On current Ubuntu releases (24.04 LTS and newer), the app may fail to render or crash on first launch even after `libxcb-cursor0` is installed. If that happens, set these before running `moleditpy` (or bake them into your `.desktop` launcher's `Exec=` line — see [Shortcut (Linux)](./Shortcut-Linux)):
+
+```bash
+export QT_QPA_PLATFORM=xcb
+export MESA_GL_VERSION_OVERRIDE=3.2
+export MESA_GLSL_VERSION_OVERRIDE=150
+moleditpy
+```
+
+This forces the Qt `xcb` platform plugin and raises the OpenGL/GLSL version Mesa reports, which the 3D view's VTK pipeline needs. It's most often necessary on recent Ubuntu because of its newer default Mesa/Wayland stack; older distros or systems with a discrete GPU driver typically don't need it. See [Troubleshooting Common Issues](./Troubleshooting-Common-Issues) if this doesn't resolve it.
+
 ### Raspberry Pi
 
 If MoleditPy crashes on launch or fails to render on Raspberry Pi OS, see [Troubleshooting Launch Issues on Raspberry Pi](./Troubleshooting-Launch-Issues-on-Raspberry-Pi).
