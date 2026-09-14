@@ -78,7 +78,7 @@ pip uninstall moleditpy-linux
 
 ### 起動時にウィンドウが真っ白になる、または GL エラーが出る
 
-`libxcb-cursor0` を入れてもアプリが描画されない、あるいは起動時にクラッシュする場合、よくある原因は2つの環境変数でカバーできます。この2つは*別々の*問題に対処するものなので、両方同時にではなく一つずつ試してください。
+`libxcb-cursor0` を入れてもアプリが描画されない、あるいは起動時にクラッシュする場合、よくある原因は2つの環境変数でカバーできます。この2つは*別々の*問題に対処する独立したもので、環境によっては片方だけ、あるいは**両方**必要になります — WSLg や、ソフトウェアレンダリングで Wayland デスクトップを動かしている仮想マシンは、2つの条件を同時に満たします。
 
 ```bash
 # 1. Wayland セッションの場合: Qt を X11 (xcb) プラットフォームプラグインに固定する
@@ -86,6 +86,9 @@ QT_QPA_PLATFORM=xcb moleditpy
 
 # 2. ソフトウェアレンダリング / 仮想マシン / リモートデスクトップの場合: Mesa が報告する OpenGL バージョンを上げる
 MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy
+
+# 3. 両方の条件に当てはまる場合（例: WSLg、GPU パススルーなしの Wayland 仮想マシン）
+QT_QPA_PLATFORM=xcb MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy
 ```
 
 **それぞれが当てはまる条件:**
@@ -93,7 +96,7 @@ MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy
 - `QT_QPA_PLATFORM=xcb` は、Qt の wayland プラグインが正しく動かない **Wayland セッション**向けです。`echo $XDG_SESSION_TYPE` で確認できます。これはディストリビューションのバージョンとは関係ありません — GNOME は Ubuntu では 22.04 以降、Fedora ではさらに前から Wayland が既定です。なお `xcb` を強制するとウィンドウが XWayland 経由になるため、HiDPI や分数スケーリングの表示が悪化することがあります。本当に必要な場合だけ使ってください。
 - `MESA_GL_VERSION_OVERRIDE` / `MESA_GLSL_VERSION_OVERRIDE` は、Mesa の **compatibility profile** が報告する OpenGL バージョンが 3D ビューの VTK パイプラインの要求に満たない環境向けです。典型的には、ソフトウェアレンダリング（llvmpipe）、仮想マシン、VNC/リモートデスクトップ、WSLg、古い内蔵 GPU ドライバなどです。`glxinfo | grep "OpenGL version"` で確認できます。これらの変数は報告されるバージョンを*固定*するため、ドライバがすでに 4.x を報告しているマシンではむしろバージョンを下げ、使える描画機能を減らしてしまいます。本当にバージョンが低い場合以外は設定しないでください。
 
-どちらが必要か分かったら、`.desktop` ランチャーの `Exec=` 行に埋め込んでおきます（`Exec=env QT_QPA_PLATFORM=xcb moleditpy %f`）。[Shortcut (Linux)](./Shortcut-Linux-JP) を参照してください。どちらでも解決しない場合は [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) を参照してください。
+上記2つのチェックで自分の環境に何が当てはまるか判断してください。片方だけでは直らず、かつ両方のチェックに当てはまる場合は、2つを併用します。必要なものが分かったら、`.desktop` ランチャーの `Exec=` 行に埋め込んでおきます（`Exec=env QT_QPA_PLATFORM=xcb moleditpy %f`。Mesa の変数も必要ならそれも並べて指定します）。[Shortcut (Linux)](./Shortcut-Linux-JP) を参照してください。これらで解決しない場合は [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) を参照してください。
 
 ### Raspberry Pi
 
