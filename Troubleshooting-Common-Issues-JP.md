@@ -18,7 +18,7 @@ MoleditPy の 3D パネルは起動時に直接構築され、基盤となる Op
 確認すべき点。
 
 - **Linux では**、Mesa/OpenGL のユーザースペースドライバがインストールされていること（ディストロに応じた `libgl1-mesa-dev` 等）、GPU/ソフトウェアレンダリングの経路がまったくない環境で実行しようとしていないことを確認してください。リモートセッション（VNC/RDP/X 転送）は適切な GLX サポートを欠くことがあります — ローカルセッションが最も信頼できる環境です。
-- **最近の Ubuntu（24.04 LTS 以降）では**、ドライバと `libxcb-cursor0` を入れてもウィンドウが真っ白になったり GL エラーが出たりすることがあります。`QT_QPA_PLATFORM=xcb MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy` で起動してください — Qt の `xcb` プラットフォームプラグインを強制し、Mesa が報告する OpenGL/GLSL のバージョンを 3D ビューの VTK パイプラインが必要とする水準まで上げます。
+- **Wayland セッションの場合**（`echo $XDG_SESSION_TYPE` が `wayland` を返す）、Qt を X11 プラットフォームプラグインに固定してみてください：`QT_QPA_PLATFORM=xcb moleditpy`。これとは別に、`glxinfo | grep "OpenGL version"` が 3.2 未満を報告する場合（ソフトウェアレンダリング（llvmpipe）、仮想マシン、VNC、WSLg でよくあります）は `MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy` を試してください。両者は原因が異なるので一つずつ試すこと。Mesa の変数は報告バージョンを*固定*するため、正常なドライバでは逆に機能を落とします。
 - 特定の**高度な 3D 表示スタイルやエフェクト**（PBR、SSAO、EDL、Depth Peeling — 公式の Advanced Rendering/Cube File Viewer Advanced プラグインが追加するもの）でのみクラッシュする場合は、まず組み込みのスタイル（Ball & Stick、CPK、Wireframe、Stick）に切り替えて、問題が基本の VTK パイプラインにあるのかそれらのエフェクトにあるのかを切り分けてください。
 - クラッシュがそもそもグラフィック関連かどうかを確認するには、`QT_QPA_PLATFORM=offscreen` を設定して起動してみてください（下記[Qt platform plugin のエラー](#qt-platform-plugin-のエラーヘッドレスssh-または-ci)参照）。それで問題なく起動するなら、問題は MoleditPy ではなくディスプレイ/OpenGL の設定に固有のものです — ただしこのモードには表示されるウィンドウがないため、原因の切り分けにしか使えず、通常のデスクトップ利用の回避策にはならない点に注意してください。
 
