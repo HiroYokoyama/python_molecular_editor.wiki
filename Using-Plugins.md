@@ -6,7 +6,7 @@ This page is for **end users** who want to install, manage, and use MoleditPy pl
 
 ## 1. What a plugin is
 
-A MoleditPy plugin is a single Python file (or a small folder/zip package) placed in your personal plugin directory. On load, MoleditPy executes it and, depending on which entry point it defines, the plugin can add menu items, export/analysis actions, file openers for new extensions, 3D rendering styles, toolbar buttons, or run automatically on startup. Plugins have full access to the running application (the current molecule, the 2D scene, the 3D viewer) — there is no sandboxing, so only install plugins from sources you trust (see [Safe Mode](#5-safe-mode-recovering-from-a-broken-plugin) below for how to recover if one misbehaves).
+A MoleditPy plugin is a single Python file (or a small folder/zip package) placed in your personal plugin directory. On load, MoleditPy executes it and, depending on which entry point it defines, the plugin can add menu items, export/analysis actions, file openers for new extensions, 3D rendering styles, toolbar buttons, or run automatically on startup. Plugins have full access to the running application (the current molecule, the 2D scene, the 3D viewer) — there is no sandboxing, so only install plugins from sources you trust (see [Safe Mode](#5-safe-mode--recovering-from-a-broken-plugin) below for how to recover if one misbehaves).
 
 -----
 

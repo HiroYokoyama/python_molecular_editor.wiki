@@ -4,6 +4,8 @@ Linux では、MoleditPy は Open Babel を無効化した別パッケージ **`
 
 MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-python = ">=3.9, <3.15"`）。Python 3.9 の場合のみ PyQt6 が `<6.10` に固定されます（それ以外の対応バージョンは `<6.12`）。これは pip が自動的に解決します。
 
+> **はじめに — Linux では起動時のトラブルがよくあります。** Linux のデスクトップ環境は多様で（X11 か Wayland か、GPU ドライバ、Mesa のバージョン、仮想マシンやリモートセッションか）、MoleditPy は起動時に 3D ビューを OpenGL/VTK 上に直接構築し、フォールバックを持ちません。そのため、初回起動でウィンドウが真っ白になったり、そのままクラッシュしたりすることが結構な確率で起こります。その原因はほぼ常にインストールの失敗ではなくグラフィックススタック側です。該当した場合は、入れ直す前にまず下の **[起動時にウィンドウが真っ白になる、または GL エラーが出る](#起動時にウィンドウが真っ白になるまたは-gl-エラーが出る)** を参照してください。
+
 ### 前提条件
 
 * Python 3.x がインストールされていること。  
@@ -91,12 +93,14 @@ MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy
 QT_QPA_PLATFORM=xcb MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy
 ```
 
+この書き方では、環境変数は**その1回の起動にだけ**適用されます。シェルの設定ファイルやシステムには何も書き込まれないので、うまくいかなくても痕跡は残らず、それぞれ安心して試せます。恒久的に設定するのは、どれが必要か分かってからにしてください（この節の最後を参照）。
+
 **それぞれが当てはまる条件:**
 
 - `QT_QPA_PLATFORM=xcb` は、Qt の wayland プラグインが正しく動かない **Wayland セッション**向けです。`echo $XDG_SESSION_TYPE` で確認できます。これはディストリビューションのバージョンとは関係ありません — GNOME は Ubuntu では 22.04 以降、Fedora ではさらに前から Wayland が既定です。なお `xcb` を強制するとウィンドウが XWayland 経由になるため、HiDPI や分数スケーリングの表示が悪化することがあります。本当に必要な場合だけ使ってください。
 - `MESA_GL_VERSION_OVERRIDE` / `MESA_GLSL_VERSION_OVERRIDE` は、Mesa の **compatibility profile** が報告する OpenGL バージョンが 3D ビューの VTK パイプラインの要求に満たない環境向けです。典型的には、ソフトウェアレンダリング（llvmpipe）、仮想マシン、VNC/リモートデスクトップ、WSLg、古い内蔵 GPU ドライバなどです。`glxinfo | grep "OpenGL version"` で確認できます。これらの変数は報告されるバージョンを*固定*するため、ドライバがすでに 4.x を報告しているマシンではむしろバージョンを下げ、使える描画機能を減らしてしまいます。本当にバージョンが低い場合以外は設定しないでください。
 
-上記2つのチェックで自分の環境に何が当てはまるか判断してください。片方だけでは直らず、かつ両方のチェックに当てはまる場合は、2つを併用します。必要なものが分かったら、`.desktop` ランチャーの `Exec=` 行に埋め込んでおきます（`Exec=env QT_QPA_PLATFORM=xcb moleditpy %f`。Mesa の変数も必要ならそれも並べて指定します）。[Shortcut (Linux)](./Shortcut-Linux-JP) を参照してください。これらで解決しない場合は [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) を参照してください。
+上記2つのチェックで自分の環境に何が当てはまるか判断してください。片方だけでは直らず、かつ両方のチェックに当てはまる場合は、2つを併用します。必要なものが分かったら、恒久的に設定します。ターミナルから起動する場合は `~/.bashrc` に `export` 行を追加し、メニューから起動する場合は同じ変数を `.desktop` ランチャーの `Exec=` 行に埋め込みます（`Exec=env QT_QPA_PLATFORM=xcb moleditpy %f`。Mesa の変数も必要ならそれも並べて指定します）。[Shortcut (Linux)](./Shortcut-Linux-JP) を参照してください。これらで解決しない場合は [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) を参照してください。
 
 ### Raspberry Pi
 

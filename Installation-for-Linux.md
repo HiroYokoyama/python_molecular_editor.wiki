@@ -4,6 +4,8 @@ On Linux, MoleditPy is distributed as a separate package, **`moleditpy-linux`**,
 
 MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15"`). On Python 3.9 specifically, PyQt6 is pinned to `<6.10` (all other supported versions use `<6.12`); pip resolves this automatically.
 
+> **Before you start — launch problems on Linux are common.** Linux desktops vary enormously (X11 vs Wayland, GPU driver, Mesa version, VM or remote session), and MoleditPy builds its 3D view directly on OpenGL/VTK at startup with no fallback. A blank window or an outright crash on the first launch happens fairly often, and it is almost always the graphics stack rather than a failed install. If it happens to you, see **[Blank window or GL errors on launch](#blank-window-or-gl-errors-on-launch)** below before reinstalling anything.
+
 ### Prerequisites
 
 * Python 3.x is installed.  
@@ -91,12 +93,14 @@ MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy
 QT_QPA_PLATFORM=xcb MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy
 ```
 
+Written this way the variable applies to **that one launch only** — nothing is written to your shell config or to the system, so a failed attempt leaves no trace and you can safely try each form. Make it permanent only once you know which one you need (see the end of this section).
+
 **When each one applies:**
 
 - `QT_QPA_PLATFORM=xcb` is for **Wayland sessions** where Qt's wayland plugin misbehaves. Check with `echo $XDG_SESSION_TYPE`. This is not tied to a distro version — GNOME has defaulted to Wayland on Ubuntu since 22.04 and on Fedora for much longer. Note that forcing `xcb` routes the window through XWayland, so HiDPI and fractional scaling may look worse; only use it if you actually need it.
 - `MESA_GL_VERSION_OVERRIDE` / `MESA_GLSL_VERSION_OVERRIDE` are for environments where Mesa's **compatibility profile** reports a lower OpenGL version than the 3D view's VTK pipeline needs — typically software rendering (llvmpipe), a virtual machine, VNC/remote desktop, WSLg, or an old integrated GPU driver. Check with `glxinfo | grep "OpenGL version"`. These variables *pin* the reported version, so on a machine whose driver already reports 4.x they will lower it and cost you rendering features. Don't set them unless the version really is too low.
 
-Use the two checks above to decide what applies to your machine; if a single variable doesn't fix it and both checks match, use them together. Once you know what you need, bake it into your `.desktop` launcher's `Exec=` line (`Exec=env QT_QPA_PLATFORM=xcb moleditpy %f`, adding the Mesa variables if you need those too) — see [Shortcut (Linux)](./Shortcut-Linux). See [Troubleshooting Common Issues](./Troubleshooting-Common-Issues) if none of this resolves it.
+Use the two checks above to decide what applies to your machine; if a single variable doesn't fix it and both checks match, use them together. Once you know what you need, make it permanent: add the `export` lines to your `~/.bashrc` for terminal launches, and bake the same variables into your `.desktop` launcher's `Exec=` line (`Exec=env QT_QPA_PLATFORM=xcb moleditpy %f`, adding the Mesa variables if you need those too) — see [Shortcut (Linux)](./Shortcut-Linux). See [Troubleshooting Common Issues](./Troubleshooting-Common-Issues) if none of this resolves it.
 
 ### Raspberry Pi
 
