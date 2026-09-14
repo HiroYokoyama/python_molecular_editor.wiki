@@ -73,7 +73,7 @@ Linux では `moleditpy-linux`（プレーンな `moleditpy` ではない — `p
 
 - 2D から 3D への変換時の RDKit→Open Babel フォールバックは Linux には存在しません — 与えられた分子で RDKit の埋め込みが失敗しても、自動的な再試行はありません。
 - Open Babel を特に必要とする 3D 最適化手法の選択肢は利用できません。
-- これはこのプラットフォームにおける意図的かつ恒久的なトレードオフであり、バグではありません — インストールの全体像については [Installation for Linux](./Installation-for-Linux) ページを参照してください。
+- これはこのプラットフォームにおける意図的かつ恒久的なトレードオフであり、バグではありません — インストールの全体像については [Installation for Linux](./Installation-for-Linux-JP) ページを参照してください。
 
 ## 上級者向け/診断
 
@@ -108,4 +108,4 @@ moleditpy
 - [Command-Line Options](./Command-Line-Options-JP) — `--safe`、`MOLEDITPY_HEADLESS`、`QT_QPA_PLATFORM`
 - [Using Plugins](./Using-Plugins-JP) — インストール、削除、セーフモードでの復旧
 - [File Formats and Import/Export](./File-Formats-and-Import-Export-JP) — MoleditPy が読み書きできる全形式
-- [Installation for Linux](./Installation-for-Linux) / [Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [with Docker](./Installation-with-Docker)
+- [Installation for Linux](./Installation-for-Linux-JP) / [Windows](./Installation-for-Windows-JP) / [macOS](./Installation-for-macOS-JP) / [with Docker](./Installation-with-Docker)

@@ -1,6 +1,6 @@
 # Installation with Docker
 
-このページは Docker で `moleditpy` を実行する方法を扱います。ほとんどのユーザーには `moleditpy-installer`（[Installation for Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [Linux](./Installation-for-Linux) を参照）を使うシンプルな方法をおすすめします。Docker は、ホスト環境に Python の依存関係をインストールせずに、隔離された再現性のある環境が欲しい場合の代替手段です。
+このページは Docker で `moleditpy` を実行する方法を扱います。ほとんどのユーザーには `moleditpy-installer`（[Installation for Windows](./Installation-for-Windows-JP) / [macOS](./Installation-for-macOS-JP) / [Linux](./Installation-for-Linux-JP) を参照）を使うシンプルな方法をおすすめします。Docker は、ホスト環境に Python の依存関係をインストールせずに、隔離された再現性のある環境が欲しい場合の代替手段です。
 
 `moleditpy` のようなGUIアプリケーションは、グラフィックス、ウィンドウシステム、キーボード入力など、多くの複雑なシステムライブラリに依存しています。Dockerを使用することで、これらの依存関係がすべて含まれたコンテナが作成されるため、お使いの環境を汚すことなく、簡単かつ確実にアプリケーションを起動できます。
 
@@ -126,5 +126,5 @@ docker build -t moleditpy-app .
 
 ## 関連ページ
 
-- [Installation for Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [Linux](./Installation-for-Linux) — Docker を使わない方法
+- [Installation for Windows](./Installation-for-Windows-JP) / [macOS](./Installation-for-macOS-JP) / [Linux](./Installation-for-Linux-JP) — Docker を使わない方法
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP)

@@ -16,7 +16,7 @@ MoleditPyは、3D構造を生成するために複数の外部ライブラリ（
 
 これらは **Settings > 3D Conversion** から切り替えます（[ユーザーマニュアル](./User-Manual-JP#51-2d-から-3d-への変換)にも記載があります）。デフォルトは **Fallback** モードで、RDKit → Open Babel（利用可能な場合）→ Direct の順に自動で試行します。迷ったときはこのままで問題ありませんが、分子の性質が分かっている場合は明示的に選んだ方が良い結果になることがあります（例：大きく歪んだ環系はまず Open Babel で生成してから再最適化する方が速いことが多い、埋め込みが繰り返し失敗する構造には Direct が有効）。
 
-> **Linux での注意:** `moleditpy-linux` パッケージはライブラリ競合によるセグメンテーション違反を避けるため、Open Babel を無効化した状態で配布されています（[Installation for Linux](./Installation-for-Linux) 参照）。Linux では **Settings > 3D Conversion** の Open Babel 関連の項目は無効化され、RDKit と Direct のみが利用できます。
+> **Linux での注意:** `moleditpy-linux` パッケージはライブラリ競合によるセグメンテーション違反を避けるため、Open Babel を無効化した状態で配布されています（[Installation for Linux](./Installation-for-Linux-JP) 参照）。Linux では **Settings > 3D Conversion** の Open Babel 関連の項目は無効化され、RDKit と Direct のみが利用できます。
 
 ---
 
@@ -95,4 +95,4 @@ Open Babelは、その高速な化学フォーマット変換と構造生成で�
 - [User Manual](./User-Manual-JP#51-2d-から-3d-への変換) — 2D から 3D への変換と最適化のセクション全体
 - [Tips for 3D editing](./Tips-for-3D-editing-JP)
 - [Force Field Selection: MMFF vs. UFF](./Tips-for-force-field-selection-in-3D-optimization-JP)
-- [Installation for Linux](./Installation-for-Linux) — Linux で RDKit/Direct のみが利用可能な理由
+- [Installation for Linux](./Installation-for-Linux-JP) — Linux で RDKit/Direct のみが利用可能な理由

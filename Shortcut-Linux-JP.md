@@ -1,6 +1,6 @@
 # Linux でのショートカット作成
 
-> **ヒント:** `moleditpy-installer` v3.0 以降では、`moleditpy-installer` を実行するだけで、アプリケーションメニューへの `.desktop` エントリ作成、任意のデスクトップショートカット（`--desktop`）、専用アイコン付きの `.pmeprj` MIME タイプ登録（ユーザー単位は `~/.local/share/applications`、システム全体は `sudo moleditpy-installer --system`）までを自動で行えます。詳しくは **[Installation for Linux](./Installation-for-Linux)** を参照してください。以下の手順は `.desktop` ファイルを手動で作成する場合のためのものです。
+> **ヒント:** `moleditpy-installer` v3.0 以降では、`moleditpy-installer` を実行するだけで、アプリケーションメニューへの `.desktop` エントリ作成、任意のデスクトップショートカット（`--desktop`）、専用アイコン付きの `.pmeprj` MIME タイプ登録（ユーザー単位は `~/.local/share/applications`、システム全体は `sudo moleditpy-installer --system`）までを自動で行えます。詳しくは **[Installation for Linux](./Installation-for-Linux-JP)** を参照してください。以下の手順は `.desktop` ファイルを手動で作成する場合のためのものです。
 
 ## 1. `.desktop` エントリーファイル (moleditpy.desktop) の作成
 
@@ -94,6 +94,6 @@ PCの全ユーザーのメニューに追加します。
 
 ## 関連ページ
 
-- [Installation for Linux](./Installation-for-Linux) — `moleditpy-installer` を使えばこれらを自動化できます
+- [Installation for Linux](./Installation-for-Linux-JP) — `moleditpy-installer` を使えばこれらを自動化できます
 - [Windows でのショートカット作成](./Shortcut-Windows-JP) / [macOS でのショートカット作成](./Shortcut-MacOS-JP)
 - [Keyboard Shortcuts](./Keyboard-Shortcuts-JP)

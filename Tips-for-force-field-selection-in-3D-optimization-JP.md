@@ -63,7 +63,7 @@
 | **Open Babel**（任意の依存関係） | MMFF94s、MMFF94、UFF、**GAFF**（General Amber Force Field）、**Ghemical** |
 | **プラグイン** | インストールされたプラグインが独自の最適化手法を提供する場合、上記2つのメニューで組み込みの力場と並んで表示されます。 |
 
-> **Linux での注意:** `moleditpy-linux` パッケージは Open Babel を無効化した状態で配布されているため（[Installation for Linux](./Installation-for-Linux) 参照）、Linux では RDKit の力場（MMFF94s/MMFF94/UFF）とプラグイン提供の最適化手法のみが利用可能です。GAFF と Ghemical は Open Babel が必要なため表示されません。
+> **Linux での注意:** `moleditpy-linux` パッケージは Open Babel を無効化した状態で配布されているため（[Installation for Linux](./Installation-for-Linux-JP) 参照）、Linux では RDKit の力場（MMFF94s/MMFF94/UFF）とプラグイン提供の最適化手法のみが利用可能です。GAFF と Ghemical は Open Babel が必要なため表示されません。
 
 MMFF94/MMFF94s のパラメータが対応していない元素（多くの遷移金属など）を分子が含んでいてセットアップに失敗した場合、MoleditPy はクラッシュせずに自動的に UFF へフォールバックします。そのような分子を継続して扱う場合は、最初から UFF を選んでおくのがよいでしょう。
 
@@ -72,4 +72,4 @@ MMFF94/MMFF94s のパラメータが対応していない元素（多くの遷�
 - [User Manual](./User-Manual-JP#52-3d-構造の最適化) — 3D 構造最適化の文脈での説明
 - [Tips for 3D editing](./Tips-for-3D-editing-JP)
 - [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion-JP)
-- [Installation for Linux](./Installation-for-Linux) — Linux で GAFF/Ghemical が使えない理由
+- [Installation for Linux](./Installation-for-Linux-JP) — Linux で GAFF/Ghemical が使えない理由

@@ -1,6 +1,6 @@
 # Raspberry Pi での起動トラブルシューティング
 
-Raspberry Pi (Raspberry Pi OS) 環境において、`moleditpy` が起動直後にクラッシュする、または画面が表示されない場合の原因と対処法です。本ガイドは **[Installation for Linux](./Installation-for-Linux)**（`moleditpy-linux` パッケージ）でインストールしていることを前提としています。現時点では、アプリ側が Raspberry Pi の GPU/ドライバを自動検出して以下の回避策を適用することはないため、手動での設定が必要です。
+Raspberry Pi (Raspberry Pi OS) 環境において、`moleditpy` が起動直後にクラッシュする、または画面が表示されない場合の原因と対処法です。本ガイドは **[Installation for Linux](./Installation-for-Linux-JP)**（`moleditpy-linux` パッケージ）でインストールしていることを前提としています。現時点では、アプリ側が Raspberry Pi の GPU/ドライバを自動検出して以下の回避策を適用することはないため、手動での設定が必要です。
 
 ## 発生する現象
 
@@ -81,5 +81,5 @@ render_window.SetMultiSamples(0)
 
 ## 関連ページ
 
-- [Installation for Linux](./Installation-for-Linux)
+- [Installation for Linux](./Installation-for-Linux-JP)
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) — 他のプラットフォームでの OpenGL/VTK や Qt platform plugin の問題

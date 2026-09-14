@@ -66,9 +66,9 @@ moleditpy-installer
 
 詳細な手順や Conda ベースのインストール、Docker を使った方法は各 OS 向けガイドを参照してください。
 
-- [Installation for Windows](./Installation-for-Windows)
-- [Installation for macOS](./Installation-for-macOS)
-- [Installation for Linux](./Installation-for-Linux)（専用パッケージ `moleditpy-linux` を使用）
+- [Installation for Windows](./Installation-for-Windows-JP)
+- [Installation for macOS](./Installation-for-macOS-JP)
+- [Installation for Linux](./Installation-for-Linux-JP)（専用パッケージ `moleditpy-linux` を使用）
 - [Installation with Docker](./Installation-with-Docker)
 
 **起動:**

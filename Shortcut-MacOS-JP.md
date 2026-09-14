@@ -1,6 +1,6 @@
 # macOS でのショートカット作成
 
-> **ヒント:** `moleditpy-installer` v3.0 以降では、`moleditpy-installer` を実行するだけで、署名済みの `MoleditPy.app` ランチャー（`~/Applications`、`--system` 指定時は `/Applications`）を自動生成できます。`.pmeprj` のドキュメントタイプ・アイコン登録や Launch Services への登録も含まれ、さらにインストーラー自身の実行環境の Python インタープリタと正しくペアリングされます（これは以下の手動 Automator 方式ではできません）。詳しくは **[Installation for macOS](./Installation-for-macOS)** を参照してください。以下の手順は、`.app` を自分の手で作成したい場合のためのものです。
+> **ヒント:** `moleditpy-installer` v3.0 以降では、`moleditpy-installer` を実行するだけで、署名済みの `MoleditPy.app` ランチャー（`~/Applications`、`--system` 指定時は `/Applications`）を自動生成できます。`.pmeprj` のドキュメントタイプ・アイコン登録や Launch Services への登録も含まれ、さらにインストーラー自身の実行環境の Python インタープリタと正しくペアリングされます（これは以下の手動 Automator 方式ではできません）。詳しくは **[Installation for macOS](./Installation-for-macOS-JP)** を参照してください。以下の手順は、`.app` を自分の手で作成したい場合のためのものです。
 
 この手順では、`pip install moleditpy` でインストールしたPythonアプリをmacOS上で`.app`アプリケーションとして使えるようにし、独自アイコンを設定します。
 
@@ -122,6 +122,6 @@ chmod +x /Users/<username>/Library/Python/<python_version>/bin/moleditpy
 
 ## 関連ページ
 
-- [Installation for macOS](./Installation-for-macOS) — `moleditpy-installer` を使えばこれらを自動化できます
+- [Installation for macOS](./Installation-for-macOS-JP) — `moleditpy-installer` を使えばこれらを自動化できます
 - [Windows でのショートカット作成](./Shortcut-Windows-JP) / [Linux でのショートカット作成](./Shortcut-Linux-JP)
 - [Keyboard Shortcuts](./Keyboard-Shortcuts-JP)

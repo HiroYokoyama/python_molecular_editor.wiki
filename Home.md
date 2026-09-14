@@ -11,9 +11,9 @@ Repository: https://github.com/HiroYokoyama/python_molecular_editor
 Pages marked **JP** have a Japanese counterpart.
 
 * **Installation**
-  * [Install on Windows](./Installation-for-Windows)
-  * [Install on macOS](./Installation-for-macOS)
-  * [Install on Linux](./Installation-for-Linux)
+  * [Install on Windows](./Installation-for-Windows) — [JP](./Installation-for-Windows-JP)
+  * [Install on macOS](./Installation-for-macOS) — [JP](./Installation-for-macOS-JP)
+  * [Install on Linux](./Installation-for-Linux) — [JP](./Installation-for-Linux-JP)
   * [Install with Docker](./Installation-with-Docker) — [JP](./Installation-with-Docker-JP)
 
   Linux users need `moleditpy-linux`, which resolves the Open Babel library conflict. Open Babel is disabled in that build.
