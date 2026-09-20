@@ -29,7 +29,8 @@ MoleditPy のプラグインは、あなたの個人用プラグインフォル�
 
 すべてのプラグイン操作はメインウィンドウの **Plugin** メニューから始まります。`Plugin ▸ Plugin Manager...` を開くと、検出されたすべてのプラグインが表形式で一覧表示されます：**Status**、**Name**、**Version**、**Author**、**Location**（プラグインフォルダからの相対パス）、**Description**。
 
-- **Status** は色分けされています：緑色の **Loaded**（正常動作）、灰色の **No Entry Point**（ファイルに `initialize()`/`run()`/`autorun()` のいずれも定義されておらず、何も起きなかった）、赤色の **Error (Init): ...** / **Error (Autorun): ...**（起動時にプラグインが例外を投げた。メッセージはその表のセルにそのまま表示され、同じ例外はログにも記録されます — 詳細を探す場所は [Troubleshooting](./Troubleshooting-Common-Issues-JP) を参照）。
+- **Status** は色分けされています：緑色の **Loaded**（正常動作）、灰色の **Disabled**（チェック解除により無効化中）、灰色の **No Entry Point**（ファイルに `initialize()`/`run()`/`autorun()` のいずれも定義されておらず、何も起きなかった）、赤色の **Error (Init): ...** / **Error (Autorun): ...**（起動時にプラグインが例外を投げた。メッセージはその表のセルにそのまま表示され、同じ例外はログにも記録されます — 詳細を探す場所は [Troubleshooting](./Troubleshooting-Common-Issues-JP) を参照）。
+- **有効化 / 無効化チェックボックス** — 各行の **Status** 列の左側にチェックボックスがあります（デフォルトで有効）。チェックを外すとそのプラグインが無効化され、インポートやコード実行を行わずにマネージャー上には表示されたままとなります。設定は `~/.moleditpy/disabled_plugins.json` に保存され、ダイアログを閉じた際および次回起動時に自動反映されます。
 - **Reload Plugins** — プラグインフォルダを再スキャンし、すべてを最初から再実行します。MoleditPy を再起動せずに済みます。プラグインファイルを手動で編集/追加した後に使用します。
 - **Open Plugin Folder** — OS のファイルブラウザで `~/.moleditpy/plugins/` を開きます。
 - **Remove Plugin** — 行を選択してクリックすると、確認プロンプトの後にそのプラグインのファイル（パッケージプラグインの場合はフォルダ全体）を削除します。これは元に戻せません。
