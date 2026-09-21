@@ -45,6 +45,7 @@ Pages marked **JP** have a Japanese counterpart.
 
 * **Plugins**
   * [Using Plugins](./Using-Plugins) — [JP](./Using-Plugins-JP) — installing, managing and removing plugins
+  * [What You Can Do with Plugins](./What-You-Can-Do-with-Plugins) — [JP](./What-You-Can-Do-with-Plugins-JP) — typical use cases, recommended toolchains, and comprehensive plugin problem-solution guide
 
   The official plugins are documented in their own collection, so each project keeps its own reference:
   * [Official plugin catalogue and per-plugin guides](https://github.com/HiroYokoyama/moleditpy-plugins/wiki)
