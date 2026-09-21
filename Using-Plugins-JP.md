@@ -100,7 +100,7 @@ MoleditPy の公式プラグインは、別リポジトリ [`moleditpy-plugins`]
 
 ## 9. 関連ページ
 
-- [プラグインでできること](./What-You-Can-Do-with-Plugins-JP) — 代表的なユースケースと公式プラグインの課題・解決策一覧
+- [プラグインでできること](https://github.com/HiroYokoyama/moleditpy-plugins/wiki/What-You-Can-Do-with-Plugins-JP) — 代表的なユースケースと公式プラグインの課題・解決策一覧
 - [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) — すべての公式プラグインの全カタログ
 - [Command-Line Options](./Command-Line-Options-JP) — `--safe` と `--install-plugin` の詳細
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) — 読み込みに失敗したプラグインの診断
