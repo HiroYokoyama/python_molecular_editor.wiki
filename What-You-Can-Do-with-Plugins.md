@@ -1,10 +1,10 @@
 # What You Can Do with Plugins: Typical Use Cases & Solutions
 
-MoleditPy features an official registry of **77 plugins** spanning quantum chemistry input creation, post-SCF analysis, AI molecular assistants, periodic surface modeling, and publication-grade rendering.
+MoleditPy features an official registry of **76 plugins** spanning quantum chemistry input creation, post-SCF analysis, AI molecular assistants, periodic surface modeling, and publication-grade rendering.
 
 This guide is organized into two parts:
 - **Part I: Typical Use Cases & Recommended Workflows** — End-to-end combinations of plugins for common computational and synthetic chemistry tasks.
-- **Part II: Complete Problem & Solution Matrix** — A comprehensive breakdown of **all 77 plugins** mapping every specific user goal to its corresponding plugin, based on actual plugin capabilities and UI features.
+- **Part II: Complete Problem & Solution Matrix** — A comprehensive breakdown of **all 76 plugins** mapping every specific user goal to its corresponding plugin, based on actual plugin capabilities and UI features.
 
 ---
 
@@ -218,7 +218,6 @@ This guide is organized into two parts:
 | What I want to do | Suggested Plugin | Plugin ID | Key Features & Implementation | Requirements / Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Configure PBR lighting, depth peeling, SSAO, and outlines | **Advanced Rendering** | `advanced_rendering` | Fine-grained rendering controls: PBR materials, depth peeling for translucent surfaces, eye-dome lighting, and outlines. | `pyvista` |
-| Switch MoleditPy to a sleek dark mode theme | **Dark Mode Theme** | `dark_mode_theme` | Applies a unified modern dark stylesheet across the 2D sketcher, 3D viewport, and plugin dialogs. | Built-in |
 | Color specific atoms with custom RGB colors | **Atom Colorizer** | `atom_colorizer` | Select individual atoms in the 3D viewport and assign custom colors for presentations and figures. | Built-in |
 | Color and style specific bonds | **Bond Colorizer** | `bond_colorizer` | Select bonds by index or atom pair and style their color. | Built-in |
 | Overlay Van der Waals contact surface on 3D molecule | **VDW Radii Overlay** | `vdw_radii_overlay` | Computes and displays merged Van der Waals atomic spheres as an interactive translucent overlay. | `pyvista` |
