@@ -19,9 +19,10 @@ This guide is organized into two parts:
      - **Universal Force Field Plugin**: Alternatively, use **`pmeff_plugin`** (universal force field covering all elements $Z=1..118$ with per-term energy decomposition and vibrational minimum verification) when dealing with metal complexes or elements beyond standard force fields, with no external binaries needed.
      - **Semiempirical xTB**: If running on Linux or macOS (or Windows via conda-forge), **`xtb_optimizer`** (GFN2-xTB / GFN1-xTB via `tblite`/`ase`) provides semiempirical quantum-level pre-relaxation. Note that on Windows, `tblite` lacks official PyPI binary wheels and must be installed from conda-forge (`tblite-python`).
   2. **Set Formal Charge & Spin Multiplicity**:
-     - Open **`charge_editor`** to set or adjust individual atoms' formal charges ($-4$ to $+4$) and radical electrons ($0$ to $4$) in an interactive table with 3D viewport picking. The summary bar automatically calculates and displays the net molecular charge and spin multiplicity ($2S+1$) needed for DFT inputs.
+     - **Main App 2D Editor (Default)**: You can set or change formal charges (`+` / `-`) and radical states (`.`) directly on atoms in the main application's 2D canvas using keyboard shortcuts or click operations without needing any plugin.
+     - **Optional Table Tool**: If you are working directly in 3D and prefer a spreadsheet view with 3D click picking, **`charge_editor`** can optionally be used to inspect and adjust atom charges/radicals and read off the summed total charge and spin multiplicity ($2S+1$).
   3. **Aromaticity Probes (Optional)**:
-     - If planning NICS aromaticity calculations, open **`nics_placer`** to automatically detect aromatic rings and place Bq ghost atoms at NICS(0) centers and NICS(1) positions ($1.0\,\text{\AA}$ above and below ring planes).
+     - If planning NICS aromaticity calculations, open **`nics_placer`** to automatically detect aromatic rings and place Bq or H: ghost atoms at NICS(0) ring centroids and NICS(1) probe points (1.0 A above and below ring planes).
   4. **DFT Input Generation**:
      - **ORCA**: Use **`orca_input_generator_pro`** (validates keywords, builds method blocks, configures CPCM/SMD solvents, and handles custom ghost atom symbols) or **`orca_xyz2inp_gui`** for fast template-based inputs.
      - **Gaussian**: Use **`gaussian_input_generator_pro`** (supports multi-job route sections, link0 commands, basis set customization, and solvent models).
@@ -30,8 +31,9 @@ This guide is organized into two parts:
   5. **HPC Job Dispatch & Queue Tracking**:
      - Use **`job_manager`** to submit calculations to remote clusters via SSH (SLURM, PBS/Torque, SGE, LSF) or locally, chain dependent jobs, and pull output files back into MoleditPy.
   6. **Post-SCF & Output Analysis**:
-     - **Vibrational IR spectra & animated modes**: Load output files into **`orca_freq_analyzer`** or **`gaussian_freq_analyzer`** to plot harmonic IR spectra, animate vibrational normal modes in 3D, and export animated GIFs.
-     - **Molecular Orbitals & Densities**: Load Gaussian FCHK files into **`gaussian_mo_analyzer`** (generates Cube volumetric grids for S, P, D, F, G shells) or open ORCA outputs in **`orca_result_analyzer`** (orbital energy levels, TD-DFT UV-Vis spectra, thermochemistry).
+     - **Comprehensive ORCA Output Analysis (Recommended)**: Load `.out` files into **`orca_result_analyzer`** for an all-in-one post-processing dashboard covering SCF convergence, orbital energy diagrams (HOMO/LUMO), vibrational IR spectra, TD-DFT UV-Vis absorption, and NMR chemical shielding.
+     - **Specialized Vibrational IR & Normal Modes**: Use **`orca_freq_analyzer`** or **`gaussian_freq_analyzer`** to plot harmonic IR spectra, animate 3D vibrational normal modes, and export animated GIFs.
+     - **Gaussian Molecular Orbitals**: Load Gaussian FCHK files into **`gaussian_mo_analyzer`** to evaluate basis function coefficients and generate 3D Cube isosurfaces (S, P, D, F, G shells).
      - **Aromaticity Maps**: Load ORCA outputs into **`orca_nics_analyzer`** for 2D NICS contour maps and 3D ICSS isosurfaces.
 
 ---
