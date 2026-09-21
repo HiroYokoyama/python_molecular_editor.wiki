@@ -15,8 +15,9 @@ This guide is organized into two parts:
 
 * **Recommended Toolchain**:
   1. **Structure Optimization (Pre-DFT)**:
-     - Semiempirical: Run **`xtb_optimizer`** (GFN2-xTB / GFN1-xTB via tblite/ASE on a background thread) for fast, quantum-accurate pre-relaxation.
-     - Force field: Or use **`pmeff_plugin`** (universal force field covering $Z=1..118$ with per-term energy decomposition and vibrational minimum verification) with no external binaries required.
+     - **Default Method (Preferred & Cross-Platform)**: Use MoleditPy's built-in **3D Optimization** (`Ctrl+L` / MMFF94 / UFF / Open Babel). It runs natively out-of-the-box across all platforms (Windows, macOS, Linux) without requiring any additional packages.
+     - **Universal Force Field Plugin**: Alternatively, use **`pmeff_plugin`** (universal force field covering all elements $Z=1..118$ with per-term energy decomposition and vibrational minimum verification) when dealing with metal complexes or elements beyond standard force fields, with no external binaries needed.
+     - **Semiempirical xTB**: If running on Linux or macOS (or Windows via conda-forge), **`xtb_optimizer`** (GFN2-xTB / GFN1-xTB via `tblite`/`ase`) provides semiempirical quantum-level pre-relaxation. Note that on Windows, `tblite` lacks official PyPI binary wheels and must be installed from conda-forge (`tblite-python`).
   2. **Set Formal Charge & Spin Multiplicity**:
      - Open **`charge_editor`** to set or adjust individual atoms' formal charges ($-4$ to $+4$) and radical electrons ($0$ to $4$) in an interactive table with 3D viewport picking. The summary bar automatically calculates and displays the net molecular charge and spin multiplicity ($2S+1$) needed for DFT inputs.
   3. **Aromaticity Probes (Optional)**:
