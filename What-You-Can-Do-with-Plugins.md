@@ -59,9 +59,6 @@ This guide is organized into two parts:
   1. **Steric Clash Resolution**: Run **`complex_molecule_untangler`** (uses a Monte Carlo clash-resolution algorithm) to push apart overlapping branches and unknot crowded rings.
   2. **Alkyl Chain Straightening**: Apply **`all-trans_optimizer`** to instantly convert aliphatic carbon and heteroatom chains (C, N, O, P, S, Si) into ideal anti-periplanar ($180^\circ$) all-trans zig-zag conformations.
   3. **Conformer Exploration**: Run **`conformational_search`** to sample multiple low-energy rotamers using RDKit with energy filtering and clustering.
-  4. **Precise Bond & Coordinate Adjustments**:
-     - Open **`bond_editor`** to set exact bond lengths in $\text{\AA}$, modify bond orders, kekulize aromatic bonds, or create bonds by clicking atoms in 3D.
-     - Open **`xyz_editor`** to view and edit Cartesian coordinates $(x, y, z)$ in a spreadsheet table, add ghost atoms, or copy coordinates to clipboard.
 
 ---
 
