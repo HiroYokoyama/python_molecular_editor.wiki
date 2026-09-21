@@ -1,10 +1,10 @@
 # What You Can Do with Plugins: Typical Use Cases & Solutions
 
-MoleditPy features an official registry of **78 plugins** spanning quantum chemistry input creation, post-SCF analysis, AI molecular assistants, periodic surface modeling, and publication-grade rendering.
+MoleditPy features an official registry of **77 plugins** spanning quantum chemistry input creation, post-SCF analysis, AI molecular assistants, periodic surface modeling, and publication-grade rendering.
 
 This guide is organized into two parts:
 - **Part I: Typical Use Cases & Recommended Workflows** — End-to-end combinations of plugins for common computational and synthetic chemistry tasks.
-- **Part II: Complete Problem & Solution Matrix** — A comprehensive breakdown of **all 78 plugins** mapping every specific user goal to its corresponding plugin, based on actual plugin capabilities and UI features.
+- **Part II: Complete Problem & Solution Matrix** — A comprehensive breakdown of **all 77 plugins** mapping every specific user goal to its corresponding plugin, based on actual plugin capabilities and UI features.
 
 ---
 
@@ -24,7 +24,7 @@ This guide is organized into two parts:
   3. **Aromaticity Probes (Optional)**:
      - If planning NICS aromaticity calculations, open **`nics_placer`** to automatically detect aromatic rings and place Bq or H: ghost atoms at NICS(0) ring centroids and NICS(1) probe points (1.0 A above and below ring planes).
   4. **DFT Input Generation**:
-     - **ORCA**: Use **`orca_input_generator_pro`** (validates keywords, builds method blocks, configures CPCM/SMD solvents, and handles custom ghost atom symbols) or **`orca_xyz2inp_gui`** for fast template-based inputs.
+     - **ORCA**: Use **`orca_input_generator_pro`** (validates keywords, builds method blocks, configures CPCM/SMD solvents, and handles custom ghost atom symbols).
      - **Gaussian**: Use **`gaussian_input_generator_pro`** (supports multi-job route sections, link0 commands, basis set customization, and solvent models).
      - **PySCF**: Use **`pyscf_input_generator`** for Python runscripts, or run calculations directly inside MoleditPy using **`pyscf_calculator`** (single-point energy, GeomeTRIC geometry optimization, and frequency analysis).
      - **Other QM engines**: Use **`mopac_input_generator`**, **`gamess_input_generator`**, **`psi4_input_generator`**, or **`nwchem_input_generator`**.
@@ -177,7 +177,6 @@ This guide is organized into two parts:
 | What I want to do | Suggested Plugin | Plugin ID | Key Features & Implementation | Requirements / Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | Create advanced ORCA inputs with keywords and block editor | **ORCA Input Generator Pro** | `orca_input_generator_pro` | Validated ORCA keyword builder, method/basis presets, CPCM/SMD solvation, and coordinate block editor. | Built-in |
-| Rapidly convert XYZ to basic ORCA input format | **ORCA xyz2inp GUI** | `orca_xyz2inp_gui` | Lightweight template GUI for generating quick ORCA inputs. | Built-in |
 | Generate Gaussian input decks (`.gjf` / `.com`) with presets | **Gaussian Input Generator Pro** | `gaussian_input_generator_pro` | Route section builder, memory/processor controls, solvent models, and multi-job step support. | Built-in |
 | Generate clean PySCF Python execution scripts | **PySCF Input Generator** | `pyscf_input_generator` | Generates runnable PySCF scripts configured with methods, basis sets, and spin parameters. | Built-in |
 | Prepare input files for GAMESS (US) | **GAMESS Input Generator** | `gamess_input_generator` | Generates `$CONTRL`, `$BASIS`, `$DATA`, and SCF convergence settings for GAMESS. | Built-in |

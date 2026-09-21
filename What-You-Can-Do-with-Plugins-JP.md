@@ -1,10 +1,10 @@
 # プラグインでできること：代表的なユースケースとおすすめプラグイン
 
-MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分子アシスタント、周期的スラブモデリング、論文用レイトレーシング描画まで、**全 78 個の公式プラグイン**が揃っています。
+MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分子アシスタント、周期的スラブモデリング、論文用レイトレーシング描画まで、**全 77 個の公式プラグイン**が揃っています。
 
 本ガイドは次の2部構成です：
 - **第1部：代表的なユースケースとおすすめワークフロー** — 目的ごとのプラグイン組み合わせ実践例
-- **第2部：全 78 プラグイン対応 課題・解決策一覧表** — 各プラグインの実際の実装・UI機能に基づいた完全インデックス
+- **第2部：全 77 プラグイン対応 課題・解決策一覧表** — 各プラグインの実際の実装・UI機能に基づいた完全インデックス
 
 ---
 
@@ -24,7 +24,7 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
   3. **芳香属性プローブの配置（任意）**:
      - NICS による芳香属性計算を行う場合は、事前に **`nics_placer`** を起動して芳香環中心を自動検出し、NICS(0) 環重心および上下 1.0 Å の NICS(1) プローブ位置へ Bq または H: ゴースト原子を自動配置。
   4. **DFT 入力ファイルの生成**:
-     - **ORCA**: **`orca_input_generator_pro`**（キーワード構文検証、ブロックビルダー、CPCM/SMD 溶媒、Bq ゴースト原子記号に対応）または簡易テンプレートの **`orca_xyz2inp_gui`**。
+     - **ORCA**: **`orca_input_generator_pro`**（キーワード構文検証、ブロックビルダー、CPCM/SMD 溶媒、Bq ゴースト原子記号に対応）。
      - **Gaussian**: **`gaussian_input_generator_pro`**（マルチステップ計算、ルートセクション構文チェック、Link0 コマンド、溶媒モデル設定）。
      - **PySCF**: **`pyscf_input_generator`** で Python 実行スクリプトを出力、または **`pyscf_calculator`** を使って MoleditPy 内で直接単一エネルギー・GeomeTRIC 最適化・振動解析を実行。
      - **その他の計算プログラム**: **`mopac_input_generator`**、**`gamess_input_generator`**、**`psi4_input_generator`**、**`nwchem_input_generator`**。
@@ -177,7 +177,6 @@ MoleditPy には、量子化学計算の入力作成、計算後解析、AI 分�
 | やりたいこと | おすすめプラグイン | プラグイン ID | 主な機能と実装 | 必要な依存・備考 |
 | :--- | :--- | :--- | :--- | :--- |
 | ORCA の高機能な入力ファイルをキーワード検証付きで作成したい | **ORCA Input Generator Pro** | `orca_input_generator_pro` | ORCA キーワードビルダー、ブロックエディタ、CPCM/SMD 溶媒、Bq 原子対応。 | 標準機能 |
-| 現在の XYZ 座標からシンプルな ORCA 入力を素早く生成したい | **ORCA xyz2inp GUI** | `orca_xyz2inp_gui` | 簡易テンプレートによる素早い ORCA 入力ファイル生成。 | 標準機能 |
 | Gaussian 用入力 (`.gjf` / `.com`) を各種プリセットから作成したい | **Gaussian Input Generator Pro** | `gaussian_input_generator_pro` | ルートセクション構文チェック、メモリ・プロセッサ指定、マルチステップ計算対応。 | 標準機能 |
 | PySCF 実行用 Python スクリプトを生成したい | **PySCF Input Generator** | `pyscf_input_generator` | 計算条件や基底関数を設定した実行可能な PySCF Python スクリプトを生成。 | 標準機能 |
 | GAMESS (US) 用の入力デッキを作成したい | **GAMESS Input Generator** | `gamess_input_generator` | `$CONTRL`, `$BASIS`, `$DATA` などの入力カードを生成。 | 標準機能 |
