@@ -100,7 +100,7 @@ Plugins run with the same privileges as MoleditPy itself and have no sandboxing 
 
 ## 9. See also
 
-- [What You Can Do with Plugins](./What-You-Can-Do-with-Plugins) — typical use cases and complete problem-solution guide for all 78 plugins
+- [What You Can Do with Plugins](./What-You-Can-Do-with-Plugins) — typical use cases and complete problem-solution guide for official plugins
 - [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) — full catalogue of every official plugin
 - [Command-Line Options](./Command-Line-Options) — `--safe` and `--install-plugin` in full
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues) — diagnosing a plugin that fails to load

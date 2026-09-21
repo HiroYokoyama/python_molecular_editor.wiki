@@ -1,10 +1,10 @@
 # What You Can Do with Plugins: Typical Use Cases & Solutions
 
-MoleditPy features an official registry of **76 plugins** spanning quantum chemistry input creation, post-SCF analysis, AI molecular assistants, periodic surface modeling, and publication-grade rendering.
+MoleditPy features an official registry of **plugins** spanning quantum chemistry input creation, post-SCF analysis, AI molecular assistants, periodic surface modeling, and publication-grade rendering.
 
 This guide is organized into two parts:
 - **Part I: Typical Use Cases & Recommended Workflows** — End-to-end combinations of plugins for common computational and synthetic chemistry tasks.
-- **Part II: Complete Problem & Solution Matrix** — A comprehensive breakdown of **all 76 plugins** mapping every specific user goal to its corresponding plugin, based on actual plugin capabilities and UI features.
+- **Part II: Complete Problem & Solution Matrix** — A comprehensive breakdown mapping every specific user goal to its corresponding plugin, based on actual plugin capabilities and UI features.
 
 ---
 
@@ -109,7 +109,7 @@ This guide is organized into two parts:
 
 ---
 
-## Part II: Complete Problem & Solution Matrix (All 78 Plugins)
+## Part II: Complete Problem & Solution Matrix
 
 ### 1. Import & Format Conversion
 | What I want to do | Suggested Plugin | Plugin ID | Key Features & Implementation | Requirements / Notes |
