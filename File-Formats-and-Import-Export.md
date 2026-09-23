@@ -33,7 +33,7 @@ The **recommended, default** save format (`File ▸ Save Project` / `Ctrl+S`, `S
 `File ▸ Import ▸ MOL/SDF File...` (`load_mol_file`):
 
 - `.mol` files are read as text, then `fix_mol_block()` patches the counts line to guarantee a valid `V2000` tag if the line doesn't already declare `V2000`/`V3000` (defends against hand-edited or nonstandard MOL files with a malformed counts line).
-- `.sdf` files use `Chem.SDMolSupplier(file_path, removeHs=False)` and take only the **first** molecule in the file — there is no multi-molecule SDF browser in the main app (some plugins, e.g. OpenBabel Conversion Tool, add multi-molecule support).
+- `.sdf` files are decoded with the same encoding fallbacks as XYZ, then read record by record (`utils/sdf_records.py`, `Chem.ForwardSDMolSupplier(..., removeHs=False)`). A file with one molecule loads directly; a file with more than one opens a **Select Molecule** window ("Found N molecules. Please select one:") listing each record's number, name and formula. Unreadable records are shown greyed out and cannot be picked; double-click or OK loads the chosen one, and Cancel leaves the canvas untouched (status bar: *Import cancelled.*).
 - Both paths parse with `sanitize=True`/RDKit defaults and `Chem.Kekulize()`; if the file has no conformer, 2D coordinates are computed (`AllChem.Compute2DCoords`). Stereochemistry (wedge/dash, E/Z) is reassigned and re-wedged from the parsed 3D/2D geometry (`AssignStereochemistry` + `WedgeMolBonds`) — **stereochemistry is preserved even though 2D coordinates may be recalculated**.
 - The imported structure is placed to the right of whatever is already on the canvas (offset by 80 px past the rightmost existing atom) rather than overwriting it — MOL/SDF import is additive, not a replace.
 - Any read/parse failure (`Chem.MolFromMolBlock`/`SDMolSupplier` returning `None`, or any `OSError`/`ValueError`/`RuntimeError`/`AttributeError`/`KeyError`) surfaces as a "MOL Import Error" dialog with the underlying message.
@@ -67,7 +67,7 @@ The **recommended, default** save format (`File ▸ Save Project` / `Ctrl+S`, `S
 
 ### 3D MOL/SDF — import (3D-viewer-only)
 
-`File ▸ Import ▸ 3D MOL/SDF (3D View Only)...` (`load_mol_file_for_3d_viewing`): reads a MOL (with the same `fix_mol_block` counts-line patch) or the first molecule of an SDF, generating a conformer via `AllChem.EmbedMolecule` if the file has none. Also clears the 2D editor and enters 3D-viewer-only mode; `is_xyz_derived` is explicitly `False` for this path (unlike the XYZ import) since a MOL/SDF file has real bond-order/stereo data, not distance-estimated bonds.
+`File ▸ Import ▸ 3D MOL/SDF (3D View Only)...` (`load_mol_file_for_3d_viewing`): reads a MOL (with the same `fix_mol_block` counts-line patch) or an SDF (asking which molecule, as above, when it holds more than one), generating a conformer via `AllChem.EmbedMolecule` if the file has none. Also clears the 2D editor and enters 3D-viewer-only mode; `is_xyz_derived` is explicitly `False` for this path (unlike the XYZ import) since a MOL/SDF file has real bond-order/stereo data, not distance-estimated bonds.
 
 ### MOL — export (3D)
 

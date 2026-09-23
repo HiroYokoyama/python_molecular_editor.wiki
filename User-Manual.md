@@ -180,7 +180,7 @@ MoleditPy provides functions to generate, display, measure, and edit 3D structur
 
 See [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion) for guidance on choosing between these.
 
-**Chirality check:** after each conversion, every stereocenter drawn with a wedge or hash is compared (as R/S) with the 3D result. If any comes out inverted or lost, a **Chirality Check** window lists each one with its drawn and 3D configuration. It stays on top without blocking the main window, and while it is open the 3D view shows chiral labels; closing it restores the **View > Show Chiral Labels** setting. Direct mode, which does not reliably reproduce stereochemistry, is the usual cause — check the wedges at the listed atoms and convert again. Turn the check off in **Settings > 3D Labels**.
+**Stereo check:** after each conversion, every stereocenter drawn with a wedge or hash (R/S) and every double bond labelled E or Z is compared with the 3D result. If any comes out inverted or lost, a **Stereochemistry Check** window lists each one with its drawn and 3D configuration. It stays on top without blocking the main window, and while it is open the 3D view shows chiral and E/Z labels, the wrong ones in red and the correct ones in the usual color; closing it restores the **View > Show Chiral Labels** setting. Flip the listed stereocenters and double bonds manually in the 3D structure. Direct mode, which does not reliably reproduce stereochemistry, is the usual cause. Turn the check off, or also run it after **Optimize 3D** (off by default), in **Settings > 3D Labels**.
 
 ### 5.2. 3D structure optimization
 
@@ -291,9 +291,9 @@ Perform file operations from the **File** menu. See [File Formats and Import/Exp
 
 ### 6.2. Import
 
-- **Import > MOL/SDF File...** — loads a MOL/SDF file as a 2D structure (2D coordinates are recalculated; stereochemistry is preserved). Appended to the canvas, not overwritten.
+- **Import > MOL/SDF File...** — loads a MOL/SDF file as a 2D structure (2D coordinates are recalculated; stereochemistry is preserved). Appended to the canvas, not overwritten. If an SDF file holds more than one molecule, a **Select Molecule** window lists them (number, name and formula) so you can choose which one to load; records that cannot be read are greyed out.
 - **Import > SMILES...** / **Import > InChI...** — dialog to input a string, added to the canvas as a 2D structure.
-- **Import > 3D MOL/SDF (3D View Only)...** — loads a MOL/SDF file with 3D coordinates into the 3D view only (clears the 2D editor); enters 3D viewer mode.
+- **Import > 3D MOL/SDF (3D View Only)...** — loads a MOL/SDF file with 3D coordinates into the 3D view only (clears the 2D editor); enters 3D viewer mode. A multi-molecule SDF asks which molecule to open, as above.
 - **Import > 3D XYZ (3D View Only)...** — loads an XYZ file into the 3D view only, with bonds estimated from interatomic distances; enters 3D viewer mode.
 
 ### 6.3. Export
@@ -393,7 +393,8 @@ Controls how **Clean Up 2D** (`Ctrl+J`) regenerates the layout.
 | Font family (Arial, Courier or Times) | Arial |
 | Font size (shared) | 18 pt |
 | Font style | Bold |
-| Check chirality after 3D conversion | On |
+| Stereo check (R/S, E/Z) after 3D conversion | On |
+| Stereo check (R/S, E/Z) after 3D optimization | Off |
 
 **Display style tabs (Ball & Stick, CPK, Wireframe, Stick):**
 

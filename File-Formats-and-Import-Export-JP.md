@@ -33,7 +33,7 @@
 `File ▸ Import ▸ MOL/SDF File...`（`load_mol_file`）：
 
 - `.mol` ファイルはテキストとして読み込まれた後、`fix_mol_block()` によって、カウント行が `V2000`/`V3000` を宣言していない場合は有効な `V2000` タグになるようパッチされます（手編集された/非標準の MOL ファイルのカウント行不正に対する防御です）。
-- `.sdf` ファイルは `Chem.SDMolSupplier(file_path, removeHs=False)` を使用し、ファイル内の **最初の** 分子のみを取得します — メイン app には複数分子 SDF のブラウザはありません（一部のプラグイン、例えば OpenBabel Conversion Tool が複数分子対応を追加します）。
+- `.sdf` ファイルは XYZ と同じエンコーディングのフォールバックで読み込み、レコードごとに解析します（`utils/sdf_records.py`、`Chem.ForwardSDMolSupplier(..., removeHs=False)`）。分子が 1 つならそのまま読み込み、複数ある場合は **Select Molecule** ウィンドウ（"Found N molecules. Please select one:"）が開き、各レコードの番号・名前・分子式を一覧表示します。読み込めないレコードはグレー表示で選択できません。ダブルクリックまたは OK で選んだ分子を読み込み、Cancel ではキャンバスは変更されません（ステータスバー: *Import cancelled.*）。
 - どちらの経路も RDKit の既定設定で `sanitize=True` としてパースし、`Chem.Kekulize()` を実行します。ファイルにコンフォーマがなければ 2D 座標を計算します（`AllChem.Compute2DCoords`）。立体化学（くさび形/破線、E/Z）は解析済みの 3D/2D 幾何から再割り当て・再くさび形化されます（`AssignStereochemistry` + `WedgeMolBonds`）— **2D 座標が再計算される場合でも立体化学は保持されます**。
 - インポートされた構造は、既に描かれている内容を上書きするのではなく、キャンバス上の既存内容の右側（一番右の原子から 80 px オフセット）に配置されます — MOL/SDF インポートは置き換えではなく追加です。
 - 読み込み/パースに失敗した場合（`Chem.MolFromMolBlock`/`SDMolSupplier` が `None` を返す、または `OSError`/`ValueError`/`RuntimeError`/`AttributeError`/`KeyError` のいずれか）、実際のメッセージ付きで「MOL Import Error」ダイアログが表示されます。
@@ -67,7 +67,7 @@
 
 ### 3D MOL/SDF — インポート（3D ビューア専用）
 
-`File ▸ Import ▸ 3D MOL/SDF (3D View Only)...`（`load_mol_file_for_3d_viewing`）：MOL（同じ `fix_mol_block` カウント行パッチ付き）または SDF の最初の分子を読み込み、ファイルにコンフォーマがなければ `AllChem.EmbedMolecule` でコンフォーマを生成します。こちらも 2D エディタをクリアして 3D ビューア専用モードに入ります。`is_xyz_derived` はこの経路では明示的に `False` です（XYZ インポートとは異なり、MOL/SDF ファイルには距離推定ではない実際の結合次数/立体データがあるためです）。
+`File ▸ Import ▸ 3D MOL/SDF (3D View Only)...`（`load_mol_file_for_3d_viewing`）：MOL（同じ `fix_mol_block` カウント行パッチ付き）または SDF（複数分子なら上と同様に選択）を読み込み、ファイルにコンフォーマがなければ `AllChem.EmbedMolecule` でコンフォーマを生成します。こちらも 2D エディタをクリアして 3D ビューア専用モードに入ります。`is_xyz_derived` はこの経路では明示的に `False` です（XYZ インポートとは異なり、MOL/SDF ファイルには距離推定ではない実際の結合次数/立体データがあるためです）。
 
 ### MOL — エクスポート（3D）
 
