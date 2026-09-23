@@ -180,7 +180,7 @@ MoleditPy provides functions to generate, display, measure, and edit 3D structur
 
 See [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion) for guidance on choosing between these.
 
-**Stereo check:** after each conversion, every stereocenter drawn with a wedge or hash (R/S) and every double bond labelled E or Z is compared with the 3D result. If any comes out inverted or lost, a **Stereochemistry Check** window lists each one with its drawn and 3D configuration. It stays on top without blocking the main window, and while it is open the 3D view shows chiral and E/Z labels, the wrong ones in red and the correct ones in the usual color; closing it restores the **View > Show Chiral Labels** setting. Flip the listed stereocenters and double bonds manually in the 3D structure. Direct mode, which does not reliably reproduce stereochemistry, is the usual cause. Turn the check off, or also run it after **Optimize 3D** (off by default), in **Settings > 3D Labels**.
+**Stereo check:** after each conversion, every stereocenter drawn with a wedge or hash (R/S) and every double bond labelled E or Z is compared with the 3D result. If any comes out inverted or lost, a **Stereochemistry Check** window lists each one with its drawn and 3D configuration. It stays on top without blocking the main window, and while it is open the 3D view shows chiral and E/Z labels, the wrong ones in red and the correct ones in the usual color; closing it restores the **View > Show Chiral Labels** setting. Flip the listed stereocenters and double bonds manually in the 3D structure. Direct mode, which does not reliably reproduce stereochemistry, is the usual cause. Turn the check off, or also run it after **Optimize 3D** (off by default), in **Settings > 3D Scene**.
 
 ### 5.2. 3D structure optimization
 
@@ -381,6 +381,8 @@ Controls how **Clean Up 2D** (`Ctrl+J`) regenerates the layout.
 | Mouse rotation sensitivity | `1.0` (window-size independent multiplier) |
 | Real-time 3D drag | On — updates the structure continuously while dragging; turn off to only apply the move on release. Structures larger than 300 atoms always use release-only updates |
 | Rotate Groups: Follow Mouse | Off — when on, right-drag rotation must start on an atom of the group and that atom follows the cursor |
+| Stereo check (R/S, E/Z) after 3D conversion | On |
+| Stereo check (R/S, E/Z) after 3D optimization | Off |
 
 **3D Labels tab:**
 
@@ -393,8 +395,6 @@ Controls how **Clean Up 2D** (`Ctrl+J`) regenerates the layout.
 | Font family (Arial, Courier or Times) | Arial |
 | Font size (shared) | 18 pt |
 | Font style | Bold |
-| Stereo check (R/S, E/Z) after 3D conversion | On |
-| Stereo check (R/S, E/Z) after 3D optimization | Off |
 
 **Display style tabs (Ball & Stick, CPK, Wireframe, Stick):**
 
