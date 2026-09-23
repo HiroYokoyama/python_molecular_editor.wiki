@@ -154,7 +154,7 @@ In **Select** mode, select atoms or bonds and use **Edit > Copy** (`Ctrl+C`) or 
 - **Add Hydrogens** — **Edit > Add Hydrogens** adds explicit hydrogen atoms based on each atom's current implicit valence (RDKit's `AddHs`).
 - **Remove Hydrogens** — **Edit > Remove Hydrogens** removes all hydrogen atoms.
 - **Select All / Clear All** — **Edit > Select All** (`Ctrl+A`) selects everything; **Edit > Clear All** (`Ctrl+Shift+C`) deletes everything on the canvas.
-- **Show Chiral Labels** — **View > Show Chiral Labels** displays R/S labels for chiral centers in the 3D view.
+- **Show Chiral Labels** — **View > Show Chiral Labels** displays R/S labels for chiral centers in the 3D view. Label colors, font and size are set in **Settings > 3D Labels**.
 
 ## 5. 3D functions
 
@@ -179,6 +179,8 @@ MoleditPy provides functions to generate, display, measure, and edit 3D structur
 | **Direct** | Bypasses 3D embedding; keeps your exact 2D layout (Z = 0), adds missing hydrogens geometrically, and preserves stereochemistry via offset Z-coordinates (±1.5 Å) on wedge/dash atoms |
 
 See [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion) for guidance on choosing between these.
+
+**Chirality check:** after each conversion, every stereocenter drawn with a wedge or hash is compared (as R/S) with the 3D result. If any comes out inverted or lost, a **Chirality Check** window lists each one with its drawn and 3D configuration. It stays on top without blocking the main window, and while it is open the 3D view shows chiral labels; closing it restores the **View > Show Chiral Labels** setting. Direct mode, which does not reliably reproduce stereochemistry, is the usual cause — check the wedges at the listed atoms and convert again. Turn the check off in **Settings > 3D Labels**.
 
 ### 5.2. 3D structure optimization
 
@@ -379,6 +381,19 @@ Controls how **Clean Up 2D** (`Ctrl+J`) regenerates the layout.
 | Mouse rotation sensitivity | `1.0` (window-size independent multiplier) |
 | Real-time 3D drag | On — updates the structure continuously while dragging; turn off to only apply the move on release. Structures larger than 300 atoms always use release-only updates |
 | Rotate Groups: Follow Mouse | Off — when on, right-drag rotation must start on an atom of the group and that atom follows the cursor |
+
+**3D Labels tab:**
+
+| Setting | Default |
+| --- | --- |
+| Label colors — Atom Info: Index / Original ID / XYZ Index / Element Symbol / Coordinates | `#003366` / `#009000` / `#8B0000` / `#000000` / `#000000` |
+| Label colors — Stereo: Chiral (R/S) / E/Z | `#0000FF` / `#006400` |
+| Label colors — Tool: Selection / Measurement / Constraint | `#FFFF00` / `#FF0000` / `#00FFFF` |
+| Background color / opacity (shared; opacity 0 = transparent) | `#808080` / `0.50` |
+| Font family (Arial, Courier or Times) | Arial |
+| Font size (shared) | 18 pt |
+| Font style | Bold |
+| Check chirality after 3D conversion | On |
 
 **Display style tabs (Ball & Stick, CPK, Wireframe, Stick):**
 

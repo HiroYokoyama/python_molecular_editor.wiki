@@ -154,7 +154,7 @@ MoleditPy のメインウィンドウは、主に以下の要素で構成され�
 - **Add Hydrogens** — **Edit > Add Hydrogens** で、各原子の現在の暗黙原子価に基づき（RDKit の `AddHs`）水素原子を明示的に追加します。
 - **Remove Hydrogens** — **Edit > Remove Hydrogens** ですべての水素原子を削除します。
 - **Select All / Clear All** — **Edit > Select All**（`Ctrl+A`）ですべて選択、**Edit > Clear All**（`Ctrl+Shift+C`）でキャンバス上のすべてを削除します。
-- **Show Chiral Labels** — **View > Show Chiral Labels** で、3D ビューに不斉中心の R/S ラベルを表示します。
+- **Show Chiral Labels** — **View > Show Chiral Labels** で、3D ビューに不斉中心の R/S ラベルを表示します。ラベルの色・フォント・サイズは **Settings > 3D Labels** で設定できます。
 
 ## 5. 3D 機能
 
@@ -179,6 +179,8 @@ MoleditPy は、描画した 2D 構造から 3D 構造を生成し、表示、�
 | **Direct** | 3D 埋め込みを行わず、2D の配置（Z = 0）をそのまま保持。不足する水素を幾何学的に追加し、立体化学は Wedge/Dash 原子への Z 座標オフセット（±1.5 Å）で再現 |
 
 各モードの使い分けは [Tips for 2D-to-3D conversion](./Tips-for-2D-to-3D-conversion-JP) を参照してください。
+
+**キラリティーチェック:** 変換のたびに、Wedge/Dash で描いたすべての不斉中心を 3D 構造と R/S で比較します。反転または消失した中心がある場合は **Chirality Check** ウィンドウが開き、該当する原子ごとに 2D で描いた配置と 3D での配置を一覧表示します。常に手前に表示されますがメインウィンドウの操作は妨げず、開いている間は 3D ビューに不斉ラベルを表示します。閉じると **View > Show Chiral Labels** の設定に戻ります。主な原因は立体化学を確実には再現しない Direct モードです。一覧の原子の Wedge/Dash を確認し、再度変換してください。チェックは **Settings > 3D Labels** でオフにできます。
 
 ### 5.2. 3D 構造の最適化
 
@@ -379,6 +381,19 @@ MMFF と UFF の比較・使い分けは [Force Field Selection: MMFF vs. UFF](.
 | マウスの回転感度 | `1.0`（ウィンドウサイズに依存しない倍率） |
 | リアルタイム 3D ドラッグ | オン — ドラッグ中に構造を随時更新。オフではマウスを離した時点で適用。300 原子を超える構造は常にマウスを離した時点での更新 |
 | グループ回転: マウス追従 | オフ（既定） — オンの場合、右ドラッグはグループ内の原子上から開始し、その原子がカーソルに追従 |
+
+**3D Labels タブ:**
+
+| 設定項目 | デフォルト値 |
+| --- | --- |
+| ラベル色 — Atom Info: Index / Original ID / XYZ Index / Element Symbol / Coordinates | `#003366` / `#009000` / `#8B0000` / `#000000` / `#000000` |
+| ラベル色 — Stereo: Chiral (R/S) / E/Z | `#0000FF` / `#006400` |
+| ラベル色 — Tool: Selection / Measurement / Constraint | `#FFFF00` / `#FF0000` / `#00FFFF` |
+| 背景色 / 不透明度（共通。不透明度 0 で透明） | `#808080` / `0.50` |
+| フォント（Arial、Courier、Times） | Arial |
+| フォントサイズ（共通） | 18 pt |
+| フォントスタイル | 太字 |
+| 3D 変換後にキラリティーをチェック | オン |
 
 **表示スタイルタブ (Ball & Stick, CPK, Wireframe, Stick):**
 
