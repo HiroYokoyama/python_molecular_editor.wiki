@@ -62,6 +62,11 @@ Pages marked **JP** have a Japanese counterpart.
 
 This application is a tool for easily drawing molecular structures and visually inspecting their three-dimensional shapes. It combines a modern GUI by **PyQt6**, powerful chemical calculations by **RDKit**, and high-performance 3D rendering by **PyVista**.
 
+## **Videos**
+
+* [MoleditPy: introduction](https://www.youtube.com/watch?v=ccWn9psgBlM) — a short tour of the editor
+* [PySCF Calculator for MoleditPy – DFT, Orbitals & Scans in One Editor](https://www.youtube.com/watch?v=Iwm9JFXpXE4) — the PySCF Calculator plugin in action
+
 ## **Key Features**
 
 ### **1\. 2D Drawing and Editing**
