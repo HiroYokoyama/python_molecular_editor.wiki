@@ -2,6 +2,10 @@
 
 MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15"`). On Python 3.9 specifically, PyQt6 is pinned to `<6.10` (all other supported versions use `<6.12`); pip resolves this automatically.
 
+> **New to Python?** If `python --version` (or `python3 --version`) does not work, set up Python and pip first: **[Installing Python and pip](./Installing-Python-and-pip)**.
+>
+> If you install Python from python.org, run its **Install Certificates.command** afterwards — without it, the Plugin Installer and other online features fail with `CERTIFICATE_VERIFY_FAILED`.
+
 There are two supported ways to install MoleditPy on macOS:
 
 * **Recommended: `moleditpy-installer`** — installs the `moleditpy` package for you and creates a `MoleditPy.app` launcher (in `~/Applications` or `/Applications`) plus the `.pmeprj` file association. See [Method A](#method-a-moleditpy-installer-recommended) below.

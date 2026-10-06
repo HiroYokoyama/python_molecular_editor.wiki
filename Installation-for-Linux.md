@@ -2,6 +2,8 @@
 
 On Linux, MoleditPy is distributed as a separate package, **`moleditpy-linux`**, which ships with Open Babel disabled. This avoids segmentation faults caused by conflicts between Open Babel's native libraries and the system/Qt libraries on many distributions — this is still the current, recommended package for Linux (the plain `moleditpy` PyPI package is built for Windows/macOS only). Because Open Babel is unavailable, 2D-to-3D conversion and force-field optimization on Linux always use the RDKit backend (or Direct mode); see **[Tips for 2D-to-3D conversion](./Tips-for-2D-to-3D-conversion)**.
 
+> **New to Python?** If `python --version` (or `python3 --version`) does not work, set up Python and pip first: **[Installing Python and pip](./Installing-Python-and-pip)**.
+
 MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15"`). On Python 3.9 specifically, PyQt6 is pinned to `<6.10` (all other supported versions use `<6.12`); pip resolves this automatically.
 
 > **Before you start — launch problems on Linux are common.** Linux desktops vary enormously (X11 vs Wayland, GPU driver, Mesa version, VM or remote session), and MoleditPy builds its 3D view directly on OpenGL/VTK at startup with no fallback. A blank window or an outright crash on the first launch happens fairly often, and it is almost always the graphics stack rather than a failed install. If it happens to you, see **[Blank window or GL errors on launch](#blank-window-or-gl-errors-on-launch)** below before reinstalling anything.

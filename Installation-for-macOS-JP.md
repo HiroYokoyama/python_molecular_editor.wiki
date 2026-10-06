@@ -2,6 +2,10 @@
 
 MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-python = ">=3.9, <3.15"`）。Python 3.9 の場合のみ PyQt6 が `<6.10` に固定されます（それ以外の対応バージョンは `<6.12`）。これは pip が自動的に解決します。
 
+> **Python を使うのが初めての場合:** `python --version`（または `python3 --version`）が動かないときは、先に **[Python と pip のインストール](./Installing-Python-and-pip-JP)** を済ませてください。
+>
+> python.org から Python をインストールした場合は、そのあと **Install Certificates.command** を実行してください。実行しないと、Plugin Installer などのオンライン機能が `CERTIFICATE_VERIFY_FAILED` で失敗します。
+
 macOS でのインストール方法は2通りサポートされています。
 
 * **推奨: `moleditpy-installer`** — `moleditpy` パッケージのインストールに加えて、`MoleditPy.app` ランチャー（`~/Applications` または `/Applications`）と `.pmeprj` ファイル関連付けを作成します。下記の [方法 A](#方法-a-moleditpy-installer推奨) を参照してください。

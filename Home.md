@@ -11,6 +11,7 @@ Repository: https://github.com/HiroYokoyama/python_molecular_editor
 Pages marked **JP** have a Japanese counterpart.
 
 * **Installation**
+  * [Installing Python and pip](./Installing-Python-and-pip) — [JP](./Installing-Python-and-pip-JP) — start here if Python is new to you; includes the macOS SSL certificate fix
   * [Install on Windows](./Installation-for-Windows) — [JP](./Installation-for-Windows-JP)
   * [Install on macOS](./Installation-for-macOS) — [JP](./Installation-for-macOS-JP)
   * [Install on Linux](./Installation-for-Linux) — [JP](./Installation-for-Linux-JP)

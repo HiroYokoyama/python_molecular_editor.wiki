@@ -2,6 +2,8 @@
 
 MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15"`). On Python 3.9 specifically, PyQt6 is pinned to `<6.10` (all other supported versions use `<6.12`); pip resolves this automatically, you don't need to pin it yourself.
 
+> **New to Python?** If `python --version` (or `python3 --version`) does not work, set up Python and pip first: **[Installing Python and pip](./Installing-Python-and-pip)**.
+
 There are two supported ways to install MoleditPy on Windows:
 
 * **Recommended: `moleditpy-installer`** — installs the `moleditpy` package for you and can create a Start Menu/Desktop shortcut and register the `.pmeprj` file association. See [Method A](#method-a-moleditpy-installer-recommended) below.

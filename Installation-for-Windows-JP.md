@@ -2,6 +2,8 @@
 
 MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-python = ">=3.9, <3.15"`）。Python 3.9 の場合のみ PyQt6 が `<6.10` に固定されます（それ以外の対応バージョンは `<6.12`）。これは pip が自動的に解決するため、自分でバージョンを指定する必要はありません。
 
+> **Python を使うのが初めての場合:** `python --version`（または `python3 --version`）が動かないときは、先に **[Python と pip のインストール](./Installing-Python-and-pip-JP)** を済ませてください。
+
 Windows でのインストール方法は2通りサポートされています。
 
 * **推奨: `moleditpy-installer`** — `moleditpy` パッケージのインストールに加えて、スタートメニュー/デスクトップのショートカット作成と `.pmeprj` ファイル関連付けの登録を行えます。下記の [方法 A](#方法-a-moleditpy-installer推奨) を参照してください。
