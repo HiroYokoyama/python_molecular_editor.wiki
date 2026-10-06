@@ -114,13 +114,15 @@ python -m moleditpy_installer
 
 ### SSL certificate errors on macOS
 
-**Symptom:** MoleditPy installs and runs, but anything that downloads from the internet fails — the Plugin Installer cannot reach the registry, PubChem lookups fail, and plugins that call an online service report a network error. The log or the terminal shows something like:
+**Symptom:** MoleditPy itself installs and works normally, but **plugins that connect to the internet do not** — for example the Plugin Installer cannot load the plugin list, PubChem name lookups fail, and AI chat plugins cannot reach their service. The plugin's error message, the log, or the terminal contains:
 
 ```
-ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate
+[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed
 ```
 
-**Cause:** the python.org installer for macOS does not set up the root certificates that Python uses to check HTTPS connections. `pip` is not affected, because it carries its own certificate bundle — which is why installation succeeds and only the app's own downloads fail.
+often followed by `unable to get local issuer certificate`.
+
+**Cause:** the python.org installer for macOS does not set up the root certificates that Python uses to check HTTPS connections. `pip` is not affected, because it carries its own certificate bundle — which is why installing MoleditPy succeeds and only the plugins' own connections fail.
 
 **Fix:** run the certificate installer that came with Python. Double-click **Install Certificates.command** in **/Applications/Python 3.x** (use the folder for the version you installed), or run it from Terminal, adjusting the version number:
 

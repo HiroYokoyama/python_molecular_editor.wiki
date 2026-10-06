@@ -4,7 +4,7 @@ MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-pytho
 
 > **Python を使うのが初めての場合:** `python --version`（または `python3 --version`）が動かないときは、先に **[Python と pip のインストール](./Installing-Python-and-pip-JP)** を済ませてください。
 >
-> python.org から Python をインストールした場合は、そのあと **Install Certificates.command** を実行してください。実行しないと、Plugin Installer などのオンライン機能が `CERTIFICATE_VERIFY_FAILED` で失敗します。
+> python.org から Python をインストールした場合は、そのあと **Install Certificates.command** を実行してください。実行しないと、MoleditPy 本体は動いても、インターネットに接続するプラグイン（Plugin Installer、PubChem 検索、AI チャットなど）が `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed` で失敗します。
 
 macOS でのインストール方法は2通りサポートされています。
 

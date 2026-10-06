@@ -2,9 +2,9 @@
 
 このページは、MoleditPy を日常的に使う中で遭遇しがちな問題 — 起動の遅さ、3D ビューやプラグインの不調、ファイルのインポート/エクスポート失敗 — を扱います。ヘッドレス環境や CI でのデバッグ、ログの有効化については、末尾の[上級者向け/診断](#上級者向け診断)セクションを参照してください。
 
-## macOS でダウンロードが失敗する（`CERTIFICATE_VERIFY_FAILED`）
+## macOS でプラグインがインターネットに接続できない（`CERTIFICATE_VERIFY_FAILED`）
 
-MoleditPy は動くのに、Plugin Installer や PubChem 検索などのオンライン機能が `CERTIFICATE_VERIFY_FAILED` で失敗する場合は、Mac の python.org 版 Python にルート証明書が入っていません。**/Applications/Python 3.x** の **Install Certificates.command** をダブルクリックし、MoleditPy を再起動してください。詳細や、プロキシなどほかのネットワークの問題は [Python と pip のインストール › トラブルシューティング](./Installing-Python-and-pip-JP#トラブルシューティング) を参照してください。
+MoleditPy 本体は動くのに、インターネットを使うプラグイン（Plugin Installer、PubChem 検索、AI チャットなど）が `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed` で失敗する場合は、Mac の python.org 版 Python にルート証明書が入っていません。**/Applications/Python 3.x** の **Install Certificates.command** をダブルクリックし、MoleditPy を再起動してください。詳細や、プロキシなどほかのネットワークの問題は [Python と pip のインストール › トラブルシューティング](./Installing-Python-and-pip-JP#トラブルシューティング) を参照してください。
 
 ## 初回起動が遅い
 

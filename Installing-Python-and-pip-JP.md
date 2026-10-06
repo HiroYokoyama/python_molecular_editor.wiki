@@ -114,13 +114,15 @@ python -m moleditpy_installer
 
 ### macOS での SSL 証明書エラー
 
-**症状:** MoleditPy のインストールも起動もできるのに、インターネットからダウンロードする機能だけが失敗します。Plugin Installer がレジストリにつながらない、PubChem の検索が失敗する、オンラインサービスを使うプラグインがネットワークエラーになる、などです。ログやターミナルには次のようなエラーが出ます。
+**症状:** MoleditPy 本体のインストールや操作は普通にできるのに、**インターネットに接続するプラグインが動きません。** たとえば、Plugin Installer でプラグイン一覧を読み込めない、PubChem の名前検索が失敗する、AI チャットのプラグインがサービスにつながらない、などです。プラグインのエラーメッセージやログ、ターミナルに次のように表示されます。
 
 ```
-ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate
+[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed
 ```
 
-**原因:** python.org の macOS 用インストーラーは、Python が HTTPS 接続を検証するためのルート証明書を設定しません。`pip` は自前の証明書を持っているため影響を受けません。そのため、インストールは成功するのに、アプリ自身のダウンロードだけが失敗します。
+続けて `unable to get local issuer certificate` と表示されることもあります。
+
+**原因:** python.org の macOS 用インストーラーは、Python が HTTPS 接続を検証するためのルート証明書を設定しません。`pip` は自前の証明書を持っているため影響を受けません。そのため、MoleditPy のインストールは成功するのに、プラグインの通信だけが失敗します。
 
 **対処:** Python に付属している証明書インストーラーを実行します。**/Applications/Python 3.x**（インストールしたバージョンのフォルダ）にある **Install Certificates.command** をダブルクリックするか、ターミナルで実行します（バージョン番号は合わせてください）。
 

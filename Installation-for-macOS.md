@@ -4,7 +4,7 @@ MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15
 
 > **New to Python?** If `python --version` (or `python3 --version`) does not work, set up Python and pip first: **[Installing Python and pip](./Installing-Python-and-pip)**.
 >
-> If you install Python from python.org, run its **Install Certificates.command** afterwards — without it, the Plugin Installer and other online features fail with `CERTIFICATE_VERIFY_FAILED`.
+> If you install Python from python.org, run its **Install Certificates.command** afterwards — without it, MoleditPy works but plugins that connect to the internet (the Plugin Installer, PubChem lookups, AI chat, …) fail with `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`.
 
 There are two supported ways to install MoleditPy on macOS:
 

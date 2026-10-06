@@ -2,9 +2,9 @@
 
 This page covers problems you may hit while using MoleditPy day to day — slow startup, the 3D view or a plugin misbehaving, and file import/export failures. If you are debugging a headless install, CI run, or want to enable logging, see the [advanced/diagnostic](#advanced--diagnostic) section at the end.
 
-## Downloads fail on macOS (`CERTIFICATE_VERIFY_FAILED`)
+## Plugins cannot connect to the internet on macOS (`CERTIFICATE_VERIFY_FAILED`)
 
-If MoleditPy runs but the Plugin Installer, PubChem lookups or other online features fail with `CERTIFICATE_VERIFY_FAILED`, the python.org Python on your Mac has no root certificates installed. Double-click **Install Certificates.command** in **/Applications/Python 3.x** and restart MoleditPy. Details, plus proxy and other network problems: [Installing Python and pip › Troubleshooting](./Installing-Python-and-pip#troubleshooting).
+If MoleditPy itself works but plugins that use the internet (the Plugin Installer, PubChem lookups, AI chat plugins, …) fail with `[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed`, the python.org Python on your Mac has no root certificates installed. Double-click **Install Certificates.command** in **/Applications/Python 3.x** and restart MoleditPy. Details, plus proxy and other network problems: [Installing Python and pip › Troubleshooting](./Installing-Python-and-pip#troubleshooting).
 
 ## First launch is slow
 
