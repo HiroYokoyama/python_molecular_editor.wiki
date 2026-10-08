@@ -270,7 +270,7 @@ Geometry dialogs close when Undo, Redo, importing a document, or a calculation r
 
 An advanced feature that optimizes the structure (force-field calculation) while holding specific distances, angles, or dihedral angles fixed.
 
-Closing the dialog while optimization is running discards its result without changing the molecule's coordinates. A result is also discarded if the molecule or its geometry changes before completion. Accepted results can be undone. Closing the dialog normally keeps changes made to the constraint list.
+Closing the dialog while optimization is running discards its result without changing the molecule's coordinates. A result is also discarded if the molecule or its geometry changes before completion. Accepted results can be undone. Closing the dialog normally keeps changes made to the constraint list. Closing a running optimization stays responsive; application shutdown completes after the worker exits.
 
 - **Adding constraints** — select **3D Edit > Constrained Optimization...**, click 2/3/4 atoms in the 3D view (for distance/angle/dihedral), then press **Add Constraint** to record the current value in the table.
 - **Editing and deleting** — double-click (or select + `Enter`) the **Value** column to edit directly; select row(s) and press **Remove Selected** or `Delete`/`Backspace` to remove; selecting a row highlights its atoms in cyan.
