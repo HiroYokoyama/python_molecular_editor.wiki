@@ -20,7 +20,7 @@ This walkthrough uses only built-in tools. Install with the [Quick start](./Quic
 3. Click once in the canvas. You should see a six-membered ring with alternating double bonds.
 4. Check the formula in the lower-right status bar: benzene is **C6H6**. Carbon labels and attached hydrogens are normally implicit in the 2D drawing.
 
-![Benzene placed in the left 2D canvas; the right 3D view is still empty](images/first-molecule-2d.png)
+![Benzene placed in the left 2D canvas; the right 3D view is still empty](images/tutorial-benzene-2d.png)
 
 *At this stage, only the 2D drawing exists. The empty 3D panel is expected.*
 
@@ -30,7 +30,7 @@ Use `Ctrl+Z` to undo an accidental placement. Right-click deletes an atom or bon
 
 Click **Convert 2D to 3D** below the left canvas, or press `Ctrl+K`. Wait for the status bar to report completion. The right panel should now show benzene and its hydrogens.
 
-![Benzene shown as a 2D drawing and a generated ball-and-stick 3D model](images/first-molecule-3d.png)
+![Benzene shown as a 2D drawing and a generated ball-and-stick 3D model](images/tutorial-benzene-3d.png)
 
 *The completed conversion in this example used RDKit and MMFF94s. Your camera angle may differ.*
 
@@ -41,18 +41,18 @@ If conversion fails, inspect bond orders, charges, and valence first. Read [2D-t
 ## 3. Measure a bond
 
 1. Click **3D Select** on the top toolbar.
-2. Click two neighboring carbon atoms in the 3D model, in order.
+2. Click a hydrogen atom, then the carbon bonded to it, in the 3D model.
 3. Red labels **1** and **2** identify the picked atoms. The upper-left corner of the 3D panel reports the distance in ångströms (Å).
 
-![Two carbon atoms selected with a distance of 1.395 angstrom shown](images/measure-distance.png)
+![Hydrogen selected as atom 1 and carbon as atom 2, showing an H–C distance of 1.087 angstrom](images/tutorial-benzene-distance.png)
 
-*This geometry gives 1.395 Å for the selected C–C bond. This is an example result, not a value the program forces every bond to take.*
+*This geometry gives 1.087 Å for the selected H–C bond. This is an example measurement; the operation does not constrain the bond to that value.*
 
 Select a third atom for an angle and a fourth for a dihedral. **The selection order matters**: the angle is 1–2–3 and the dihedral is 1–2–3–4.
 
-![Four atoms selected in benzene with distance, angle, and dihedral readouts](images/measure-dihedral.png)
+![Four atoms selected in benzene with distance, angle, and dihedral readouts](images/tutorial-benzene-dihedral.png)
 
-*In this four-atom example, the first pair is H–C, so its 1.087 Å distance differs from the C–C example above. The nearly zero dihedral illustrates the selected atoms' planarity.*
+*This adds the neighboring carbon and hydrogen to the same H–C selection. The readouts show 1.087 Å, 120.00°, and a dihedral close to 0°.*
 
 Click empty space to clear picks. Turn **3D Select** off before rotating with ordinary left-drag gestures. More controls are in [Keyboard Shortcuts](./Keyboard-Shortcuts).
 
@@ -60,11 +60,13 @@ Click empty space to clear picks. Turn **3D Select** off before rotating with or
 
 Save an editable session with **File > Save Project** (`Ctrl+S`) as `benzene.pmeprj`. A project keeps editing state; an exported XYZ is a coordinate file for another program.
 
-For coordinates, use **File > Export > 3D Formats > XYZ File...** or **MOL File...**. Choose **2D Formats** for the drawing rather than the 3D model.
+Use **Export 3D at the bottom right** of the 3D panel and choose **Export as XYZ...** or **Export as MOL...**. **Export as PNG...** saves an image of the current 3D display.
 
-![File Export menu expanded to show 3D MOL, XYZ, PNG, STL, and OBJ/MTL options](images/export-3d.png)
+The menu-bar route **File > Export > 3D Formats** is also available. Use **File > Export > 2D Formats** to export the 2D drawing.
 
-*This menu screenshot uses a different, chiral molecule. The export choices are the same for benzene.*
+![Benzene with the bottom-right Export 3D menu showing MOL, XYZ, and PNG options](images/tutorial-benzene-export.png)
+
+*The bottom-right Export 3D menu is open, with the same benzene molecule used throughout this walkthrough.*
 
 Keep `.obj` and its companion `.mtl` together when sharing a colored 3D model. XYZ stores symbols and coordinates but does not explicitly store bond orders. See [File Formats and Import/Export](./File-Formats-and-Import-Export) for format trade-offs.
 
