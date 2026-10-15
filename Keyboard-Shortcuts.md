@@ -56,8 +56,9 @@ If the cursor is over an atom (or exactly one atom is selected) and no bond was 
 | `+` | Increase formal charge by 1 |
 | `-` | Decrease formal charge by 1 |
 | `.` (period) | Cycle radical electron count 0 → 1 → 2 → 0 |
+| `R` | On a **hovered** atom only: cycle its R/S label R → S → none (stereocenters only; redraws wedges/hashes that disagree) |
 
-Applies to every selected `AtomItem` if there is a selection, otherwise to the atom under the cursor.
+`+`/`-`/`.` apply to every selected `AtomItem` if there is a selection, otherwise to the atom under the cursor.
 
 ### 1.5 Benzene template one-shot placement
 
@@ -163,7 +164,7 @@ Not strictly "keyboard shortcuts," but documented here since they're the 3D-view
 
 ## 4. Practical notes
 
-- Shortcuts are consumed in a strict order inside `keyPressEvent`: benzene one-shot (`4`) → radical (`.`) → charge (`+`/`-`) → atom-symbol change → bond-order/stereo change → Z/E on hover → new-atom-from-bond-order → delete/cancel → `Space` → global mode switch. A key can be "eaten" by an earlier rule even if you expect a later one — e.g. if a bond is selected, `1`/`2`/`3` always retarget that bond's order rather than adding a new atom.
+- Shortcuts are consumed in a strict order inside `keyPressEvent`: benzene one-shot (`4`) → radical (`.`) → charge (`+`/`-`) → R/S label (`R`, hovered atom) → atom-symbol change → bond-order/stereo change → Z/E on hover → new-atom-from-bond-order → delete/cancel → `Space` → global mode switch. A key can be "eaten" by an earlier rule even if you expect a later one — e.g. if a bond is selected, `1`/`2`/`3` always retarget that bond's order rather than adding a new atom.
 - All 2D-editor key handling requires the 2D panel to be in an editable state (`ui_manager.is_2d_editable`); once you enter 3D-viewer-only mode (via `Import ▸ 3D MOL/SDF` or `3D XYZ`, which clears the 2D editor), these keys stop responding until you start a new 2D structure.
 - Standard-key shortcuts (`Undo`, `Redo`, `Cut`, `Copy`, `Paste`, `SelectAll`, `ZoomIn`, `ZoomOut`) resolve through Qt's `QKeySequence.StandardKey`, so their exact key combination follows the OS convention (e.g. `Cmd` instead of `Ctrl` on macOS) rather than being hardcoded.
 
