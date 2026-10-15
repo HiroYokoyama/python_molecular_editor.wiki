@@ -28,42 +28,40 @@ Windows/macOS の単体版には Open Babel と pip が含まれません。追�
 
 ## Windows: PowerShell
 
-環境を保存したいフォルダでターミナルを開き、順番に実行します。
+ターミナルで次の 2 行を順番に実行してください。仮想環境の作成は必須ではありません。
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install moleditpy-installer
-.\.venv\Scripts\python.exe -m moleditpy_installer
-.\.venv\Scripts\moleditpy.exe
+pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
-環境内の Python を直接指定するので、アクティベーション用スクリプトのために PowerShell の実行ポリシーを変更する必要はありません。`py` だけが使える場合、最初の行を `py -m venv .venv` にしてください。作成したショートカットはこの環境を参照するため、環境フォルダを移動・削除しないでください。
+最初の行で本体も自動的にインストールされます。次の行でショートカット・ファイル関連付けを設定できます。
 
 ## macOS / Linux: ターミナル
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install moleditpy-installer
-.venv/bin/python -m moleditpy_installer
-.venv/bin/moleditpy
+pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
-Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場合があります。`venv` がないというエラーが出たら、ディストリビューションの Python venv パッケージを先に導入してください。macOS の python.org 版 Python では、Applications 内の **Install Certificates.command** を実行すると、ネットワークを使うプラグインで HTTPS 証明書を検証できます。
+macOS/Linux で Python のコマンド名が `python3` の場合は、2 行目を `python3 -m moleditpy_installer` とします。`pip` と `python` は同じ Python 環境のものを使ってください。
 
-前提条件・Conda での方法・描画の問題については [Windows](./Installation-for-Windows-JP)、[macOS](./Installation-for-macOS-JP)、[Linux](./Installation-for-Linux-JP) の詳細手順を参照してください。
+仮想環境は必要に応じて利用する選択肢です。Linux で `externally-managed-environment` と表示される場合は、[Python と pip のトラブルシューティング](./Installing-Python-and-pip-JP) にある仮想環境の手順を使い、その中で上の 2 行を実行してください。
+
+Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場合があります。macOS の python.org 版 Python では **Install Certificates.command** も実行してください。詳細は [Windows](./Installation-for-Windows-JP)、[macOS](./Installation-for-macOS-JP)、[Linux](./Installation-for-Linux-JP) のページにあります。
 
 ## インストーラーで行うこと
 
 ターミナル内の対話画面で項目を選び、**Install** を押します。初期値はアプリケーションメニュー **オン**、`.pmeprj` 関連付け **オン**、デスクトップ **オフ**、ユーザー単位です。Python 環境を置き換えるものではなく、その環境を使うランチャーを作成します。
 
-環境を有効化した後は、次の両方が使えます。
+インストーラーの起動には、次の両方が使えます。
 
 ```bash
 python -m moleditpy_installer
 moleditpy-installer
 ```
 
-**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` が `PATH` にない場合も、指定した Python で実行できます。インストールも同じ Python で `python -m pip install moleditpy-installer` と実行します。パッケージ名はハイフン、モジュール名はアンダースコアです。環境を有効化しない場合は、上記の明示的な Python パスを使ってください。
+**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` が `PATH` にない場合も、指定した Python で実行できます。インストールも同じ Python で `pip install moleditpy-installer` と実行します。パッケージ名はハイフン、モジュール名はアンダースコアです。複数の Python がある場合は、`python -m pip install moleditpy-installer` で実行する Python を指定して導入できます。
 
 対話画面を使わない場合は `--no-tui` を付けます。`--desktop`、`--check`、`--exe-path`、`--uninstall` も利用できます。
 
@@ -82,7 +80,7 @@ moleditpy --version
 moleditpy --safe
 ```
 
-この短い形式は、環境が有効、または実行ファイルが `PATH` にある場合に使います。それ以外は、Windows の `.\.venv\Scripts\moleditpy.exe`、macOS/Linux の `.venv/bin/moleditpy` に引数を付けてください。
+仮想環境を選んで使っている場合は、その環境を有効化してから実行してください。
 
 セーフモードはすべてのプラグインの読み込みをスキップします。標準の 2D 描画・3D 変換・測定・出力は使用できます。プラグインを使う場合は通常起動してください。起動できたら、画像付きの [最初の分子を作る](./Your-First-Molecule-JP) に進みます。
 

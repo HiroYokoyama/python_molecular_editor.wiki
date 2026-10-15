@@ -100,7 +100,7 @@ MoleditPy が読み書きできる全形式と、各プラグインが追加す�
 
 ## Linux: 3D 変換が Open Babel にフォールバックしない
 
-Linux では `moleditpy-linux`（プレーンな `moleditpy` ではない — `python -m pip install moleditpy-installer` はプラットフォームに応じて正しい方を自動選択します）をインストールしてください。このディストリビューションでは、Open Babel サポートが無条件に無効化されています。これは、Open Babel にバンドルされたネイティブライブラリと Linux 依存関係スタックの残りの部分とのライブラリ競合を避けるための措置です。結果として。
+Linux では `moleditpy-linux`（プレーンな `moleditpy` ではない — `pip install moleditpy-installer` はプラットフォームに応じて正しい方を自動選択します）をインストールしてください。このディストリビューションでは、Open Babel サポートが無条件に無効化されています。これは、Open Babel にバンドルされたネイティブライブラリと Linux 依存関係スタックの残りの部分とのライブラリ競合を避けるための措置です。結果として。
 
 - 2D から 3D への変換時の RDKit→Open Babel フォールバックは Linux には存在しません — Open Babel は試行されませんが、Fallback モードでは Direct 変換へ進む場合があります。Direct の結果は立体配置を確認してください。
 - Open Babel を特に必要とする 3D 最適化手法の選択肢は利用できません。

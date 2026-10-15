@@ -12,9 +12,9 @@
 
 ## コマンドと Python 環境
 
-**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` も同じインストーラーを起動する有効なコマンドです。モジュール形式は実行ファイルの `PATH` に依存せず、指定した Python を使えます。導入も同じ環境で `python -m pip install moleditpy-installer` と実行してください。
+**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` も同じインストーラーを起動する有効なコマンドです。モジュール形式は実行ファイルの `PATH` に依存せず、指定した Python を使えます。導入も同じ環境で `pip install moleditpy-installer` と実行してください。
 
-以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。新規の仮想環境を使うコピー可能な手順は [クイックスタート](./Quick-Start-JP) にあります。
+以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。[クイックスタート](./Quick-Start-JP) に導入・設定の 2 行を掲載しています。仮想環境は任意の選択肢です。
 
 MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-python = ">=3.9, <3.15"`）。Python 3.9 の場合のみ PyQt6 が `<6.10` に固定されます（それ以外の対応バージョンは `<6.12`）。これは pip が自動的に解決します。
 
@@ -34,7 +34,7 @@ macOS でのインストール方法は2通りサポートされています。
 1.  **Python パッケージのインストール**
 
     ```bash
-    python -m pip install moleditpy-installer
+    pip install moleditpy-installer
     ```
 
     これにより `moleditpy` パッケージが依存関係として自動的にインストールされます。

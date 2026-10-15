@@ -28,42 +28,40 @@ The standalone Windows/macOS packages omit Open Babel and pip. Plugins that need
 
 ## Windows: PowerShell
 
-Open a terminal in a folder where you want to keep the environment. Run each command in order:
+Run these two lines in order in a terminal. Creating a virtual environment is not a required first step.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install moleditpy-installer
-.\.venv\Scripts\python.exe -m moleditpy_installer
-.\.venv\Scripts\moleditpy.exe
+pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
-Using the environment's interpreter directly avoids changing PowerShell's execution policy to activate a script. If only the Python launcher is available, use `py -m venv .venv` for the first line. Keep this environment folder: the generated shortcut points into it.
+The first line also installs the application automatically. The second configures shortcuts and file associations.
 
 ## macOS and Linux: Terminal
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install moleditpy-installer
-.venv/bin/python -m moleditpy_installer
-.venv/bin/moleditpy
+pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
-On Debian/Ubuntu, Qt may also need `sudo apt install libxcb-cursor0`. If creating the environment reports that `venv` is missing, install your distribution's Python venv package first. For python.org Python on macOS, run **Install Certificates.command** from its Applications folder so network-enabled plugins can validate HTTPS certificates.
+If your Python command is named `python3`, use `python3 -m moleditpy_installer` for the second line. Use `pip` and `python` from the same Python environment.
 
-Use the [Windows](./Installation-for-Windows), [macOS](./Installation-for-macOS), or [Linux](./Installation-for-Linux) guide for platform prerequisites, Conda alternatives, and graphics troubleshooting.
+A virtual environment is an option when needed. If Linux reports `externally-managed-environment`, follow the virtual-environment instructions in [Python and pip troubleshooting](./Installing-Python-and-pip), then run the same two lines inside it.
+
+Debian/Ubuntu may also need `sudo apt install libxcb-cursor0` for Qt. For python.org Python on macOS, run **Install Certificates.command**. See the [Windows](./Installation-for-Windows), [macOS](./Installation-for-macOS), and [Linux](./Installation-for-Linux) pages for platform details.
 
 ## What happens in the installer?
 
 The installer opens an interactive terminal interface. Choose components, then press **Install**. Defaults are application-menu entry **on**, `.pmeprj` association **on**, Desktop shortcut **off**, and per-user scope. It creates a launcher; it does not replace the Python environment.
 
-Both commands below are supported after activating the environment:
+Both installer launch commands below are supported:
 
 ```bash
 python -m moleditpy_installer
 moleditpy-installer
 ```
 
-**Prefer `python -m moleditpy_installer`**: it uses the Python you selected even when the `moleditpy-installer` command is missing from `PATH`. Install into that same interpreter with `python -m pip install moleditpy-installer`. The package name uses a hyphen; the Python module uses an underscore. Outside an activated environment, use the explicit interpreter paths shown above.
+**Prefer `python -m moleditpy_installer`**: it uses the Python you selected even when the `moleditpy-installer` command is missing from `PATH`. Install into that same interpreter with `pip install moleditpy-installer`. The package name uses a hyphen; the Python module uses an underscore. If multiple Python versions are installed, `python -m pip install moleditpy-installer` can target the Python used for the installer.
 
 For scripted installation, append `--no-tui`. Other useful options are `--desktop`, `--check`, `--exe-path`, and `--uninstall`:
 
@@ -82,7 +80,7 @@ moleditpy --version
 moleditpy --safe
 ```
 
-These short commands assume the environment is activated or its executables are on `PATH`. Otherwise append the flags to `.\.venv\Scripts\moleditpy.exe` (Windows) or `.venv/bin/moleditpy` (macOS/Linux).
+If you chose to use a virtual environment, activate it before running these commands.
 
 Safe mode skips all plugin loading. It keeps the built-in 2D drawing, 3D conversion, measurement, and export tools available. Start normally to use plugins. If the app opens, continue with [Your first molecule](./Your-First-Molecule), an illustrated walkthrough.
 

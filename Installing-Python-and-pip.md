@@ -111,7 +111,7 @@ Recent distributions block `pip install` into the system Python ([externally-man
 Install MoleditPy with:
 
 ```bash
-python -m pip install moleditpy-installer
+pip install moleditpy-installer
 python -m moleditpy_installer
 ```
 
@@ -182,7 +182,7 @@ Your system or Homebrew Python is protected from `pip install`. Create a virtual
 ```bash
 python3 -m venv ~/moleditpy-env
 source ~/moleditpy-env/bin/activate
-python -m pip install moleditpy-installer
+pip install moleditpy-installer
 ```
 
 Activate the environment (`source ~/moleditpy-env/bin/activate`) each time before running `moleditpy` from a terminal; the shortcut created by `moleditpy-installer` remembers the environment for you.

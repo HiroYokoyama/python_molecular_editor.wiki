@@ -12,9 +12,9 @@
 
 ## コマンドと Python 環境
 
-**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` も同じインストーラーを起動する有効なコマンドです。モジュール形式は実行ファイルの `PATH` に依存せず、指定した Python を使えます。導入も同じ環境で `python -m pip install moleditpy-installer` と実行してください。
+**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` も同じインストーラーを起動する有効なコマンドです。モジュール形式は実行ファイルの `PATH` に依存せず、指定した Python を使えます。導入も同じ環境で `pip install moleditpy-installer` と実行してください。
 
-以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。新規の仮想環境を使うコピー可能な手順は [クイックスタート](./Quick-Start-JP) にあります。
+以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。[クイックスタート](./Quick-Start-JP) に導入・設定の 2 行を掲載しています。仮想環境は任意の選択肢です。
 
 Linux では、MoleditPy は Open Babel を無効化した別パッケージ **`moleditpy-linux`** として配布されています。これは、多くのディストリビューションで Open Babel のネイティブライブラリとシステム/Qt のライブラリが衝突して起きるセグメンテーションフォルトを避けるためです。現在も Linux ではこちらが推奨パッケージです（PyPI の素の `moleditpy` パッケージは Windows/macOS 向けのビルドです）。Open Babel が使えないため、Linux では 2D→3D 変換と力場による最適化は常に RDKit バックエンド（または Direct モード）を使います。**[Tips for 2D-to-3D conversion](./Tips-for-2D-to-3D-conversion-JP)** を参照してください。
 
@@ -27,36 +27,25 @@ MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-pytho
 ### 前提条件
 
 * Python 3.x がインストールされていること。  
-* pip と venv が使えること。
+* pip が使えること。venv は仮想環境を選ぶ場合に使います。
 
 ## 方法 A: moleditpy-installer（推奨）
 
 `moleditpy-installer` は `moleditpy-linux` を自動的にインストールし（`sys_platform == 'linux'` で Linux を判定します）、アプリケーションメニュー用の `.desktop` エントリ、デスクトップショートカット、`.pmeprj` の MIME タイプ/ファイル関連付けを登録できます。
 
-1. 仮想環境を作成して有効化します（インストールを隔離できるので推奨）。
+1. 次の 2 行を順番に実行します。
    ```bash
-   python3 -m venv moleditpy
-   source moleditpy/bin/activate
-   ```
-2. インストーラーをインストールします（依存関係として `moleditpy-linux` が入ります）。
-   ```bash
-   python -m pip install moleditpy-installer
-   ```
-3. Qt に必要なシステムの依存パッケージをインストールします。
-   ```bash
-   sudo apt install libxcb-cursor0   # Debian/Ubuntu 系
-   ```
-4. インストーラーを実行します。
-   ```bash
+   pip install moleditpy-installer
    python -m moleditpy_installer
    ```
-   対話的なターミナルではTUIが開き、インストールする構成要素（デスクトップショートカット、アプリケーションメニュー項目、`.pmeprj` ファイル関連付け）とスコープ（ユーザー単位の `~/.local/share/applications`（`XDG_DATA_HOME` を尊重）、または `sudo moleditpy-installer --system` によるシステム全体の `/usr/share/applications`）を選べます。スクリプトから使う場合は `moleditpy-installer --no-tui` を指定します。ランチャーは出力やエラーが見えるようにターミナルウィンドウの中で起動します。
-5. 起動します。
-   ```bash
-   moleditpy
-   ```
+   本体の `moleditpy-linux` も自動で入ります。インストーラーの対話画面で項目を選び **Install** を押すと、ショートカットと関連付けを設定できます。
+2. `moleditpy` で起動します。
 
-オプションの一覧は [moleditpy-installer の README](https://github.com/HiroYokoyama/python_molecular_editor_installer) を、`.desktop` エントリを手動で作る方法は **[Shortcut (Linux)](./Shortcut-Linux-JP)** を参照してください。
+Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場合があります。`python` がない場合は `python3 -m moleditpy_installer` を使ってください。
+
+仮想環境の作成は通常の導入手順とは分けています。システムの Python が `externally-managed-environment` エラーを出す場合や、環境を分離したい場合は、以下の方法 B または [Python と pip](./Installing-Python-and-pip-JP) の手順を使ってください。
+
+詳細なオプションは [Installer README](https://github.com/HiroYokoyama/python_molecular_editor_installer)、手動ランチャーは [Shortcut (Linux)](./Shortcut-Linux-JP) を参照してください。
 
 ## 方法 B: venv + pip を手動で使う
 

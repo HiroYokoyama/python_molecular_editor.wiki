@@ -12,9 +12,9 @@
 
 ## Commands and the Python environment
 
-**Prefer `python -m moleditpy_installer`.** The console command `moleditpy-installer` is also supported and starts the same installer. The module form uses the Python you selected and avoids relying on the console script being on `PATH`. Install with that interpreter too: `python -m pip install moleditpy-installer`.
+**Prefer `python -m moleditpy_installer`.** The console command `moleditpy-installer` is also supported and starts the same installer. The module form uses the Python you selected and avoids relying on the console script being on `PATH`. Install with `pip install moleditpy-installer`, using pip from the same Python environment.
 
-Below, `python` means the interpreter of the intended environment. On macOS/Linux outside an activated environment, use `python3` or the environment's explicit Python path. For copyable commands that create an isolated environment, use the [Quick start](./Quick-Start).
+Below, `python` means the interpreter of the intended environment. On macOS/Linux outside an activated environment, use `python3` or the environment's explicit Python path. The [Quick start](./Quick-Start) shows the two-line install and setup procedure; a virtual environment is a separate option.
 
 MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15"`). On Python 3.9 specifically, PyQt6 is pinned to `<6.10` (all other supported versions use `<6.12`); pip resolves this automatically, you don't need to pin it yourself.
 
@@ -34,7 +34,7 @@ There are two supported ways to install MoleditPy on Windows:
     Open a terminal (PowerShell, Command Prompt, or a Conda Prompt) and run:
 
     ```powershell
-    python -m pip install moleditpy-installer
+    pip install moleditpy-installer
     ```
 
     This automatically installs the `moleditpy` package (the Windows/macOS build) as a dependency.

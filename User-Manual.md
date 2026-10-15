@@ -65,7 +65,7 @@ MoleditPy is a molecular editing application written in Python. Through an intui
 The recommended way to install MoleditPy on any OS is via `moleditpy-installer`, which installs the correct package for your platform (`moleditpy` on Windows/macOS, `moleditpy-linux` on Linux) and can set up a desktop/menu shortcut and the `.pmeprj` file association:
 
 ```bash
-python -m pip install moleditpy-installer
+pip install moleditpy-installer
 python -m moleditpy_installer
 ```
 

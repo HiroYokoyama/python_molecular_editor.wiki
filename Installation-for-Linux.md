@@ -12,9 +12,9 @@
 
 ## Commands and the Python environment
 
-**Prefer `python -m moleditpy_installer`.** The console command `moleditpy-installer` is also supported and starts the same installer. The module form uses the Python you selected and avoids relying on the console script being on `PATH`. Install with that interpreter too: `python -m pip install moleditpy-installer`.
+**Prefer `python -m moleditpy_installer`.** The console command `moleditpy-installer` is also supported and starts the same installer. The module form uses the Python you selected and avoids relying on the console script being on `PATH`. Install with `pip install moleditpy-installer`, using pip from the same Python environment.
 
-Below, `python` means the interpreter of the intended environment. On macOS/Linux outside an activated environment, use `python3` or the environment's explicit Python path. For copyable commands that create an isolated environment, use the [Quick start](./Quick-Start).
+Below, `python` means the interpreter of the intended environment. On macOS/Linux outside an activated environment, use `python3` or the environment's explicit Python path. The [Quick start](./Quick-Start) shows the two-line install and setup procedure; a virtual environment is a separate option.
 
 On Linux, MoleditPy is distributed as a separate package, **`moleditpy-linux`**, which ships with Open Babel disabled. This avoids segmentation faults caused by conflicts between Open Babel's native libraries and the system/Qt libraries on many distributions — this is still the current, recommended package for Linux (the plain `moleditpy` PyPI package is built for Windows/macOS only). Because Open Babel is unavailable, 2D-to-3D conversion and force-field optimization on Linux always use the RDKit backend (or Direct mode); see **[Tips for 2D-to-3D conversion](./Tips-for-2D-to-3D-conversion)**.
 
@@ -27,36 +27,25 @@ MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15
 ### Prerequisites
 
 * Python 3.x is installed.  
-* pip and venv are available.
+* pip is available; venv is needed only if you choose a virtual environment.
 
 ## Method A: moleditpy-installer (recommended)
 
 `moleditpy-installer` installs `moleditpy-linux` automatically (it detects Linux via `sys_platform == 'linux'`) and can register an application-menu `.desktop` entry, a Desktop shortcut, and the `.pmeprj` MIME type/file association.
 
-1. Create and activate a virtual environment (recommended, keeps the install isolated):
+1. Run these two lines in order:
    ```bash
-   python3 -m venv moleditpy
-   source moleditpy/bin/activate
-   ```
-2. Install the installer (this pulls in `moleditpy-linux` as a dependency):
-   ```bash
-   python -m pip install moleditpy-installer
-   ```
-3. Install the system dependency needed for Qt:
-   ```bash
-   sudo apt install libxcb-cursor0   # Debian/Ubuntu based systems
-   ```
-4. Run the installer:
-   ```bash
+   pip install moleditpy-installer
    python -m moleditpy_installer
    ```
-   In an interactive terminal this opens a TUI where you pick the components (Desktop shortcut, application-menu entry, `.pmeprj` file association) and scope (per-user `~/.local/share/applications`, honoring `XDG_DATA_HOME`, or system-wide `/usr/share/applications` with `sudo moleditpy-installer --system`). For scripted use: `moleditpy-installer --no-tui`. The launcher runs in a terminal window so output/errors stay visible.
-5. Launch:
-   ```bash
-   moleditpy
-   ```
+   This also installs `moleditpy-linux` automatically. Choose components in the terminal installer and press **Install** to configure shortcuts and file associations.
+2. Launch with `moleditpy`.
 
-See the [moleditpy-installer README](https://github.com/HiroYokoyama/python_molecular_editor_installer) for the full option list, or **[Shortcut (Linux)](./Shortcut-Linux)** to build the `.desktop` entry manually.
+Debian/Ubuntu may need `sudo apt install libxcb-cursor0` for Qt. If the Python command is named `python3`, use `python3 -m moleditpy_installer`.
+
+Virtual-environment setup is a separate option. If the system Python reports `externally-managed-environment`, or you want an isolated environment, use Method B below or the [Python and pip guide](./Installing-Python-and-pip).
+
+See the [Installer README](https://github.com/HiroYokoyama/python_molecular_editor_installer) for options or [Shortcut (Linux)](./Shortcut-Linux) for a manual launcher.
 
 ## Method B: Manual venv + pip
 

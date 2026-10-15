@@ -100,7 +100,7 @@ See [File Formats and Import/Export](./File-Formats-and-Import-Export) for the f
 
 ## Linux: 3D conversion doesn't fall back to Open Babel
 
-On Linux, install `moleditpy-linux` (not plain `moleditpy` — `python -m pip install moleditpy-installer` picks the right one automatically per platform). In this distribution, Open Babel support is disabled unconditionally, to avoid library conflicts between Open Babel's bundled native libraries and the rest of the Linux dependency stack. Consequences:
+On Linux, install `moleditpy-linux` (not plain `moleditpy` — `pip install moleditpy-installer` picks the right one automatically per platform). In this distribution, Open Babel support is disabled unconditionally, to avoid library conflicts between Open Babel's bundled native libraries and the rest of the Linux dependency stack. Consequences:
 
 - The RDKit-to-Open-Babel fallback during 2D-to-3D conversion does not exist on Linux — Open Babel is not tried; Fallback mode can still continue to Direct conversion. Direct does not provide the same stereochemical guarantees as embedding.
 - Any 3D-optimization method that specifically requires Open Babel is unavailable.
