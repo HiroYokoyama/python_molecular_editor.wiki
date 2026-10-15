@@ -1,5 +1,33 @@
 # Keyboard Shortcuts
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Keyboard-Shortcuts-JP)
+
+
+## On this page
+
+- [Learn these first](#learn-these-first)
+- [1. 2D Editor — Context-Sensitive Keys](#1-2d-editor--context-sensitive-keys)
+- [2. Menu Shortcuts (global, defined in ui/main_window_init.py)](#2-menu-shortcuts-global-defined-in-uimain_window_initpy)
+- [3. 3D View Mouse/Modifier Controls](#3-3d-view-mousemodifier-controls)
+- [4. Practical notes](#4-practical-notes)
+- [5. See also](#5-see-also)
+
+## Learn these first
+
+| Task | Key |
+| --- | --- |
+| Clean up the 2D layout | `Ctrl+J` |
+| Convert drawing to 3D | `Ctrl+K` |
+| Optimize the current 3D structure | `Ctrl+L` |
+| Reset the 3D camera | `Ctrl+Shift+R` |
+| Save the project | `Ctrl+S` |
+
+Keys entered into a text field edit that field. For atom/bond shortcuts, move the pointer over the intended target in the 2D canvas first. For measurements, use **3D Select**.
+
+![3D Select with four atoms picked](images/measure-dihedral.png)
+
+*Measurements use the numbered picking order; they do not require a keyboard chord.*
+
 This page is a complete reference of every keyboard shortcut wired into MoleditPy's main window (`ui/main_window_init.py`) and the 2D editor's `keyPressEvent` handler (`ui/molecular_scene_handler.py`, key maps defined in `ui/molecule_scene.py`). It does not cover the `Shortcut-*` pages, which are about creating **desktop launcher icons** (`.exe`/file-association shortcuts), a completely different topic.
 
 Plugins can also register their own shortcuts via `context.add_menu_action(path, callback, shortcut=...)` (see `ui/plugin_menu_manager.py`); those vary by which plugins you have installed and are not listed here — check `Plugin` menu items for an assigned shortcut shown next to the entry.

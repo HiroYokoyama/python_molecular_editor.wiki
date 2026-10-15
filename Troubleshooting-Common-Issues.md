@@ -1,5 +1,32 @@
 # Troubleshooting common issues
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Troubleshooting-Common-Issues-JP)
+
+
+## On this page
+
+- [Start with a narrow diagnosis](#start-with-a-narrow-diagnosis)
+- [Plugins cannot connect to the internet on macOS (CERTIFICATE_VERIFY_FAILED)](#plugins-cannot-connect-to-the-internet-on-macos-certificate_verify_failed)
+- [First launch is slow](#first-launch-is-slow)
+- [The 3D view is blank, or the app crashes when it opens](#the-3d-view-is-blank-or-the-app-crashes-when-it-opens)
+- [A plugin fails to load, or breaks the app on startup](#a-plugin-fails-to-load-or-breaks-the-app-on-startup)
+- [The Plugin Installer greys out or won't install a plugin](#the-plugin-installer-greys-out-or-wont-install-a-plugin)
+- [File import or export problems](#file-import-or-export-problems)
+- [Linux: 3D conversion doesn't fall back to Open Babel](#linux-3d-conversion-doesnt-fall-back-to-open-babel)
+- [Advanced / diagnostic](#advanced--diagnostic)
+- [See also](#see-also)
+
+## Start with a narrow diagnosis
+
+| Situation | First check |
+| --- | --- |
+| Command is missing | Use the same environment's `python -m pip` and `python -m moleditpy_installer` |
+| Only normal startup fails | Compare with `moleditpy --safe`, which skips plugin loading |
+| Rendering also fails in safe mode | Follow the GPU/Qt/OpenGL steps; safe mode still initializes 3D rendering |
+| Only one molecule fails to convert | Check valence, bond orders, charges, and the selected backend |
+
+For a bug report, include the OS, Python and MoleditPy versions, normal/safe-mode comparison, minimal steps, and terminal error. Remove private paths or confidential molecular data first.
+
 This page covers problems you may hit while using MoleditPy day to day — slow startup, the 3D view or a plugin misbehaving, and file import/export failures. If you are debugging a headless install, CI run, or want to enable logging, see the [advanced/diagnostic](#advanced--diagnostic) section at the end.
 
 ## Plugins cannot connect to the internet on macOS (`CERTIFICATE_VERIFY_FAILED`)
@@ -56,7 +83,7 @@ If a plugin is greyed out or won't install through the Plugin Installer plugin, 
 | `supported_moleditpy_version` | The plugin declares a version range for the main app that your installed MoleditPy doesn't satisfy. |
 | `supported_python_version` | Same idea, for your Python interpreter. |
 | `supported_os` | Some plugins are restricted to operating systems where their backend can actually run — for example, the PySCF Calculator plugin lists only macOS/Linux/WSL, because PySCF itself is documented to be unreliable to install on Windows. |
-| Missing Python dependency | The Installer checks each plugin's declared dependencies and offers a "Copy install command" you can run yourself (e.g. `pip install pyscf geometric`) before the plugin will actually function, even if the plugin file installs successfully. |
+| Missing Python dependency | The Installer checks each plugin's declared dependencies and offers a "Copy install command" you can run yourself (e.g. `python -m pip install pyscf geometric`) before the plugin will actually function, even if the plugin file installs successfully. |
 | SHA-256 mismatch | A mismatch between the downloaded file and the registry's recorded hash hard-blocks installation outright — this is a deliberate integrity check, not a bug. It usually means either a corrupted download or a stale local copy of the registry; try again. |
 
 ## File import or export problems
@@ -73,11 +100,11 @@ See [File Formats and Import/Export](./File-Formats-and-Import-Export) for the f
 
 ## Linux: 3D conversion doesn't fall back to Open Babel
 
-On Linux, install `moleditpy-linux` (not plain `moleditpy` — `pip install moleditpy-installer` picks the right one automatically per platform). In this distribution, Open Babel support is disabled unconditionally, to avoid library conflicts between Open Babel's bundled native libraries and the rest of the Linux dependency stack. Consequences:
+On Linux, install `moleditpy-linux` (not plain `moleditpy` — `python -m pip install moleditpy-installer` picks the right one automatically per platform). In this distribution, Open Babel support is disabled unconditionally, to avoid library conflicts between Open Babel's bundled native libraries and the rest of the Linux dependency stack. Consequences:
 
-- The RDKit-to-Open-Babel fallback during 2D-to-3D conversion does not exist on Linux — if RDKit's embedding fails for a given molecule, there is no automatic second attempt.
+- The RDKit-to-Open-Babel fallback during 2D-to-3D conversion does not exist on Linux — Open Babel is not tried; Fallback mode can still continue to Direct conversion. Direct does not provide the same stereochemical guarantees as embedding.
 - Any 3D-optimization method that specifically requires Open Babel is unavailable.
-- This is a deliberate, permanent trade-off for this platform, not a bug — see [Installation for Linux](./Installation-for-Linux) for the full install story.
+- This is a packaging choice for this distribution — see [Installation for Linux](./Installation-for-Linux) for the full install story.
 
 ## Advanced / diagnostic
 

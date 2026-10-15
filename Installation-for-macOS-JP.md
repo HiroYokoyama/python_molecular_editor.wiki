@@ -1,5 +1,21 @@
 # macOS へのインストール
 
+[ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Installation-for-macOS)
+
+
+## 目次
+
+- [コマンドと Python 環境](#コマンドと-python-環境)
+- [方法 A: moleditpy-installer（推奨）](#方法-a-moleditpy-installer推奨)
+- [方法 B: Conda 環境](#方法-b-conda-環境)
+- [関連ページ](#関連ページ)
+
+## コマンドと Python 環境
+
+**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` も同じインストーラーを起動する有効なコマンドです。モジュール形式は実行ファイルの `PATH` に依存せず、指定した Python を使えます。導入も同じ環境で `python -m pip install moleditpy-installer` と実行してください。
+
+以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。新規の仮想環境を使うコピー可能な手順は [クイックスタート](./Quick-Start-JP) にあります。
+
 MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-python = ">=3.9, <3.15"`）。Python 3.9 の場合のみ PyQt6 が `<6.10` に固定されます（それ以外の対応バージョンは `<6.12`）。これは pip が自動的に解決します。
 
 > **Python を使うのが初めての場合:** `python --version`（または `python3 --version`）が動かないときは、先に **[Python と pip のインストール](./Installing-Python-and-pip-JP)** を済ませてください。
@@ -18,7 +34,7 @@ macOS でのインストール方法は2通りサポートされています。
 1.  **Python パッケージのインストール**
 
     ```bash
-    pip install moleditpy-installer
+    python -m pip install moleditpy-installer
     ```
 
     これにより `moleditpy` パッケージが依存関係として自動的にインストールされます。
@@ -26,7 +42,7 @@ macOS でのインストール方法は2通りサポートされています。
 2.  **インストーラーの実行**
 
     ```bash
-    moleditpy-installer
+    python -m moleditpy_installer
     ```
 
     対話的なターミナルではTUIが開き、インストールする構成要素（デスクトップショートカット、`.pmeprj` ファイル関連付け）とスコープ（ユーザー単位の `~/Applications` か、システム全体の `/Applications`）を選んで **Install** を押します。スクリプトから使う場合は、`moleditpy-installer --no-tui`（既定値）、`moleditpy-installer --desktop`（デスクトップにもコピーを作成）、`sudo moleditpy-installer --system`（システム全体）を使います。
@@ -44,15 +60,15 @@ macOS でのインストール方法は2通りサポートされています。
 4.  **アップグレード**
 
     ```bash
-    pip install --upgrade moleditpy moleditpy-installer
-    moleditpy-installer          # 必要に応じて再実行し、アプリバンドル/署名を更新する
+    python -m pip install --upgrade moleditpy moleditpy-installer
+    python -m moleditpy_installer          # 必要に応じて再実行し、アプリバンドル/署名を更新する
     ```
 
 5.  **アンインストール**
 
     ```bash
-    moleditpy-installer --uninstall
-    pip uninstall moleditpy
+    python -m moleditpy_installer --uninstall
+    python -m pip uninstall moleditpy
     ```
 
 オプションの一覧は [moleditpy-installer の README](https://github.com/HiroYokoyama/python_molecular_editor_installer) を、Automator で `.app` ランチャーを手動で作る方法は **[Shortcut (macOS)](./Shortcut-MacOS-JP)** を参照してください。
@@ -92,11 +108,11 @@ macOS でのインストール方法は2通りサポートされています。
 1. pip で moleditpy をインストールする  
    有効化した conda 環境で以下を実行します。  
    ```shell
-   pip install moleditpy
+   python -m pip install moleditpy
    ```
-   互換性が確認済みの特定のバージョンを入れたい場合は、次のコマンドを実行してください。  
+   依存パッケージは MoleditPy の指定範囲に従って pip に解決させます。古い固定バージョンを別の Python に適用せず、導入後に次で整合性を確認してください。
    ```shell
-   pip install numpy==2.3.3 openbabel-wheel==3.1.1.22 PyQt6==6.9.1 QtPy==2.4.3 rdkit==2025.3.6 vtk==9.5.2 pyvista==0.46.3 pyvistaqt==0.11.3 moleditpy
+   python -m pip check
    ```
 
 ### ステップ 3: moleditpy の起動
@@ -115,7 +131,7 @@ macOS でのインストール方法は2通りサポートされています。
 
 ```shell
 conda activate moleditpy-env
-pip install --upgrade moleditpy
+python -m pip install --upgrade moleditpy
 ```
 
 環境ごと削除する場合。

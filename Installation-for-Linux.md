@@ -1,5 +1,21 @@
 # Installation for Linux
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Installation-for-Linux-JP)
+
+
+## On this page
+
+- [Commands and the Python environment](#commands-and-the-python-environment)
+- [Method A: moleditpy-installer (recommended)](#method-a-moleditpy-installer-recommended)
+- [Method B: Manual venv + pip](#method-b-manual-venv--pip)
+- [See also](#see-also)
+
+## Commands and the Python environment
+
+**Prefer `python -m moleditpy_installer`.** The console command `moleditpy-installer` is also supported and starts the same installer. The module form uses the Python you selected and avoids relying on the console script being on `PATH`. Install with that interpreter too: `python -m pip install moleditpy-installer`.
+
+Below, `python` means the interpreter of the intended environment. On macOS/Linux outside an activated environment, use `python3` or the environment's explicit Python path. For copyable commands that create an isolated environment, use the [Quick start](./Quick-Start).
+
 On Linux, MoleditPy is distributed as a separate package, **`moleditpy-linux`**, which ships with Open Babel disabled. This avoids segmentation faults caused by conflicts between Open Babel's native libraries and the system/Qt libraries on many distributions — this is still the current, recommended package for Linux (the plain `moleditpy` PyPI package is built for Windows/macOS only). Because Open Babel is unavailable, 2D-to-3D conversion and force-field optimization on Linux always use the RDKit backend (or Direct mode); see **[Tips for 2D-to-3D conversion](./Tips-for-2D-to-3D-conversion)**.
 
 > **New to Python?** If `python --version` (or `python3 --version`) does not work, set up Python and pip first: **[Installing Python and pip](./Installing-Python-and-pip)**.
@@ -24,7 +40,7 @@ MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15
    ```
 2. Install the installer (this pulls in `moleditpy-linux` as a dependency):
    ```bash
-   pip install moleditpy-installer
+   python -m pip install moleditpy-installer
    ```
 3. Install the system dependency needed for Qt:
    ```bash
@@ -32,7 +48,7 @@ MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15
    ```
 4. Run the installer:
    ```bash
-   moleditpy-installer
+   python -m moleditpy_installer
    ```
    In an interactive terminal this opens a TUI where you pick the components (Desktop shortcut, application-menu entry, `.pmeprj` file association) and scope (per-user `~/.local/share/applications`, honoring `XDG_DATA_HOME`, or system-wide `/usr/share/applications` with `sudo moleditpy-installer --system`). For scripted use: `moleditpy-installer --no-tui`. The launcher runs in a terminal window so output/errors stay visible.
 5. Launch:
@@ -53,7 +69,7 @@ See the [moleditpy-installer README](https://github.com/HiroYokoyama/python_mole
 2. Install the package  
    Install the dedicated Linux package using pip.  
    ```bash
-   pip install moleditpy-linux
+   python -m pip install moleditpy-linux
    ```
 
 3. Install system dependencies  
@@ -72,12 +88,12 @@ See the [moleditpy-installer README](https://github.com/HiroYokoyama/python_mole
 ### Upgrading and uninstalling
 
 ```bash
-pip install --upgrade moleditpy-linux
+python -m pip install --upgrade moleditpy-linux
 ```
 
 ```bash
-moleditpy-installer --uninstall   # if you used the installer for shortcuts/MIME registration
-pip uninstall moleditpy-linux
+python -m moleditpy_installer --uninstall   # if you used the installer for shortcuts/MIME registration
+python -m pip uninstall moleditpy-linux
 ```
 
 ### Blank window or GL errors on launch

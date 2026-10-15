@@ -1,6 +1,18 @@
 # Troubleshooting Launch Issues on Raspberry Pi
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Troubleshooting-Launch-Issues-on-Raspberry-Pi-JP)
+
 This guide addresses issues where `moleditpy` crashes immediately upon launch or fails to display the window when running on Raspberry Pi (Raspberry Pi OS). It assumes you installed via **[Installation for Linux](./Installation-for-Linux)** (the `moleditpy-linux` package). As of this writing, the workarounds below still need to be applied manually — the app does not yet auto-detect Raspberry Pi's GPU/driver and apply them itself.
+
+
+## On this page
+
+- [Symptoms](#symptoms)
+- [Cause](#cause)
+- [Solution](#solution)
+- [Note for developers](#note-for-developers)
+- [See also](#see-also)
+- [Isolate before making a workaround permanent](#isolate-before-making-a-workaround-permanent)
 
 ## Symptoms
 
@@ -86,3 +98,9 @@ render_window.SetMultiSamples(0)
 
 - [Installation for Linux](./Installation-for-Linux)
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues) — OpenGL/VTK and Qt-platform-plugin issues on other platforms
+
+## Isolate before making a workaround permanent
+
+Compare ordinary startup with `moleditpy --safe`. If both fail with the same shader error, investigate the graphics environment before plugins. `QT_QPA_PLATFORM=xcb` and the Mesa overrides address different problems; confirm what is needed before saving them in a launcher.
+
+For one attempt, prefix the command: `QT_QPA_PLATFORM=xcb MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy --safe`. This changes reported versions; it does not add driver capabilities. To return to the default, launch without those variables in a fresh terminal. The `export` examples above persist in the current shell until cleared or that shell closes.

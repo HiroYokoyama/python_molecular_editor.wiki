@@ -1,8 +1,19 @@
 # Installation with Docker
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Installation-with-Docker-JP)
+
 This page covers running `moleditpy` in Docker. For most users, `moleditpy-installer` (see [Installation for Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [Linux](./Installation-for-Linux)) is the simpler route; Docker is an alternative if you want an isolated, reproducible environment without installing Python dependencies on your host system.
 
 GUI applications like `moleditpy` depend on many complex system libraries for graphics, windowing, and keyboard input. Using Docker creates a self-contained environment with all these dependencies included, allowing you to run the application easily and reliably without altering your host system.
+
+
+## On this page
+
+- [Prerequisites](#prerequisites)
+- [Installation steps](#installation-steps)
+- [Troubleshooting](#troubleshooting)
+- [See also](#see-also)
+- [Data and startup checks](#data-and-startup-checks)
 
 ## Prerequisites
 
@@ -128,3 +139,9 @@ Follow the instructions for your operating system to launch the container and ru
 
 - [Installation for Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [Linux](./Installation-for-Linux) — non-Docker alternatives
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues)
+
+## Data and startup checks
+
+Save projects under `/data` to retain them in the example’s `moleditpy-data` volume. `/root/.moleditpy` holds settings and plugins. `--rm` removes the stopped container, not named volumes automatically; back up important projects to the host as well.
+
+If the GUI does not appear, check the display connection and OpenGL first. A container does not guarantee host graphics compatibility. Inspect the built app version with `docker run --rm moleditpy-app moleditpy --version`. The Dockerfile pins package versions, so the image may differ from the newest wiki features.

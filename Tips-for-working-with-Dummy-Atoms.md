@@ -1,27 +1,41 @@
-# Tips for working with dummy atoms
+# Working with dummy and ghost atoms
 
-Dummy atoms (`*`) aren't supported by MoleditPy's built-in 3D pipeline. This page explains why, and how to work around it with the XYZ Editor plugin.
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Tips-for-working-with-Dummy-Atoms-JP)
 
-## Why dummy atoms don't work directly
+MoleditPy can **open XYZ coordinates containing dummy/ghost atoms in its built-in 3D viewer**. A plugin is not required for this. Coordinate viewing and force-field optimization have different requirements: a dummy is not an ordinary chemical element with MMFF/UFF parameters.
 
-Standard 2D-to-3D conversion (embedding) and 3D structural optimization using RDKit's built-in force fields (UFF or MMFF) do not work with dummy atoms, because dummy atoms lack the physical parameters required for coordinate generation and energy calculations. You can still visualize and process them using the XYZ Editor plugin.
+## Open an XYZ containing a ghost atom
 
-## Recommended workflow
+1. Save your current work as a `.pmeprj` project first. Viewer-only import clears the 2D canvas.
+2. Choose **File > Import > 3D XYZ (3D View Only)...** and select the file.
+3. Inspect the atom positions and estimated bonds in the 3D view. The file is shown as coordinates rather than a new editable 2D molecular drawing.
 
-1. **Optimize first** — perform the standard 2D-to-3D conversion and structural optimization on your target molecule without the dummy atom.
-2. **Open the plugin** — launch the XYZ Editor plugin from the menu.
-3. **Add the atom** — manually add the dummy atom (`*` or any custom symbol) to the table within the plugin.
-4. **Adjust position** — use the built-in **3D Edit** feature to interactively fine-tune the dummy atom's coordinates in the 3D viewer.
+For example, this headed XYZ has two real atoms and one ghost point:
 
-## Requirements
+```text
+3
+H2 with a ghost point
+H  0.000  0.000  0.000
+H  0.740  0.000  0.000
+XX 0.370  0.000  1.000
+```
 
-| Requirement | Detail |
+The importer maps dummy tokens and unknown element labels to RDKit's wildcard `*`. It also accepts separator columns such as `XX : 0.370 0.000 1.000`. When a dummy is present, chemical bond-order determination and sanitization are skipped; bonds are estimated from distances, with a bond-free fallback if estimation fails. A displayed bond is therefore not evidence of a chemically meaningful bond to the ghost point.
+
+## Optimization and editing
+
+- Do not expect MMFF/UFF optimization of an entire structure containing dummy atoms to work. Their physical parameters are not defined like those of real atoms.
+- If a ghost point is only a probe or marker, optimize the real molecule first, then add the point to its coordinate file.
+- For a table-based coordinate editing workflow, the optional **XYZ Editor** plugin can help. Install it via [Using Plugins](./Using-Plugins), then restart normally: safe mode skips plugin loading.
+- Keep the original XYZ if its custom labels matter. Import normalizes them to wildcard atoms internally; exported symbols and downstream interpretation should be checked rather than assumed to preserve every input label.
+
+## Troubleshooting
+
+| Symptom | Check |
 | --- | --- |
-| MoleditPy | The XYZ Editor plugin declares `PLUGIN_SUPPORTED_MOLEDITPY_VERSION = ">=4.0.0, <5.0.0"`, so any MoleditPy 4.x release works |
-| Plugin download | Find and install XYZ Editor from the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/?q=XYZ+Editor), or browse the [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki). Installation works the same as any other plugin — see [Using Plugins](./Using-Plugins) |
+| 2D drawing disappears | XYZ import intentionally enters 3D-viewer-only mode; reopen the saved project to resume 2D work |
+| Wrong or missing bonds | XYZ has no explicit bond orders; use a MOL/SDF with real bond information when appropriate |
+| Optimization fails | Remove dummy points from the optimization input, optimize the real structure, then restore the points |
+| Nonstandard labels change | Preserve the source file and inspect the exported coordinate symbols |
 
-## See also
-
-- [Using Plugins](./Using-Plugins) — installing and managing plugins
-- [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion)
-- [Tips for 3D editing](./Tips-for-3D-editing)
+See [File Formats](./File-Formats-and-Import-Export), [3D editing](./Tips-for-3D-editing), and [force-field selection](./Tips-for-force-field-selection-in-3D-optimization).

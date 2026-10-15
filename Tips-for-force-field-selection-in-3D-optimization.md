@@ -1,55 +1,35 @@
 # Force field selection: MMFF (94/94s) vs. UFF
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Tips-for-force-field-selection-in-3D-optimization-JP)
+
 When you run **Optimize 3D**, you choose a force field to calculate the molecule's energy. This page compares MMFF and UFF so you can pick the right one for your molecule.
 
-## Overview: MMFF vs. UFF
 
-| Feature | MMFF (Merck Molecular Force Field) | UFF (Universal Force Field) |
-| :--- | :--- | :--- |
-| Primary Goal | High-accuracy structure/energy for *organic & medicinal* molecules. | General-purpose estimation for *any* molecule. |
-| **Supported Elements** | **Common organic elements** (C, H, N, O, F, Si, P, S, Cl, Br, I) and some ions (Na+, K+, Zn2+, etc.). **Most metals are not supported.** | **Nearly the entire periodic table** (H to Lr, elements 1-103). |
-| Accuracy | **Very high accuracy** for molecules within its parameter set (i.e., organic molecules). | General-purpose. Can handle organometallics but is less accurate than MMFF for organics. |
+## On this page
 
----
+- [Choose by parameter coverage](#choose-by-parameter-coverage)
+- [Inspect the result](#inspect-the-result)
+- [Where to choose the force field](#where-to-choose-the-force-field)
+- [Backends and their force fields](#backends-and-their-force-fields)
+- [See also](#see-also)
+- [Illustrated controls](#illustrated-controls)
 
-## MMFF (Merck Molecular Force Field)
+## Choose by parameter coverage
 
-* **Description**:
-    * Developed by the Merck pharmaceutical company specifically for **drug design**.
-    * Parameters are rigorously tuned using a vast set of organic molecules to accurately reproduce high-level quantum chemistry calculations and experimental data.
-* **Pros**:
-    * Provides **extremely high-accuracy** structures and relative energies for **organic and medicinal molecules** composed of its supported elements (esp. C, H, N, O, P, S, and halogens).
-* **Cons**:
-    * Supported elements are limited. It cannot be used for molecules containing most metals or other unsupported elements.
+| Method | Use and limits |
+| --- | --- |
+| MMFF94s / MMFF94 | Relax organic molecules with available parameters; atom type, bonding, and charge matter as well as element |
+| UFF | Broader element coverage; it does not guarantee suitable parameters or reliable geometries for every metal complex or coordination environment |
 
----
+MoleditPy defaults to MMFF94s for the RDKit backend. MMFF94 and MMFF94s are parameter variants; do not interpret MMFF94s as a general failure-proof option or an exact planarity constraint. Inspect the result with either variant.
 
-## The difference between "94" and "94s"
+RDKit exposes `MMFFHasAllMoleculeParams` and `UFFHasAllMoleculeParams` to check parameter coverage. Available parameters do not establish accuracy for a research system. See the [official RDKit reference](https://www.rdkit.org/docs/source/rdkit.Chem.rdForceFieldHelpers.html).
 
-`MMFF94` and `MMFF94s` use the same core MMFF parameter set but have a subtle difference:
+## Inspect the result
 
-* **MMFF94**:
-    * The full, validated version. It is designed to accurately evaluate molecular energies and conformations.
-    * In some cases (e.g., the -NH2 group in aniline), it may correctly calculate a slightly more stable "pyramidal" (non-planar) structure.
-* **MMFF94s**:
-    * The "s" often stands for "static."
-    * This is a modified version designed to be more robust (i.e., less likely to fail) during minimizations, especially for tasks like docking.
-    * It simplifies or constrains certain structures. For example, it **forces nitrogen atoms in amide bonds or attached to aromatic rings to be treated as "planar."**
-    * For general-purpose structure optimization or cleanup, `MMFF94s` is often preferred as it tends to produce chemically intuitive structures (like planar amides).
-
----
-
-## UFF (Universal Force Field)
-
-* **Description**:
-    * As its "Universal" name implies, its greatest strength is its **coverage of nearly the entire periodic table**.
-    * Parameters are generated automatically based on general properties for each element (atomic radius, ionization potential, hybridization, etc.).
-* **Pros**:
-    * Often the only choice for optimizing structures that MMFF does not support, such as **metal complexes**, **inorganic compounds**, and **organometallics**.
-* **Cons**:
-    * Because the parameters are general, its accuracy for common organic molecules (especially conformational energy differences) is generally lower than that of the highly-tuned MMFF.
-
----
+- Check atom clashes, bond lengths, angles, and intended R/S or E/Z.
+- Record the force field and calculation conditions. Avoid comparing energies computed under different methods as if they shared one scale.
+- Distinguish free and constrained optimization. A restrained structure may relax to a different conformation when the restraints are removed.
 
 ## Where to choose the force field
 
@@ -73,3 +53,11 @@ If MMFF94/MMFF94s setup fails because the molecule contains an element the param
 - [Tips for 3D editing](./Tips-for-3D-editing)
 - [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion)
 - [Installation for Linux](./Installation-for-Linux) — why GAFF/Ghemical aren't available there
+
+## Illustrated controls
+
+![Constrained Optimization: MMFF94s and dihedral target](images/constrained-optimization.png)
+
+![3D measurement readouts](images/measure-dihedral.png)
+
+Force-field choice and geometric restraints are separate settings. Measure the resulting geometry after optimization.

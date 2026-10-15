@@ -1,8 +1,19 @@
 # Installation with Docker
 
+[ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Installation-with-Docker)
+
 このページは Docker で `moleditpy` を実行する方法を扱います。ほとんどのユーザーには `moleditpy-installer`（[Installation for Windows](./Installation-for-Windows-JP) / [macOS](./Installation-for-macOS-JP) / [Linux](./Installation-for-Linux-JP) を参照）を使うシンプルな方法をおすすめします。Docker は、ホスト環境に Python の依存関係をインストールせずに、隔離された再現性のある環境が欲しい場合の代替手段です。
 
 `moleditpy` のようなGUIアプリケーションは、グラフィックス、ウィンドウシステム、キーボード入力など、多くの複雑なシステムライブラリに依存しています。Dockerを使用することで、これらの依存関係がすべて含まれたコンテナが作成されるため、お使いの環境を汚すことなく、簡単かつ確実にアプリケーションを起動できます。
+
+
+## 目次
+
+- [前提条件](#前提条件)
+- [インストール手順](#インストール手順)
+- [トラブルシューティング](#トラブルシューティング)
+- [関連ページ](#関連ページ)
+- [データと起動確認](#データと起動確認)
 
 ## 前提条件
 
@@ -128,3 +139,9 @@ docker build -t moleditpy-app .
 
 - [Installation for Windows](./Installation-for-Windows-JP) / [macOS](./Installation-for-macOS-JP) / [Linux](./Installation-for-Linux-JP) — Docker を使わない方法
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP)
+
+## データと起動確認
+
+コンテナ内の `/data` にプロジェクトを保存すると、例の `moleditpy-data` ボリュームに残ります。`/root/.moleditpy` は設定とプラグイン用です。`--rm` は停止したコンテナを削除しますが、名前付きボリュームを自動削除するものではありません。大切なプロジェクトはホストへコピーしてバックアップしてください。
+
+GUI が表示されない場合は、まず表示接続と OpenGL を確認します。コンテナ化はホストの描画互換性を保証しません。ビルドしたイメージ内のアプリの版は `docker run --rm moleditpy-app moleditpy --version` で確認できます。通常の Dockerfile はパッケージ版を固定しているため、Wiki の最新機能と一致するとは限りません。

@@ -1,10 +1,26 @@
 # Shortcut for macOS
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Shortcut-MacOS-JP)
+
 > **Tip:** As of `moleditpy-installer` v3.0, running `moleditpy-installer` builds and signs a `MoleditPy.app` launcher for you (in `~/Applications`, or `/Applications` with `--system`), including the `.pmeprj` document type/icon and Launch Services registration. It also correctly pairs the launcher with the Python interpreter of its own environment, which the manual Automator method below cannot do automatically. See **[Installation for macOS](./Installation-for-macOS)**. Use the manual steps below only if you want to build the `.app` by hand.
 
-This guide explains how to make a Python app installed with `pip install moleditpy` runnable as a `.app` application on macOS and how to set a custom icon.
+This guide explains how to make a Python app installed with `python -m pip install moleditpy` runnable as a `.app` application on macOS and how to set a custom icon.
 
 -----
+
+
+## On this page
+
+- [1. Locate the Binary](#1-locate-the-binary)
+- [2. Create a New Application in Automator](#2-create-a-new-application-in-automator)
+- [3. Configure the Script](#3-configure-the-script)
+- [4. Save as an Application](#4-save-as-an-application)
+- [5. Move to the Applications Folder](#5-move-to-the-applications-folder)
+- [6. Set the Icon](#6-set-the-icon)
+- [7. Check Execution Permissions (If Necessary)](#7-check-execution-permissions-if-necessary)
+- [8. Done](#8-done)
+- [See also](#see-also)
+- [Recommended: create launchers with the same Python](#recommended-create-launchers-with-the-same-python)
 
 ## 1. Locate the Binary
 
@@ -124,3 +140,15 @@ You can now run the Python app simply by double-clicking `moleditpy.app` located
 - [Installation for macOS](./Installation-for-macOS) — the `moleditpy-installer` route that automates all of this
 - [Shortcut for Windows](./Shortcut-Windows) / [Linux](./Shortcut-Linux)
 - [Keyboard Shortcuts](./Keyboard-Shortcuts)
+
+## Recommended: create launchers with the same Python
+
+Prefer `python -m moleditpy_installer`. The console script `moleditpy-installer` is also valid; the module form also works when the script is absent from PATH. Run these in the Python environment holding MoleditPy.
+
+```bash
+python -m moleditpy_installer --check
+python -m moleditpy_installer
+python -m moleditpy_installer --exe-path "<path-to-moleditpy>"
+```
+
+Replace `<path-to-moleditpy>` with the actual executable or Scripts/bin directory; use `--exe-path` only when auto-detection fails. Recreate launchers if the environment moves. Before removing the environment, run `python -m moleditpy_installer --uninstall` to remove its associations.

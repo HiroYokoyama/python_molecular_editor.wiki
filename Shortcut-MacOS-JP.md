@@ -1,10 +1,26 @@
 # macOS でのショートカット作成
 
+[ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Shortcut-MacOS)
+
 > **ヒント:** `moleditpy-installer` v3.0 以降では、`moleditpy-installer` を実行するだけで、署名済みの `MoleditPy.app` ランチャー（`~/Applications`、`--system` 指定時は `/Applications`）を自動生成できます。`.pmeprj` のドキュメントタイプ・アイコン登録や Launch Services への登録も含まれ、さらにインストーラー自身の実行環境の Python インタープリタと正しくペアリングされます（これは以下の手動 Automator 方式ではできません）。詳しくは **[Installation for macOS](./Installation-for-macOS-JP)** を参照してください。以下の手順は、`.app` を自分の手で作成したい場合のためのものです。
 
-この手順では、`pip install moleditpy` でインストールしたPythonアプリをmacOS上で`.app`アプリケーションとして使えるようにし、独自アイコンを設定します。
+この手順では、`python -m pip install moleditpy` でインストールしたPythonアプリをmacOS上で`.app`アプリケーションとして使えるようにし、独自アイコンを設定します。
 
 ---
+
+
+## 目次
+
+- [1. バイナリの場所を確認](#1-バイナリの場所を確認)
+- [2. Automatorで新規アプリケーションを作成](#2-automatorで新規アプリケーションを作成)
+- [3. スクリプトを設定](#3-スクリプトを設定)
+- [4. アプリとして保存](#4-アプリとして保存)
+- [5. アプリケーションフォルダーへ移動](#5-アプリケーションフォルダーへ移動)
+- [6. アイコンを設定](#6-アイコンを設定)
+- [7. 実行権限を確認（必要な場合）](#7-実行権限を確認必要な場合)
+- [8. 完了](#8-完了)
+- [関連ページ](#関連ページ)
+- [推奨: 同じ Python でランチャーを作る](#推奨-同じ-python-でランチャーを作る)
 
 ## 1. バイナリの場所を確認
 
@@ -125,3 +141,15 @@ chmod +x /Users/<username>/Library/Python/<python_version>/bin/moleditpy
 - [Installation for macOS](./Installation-for-macOS-JP) — `moleditpy-installer` を使えばこれらを自動化できます
 - [Windows でのショートカット作成](./Shortcut-Windows-JP) / [Linux でのショートカット作成](./Shortcut-Linux-JP)
 - [Keyboard Shortcuts](./Keyboard-Shortcuts-JP)
+
+## 推奨: 同じ Python でランチャーを作る
+
+`python -m moleditpy_installer` を推奨します。`moleditpy-installer` も有効ですが、モジュール形式は PATH に実行ファイルがない場合も利用できます。以下の例は導入先の Python 環境で実行します。
+
+```bash
+python -m moleditpy_installer --check
+python -m moleditpy_installer
+python -m moleditpy_installer --exe-path "<path-to-moleditpy>"
+```
+
+`<path-to-moleditpy>` は実際の本体実行ファイルか Scripts/bin フォルダに置き換えます。`--exe-path` は自動検出できない場合だけ使います。環境を移動するとランチャーが古いパスを参照するため再作成してください。環境削除前に `python -m moleditpy_installer --uninstall` で関連付けを解除します。

@@ -1,5 +1,7 @@
 # Python と pip のインストール
 
+[ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Installing-Python-and-pip)
+
 MoleditPy は `pip` でインストールするため、先に Python が使える状態になっている必要があります。このページでは、Windows・macOS・Linux への Python と pip のインストール方法と、その途中でよく起きる問題を説明します。すでに Python が入っている場合は、下の手順でバージョンを確認し、各 OS のインストールページに進んでください。
 
 MoleditPy は **Python 3.9〜3.14** に対応しています。どれでも動作しますが、3.12 や 3.13 などの新しめのバージョンがおすすめです。
@@ -7,6 +9,17 @@ MoleditPy は **Python 3.9〜3.14** に対応しています。どれでも動�
 > **conda を使っている場合:** Anaconda や Miniconda を使っていれば、Python と pip はすでに入っています。[Windows](./Installation-for-Windows-JP) または [macOS](./Installation-for-macOS-JP) のページにある Conda を使う方法に従ってください。
 
 -----
+
+
+## 目次
+
+- [インストール済みか確認する](#インストール済みか確認する)
+- [Windows](#windows)
+- [macOS](#macos)
+- [Linux](#linux)
+- [次のステップ](#次のステップ)
+- [トラブルシューティング](#トラブルシューティング)
+- [関連ページ](#関連ページ)
 
 ## インストール済みか確認する
 

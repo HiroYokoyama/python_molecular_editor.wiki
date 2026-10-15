@@ -1,5 +1,21 @@
 # Linux へのインストール
 
+[ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Installation-for-Linux)
+
+
+## 目次
+
+- [コマンドと Python 環境](#コマンドと-python-環境)
+- [方法 A: moleditpy-installer（推奨）](#方法-a-moleditpy-installer推奨)
+- [方法 B: venv + pip を手動で使う](#方法-b-venv--pip-を手動で使う)
+- [関連ページ](#関連ページ)
+
+## コマンドと Python 環境
+
+**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` も同じインストーラーを起動する有効なコマンドです。モジュール形式は実行ファイルの `PATH` に依存せず、指定した Python を使えます。導入も同じ環境で `python -m pip install moleditpy-installer` と実行してください。
+
+以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。新規の仮想環境を使うコピー可能な手順は [クイックスタート](./Quick-Start-JP) にあります。
+
 Linux では、MoleditPy は Open Babel を無効化した別パッケージ **`moleditpy-linux`** として配布されています。これは、多くのディストリビューションで Open Babel のネイティブライブラリとシステム/Qt のライブラリが衝突して起きるセグメンテーションフォルトを避けるためです。現在も Linux ではこちらが推奨パッケージです（PyPI の素の `moleditpy` パッケージは Windows/macOS 向けのビルドです）。Open Babel が使えないため、Linux では 2D→3D 変換と力場による最適化は常に RDKit バックエンド（または Direct モード）を使います。**[Tips for 2D-to-3D conversion](./Tips-for-2D-to-3D-conversion-JP)** を参照してください。
 
 > **Python を使うのが初めての場合:** `python --version`（または `python3 --version`）が動かないときは、先に **[Python と pip のインストール](./Installing-Python-and-pip-JP)** を済ませてください。
@@ -24,7 +40,7 @@ MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-pytho
    ```
 2. インストーラーをインストールします（依存関係として `moleditpy-linux` が入ります）。
    ```bash
-   pip install moleditpy-installer
+   python -m pip install moleditpy-installer
    ```
 3. Qt に必要なシステムの依存パッケージをインストールします。
    ```bash
@@ -32,7 +48,7 @@ MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-pytho
    ```
 4. インストーラーを実行します。
    ```bash
-   moleditpy-installer
+   python -m moleditpy_installer
    ```
    対話的なターミナルではTUIが開き、インストールする構成要素（デスクトップショートカット、アプリケーションメニュー項目、`.pmeprj` ファイル関連付け）とスコープ（ユーザー単位の `~/.local/share/applications`（`XDG_DATA_HOME` を尊重）、または `sudo moleditpy-installer --system` によるシステム全体の `/usr/share/applications`）を選べます。スクリプトから使う場合は `moleditpy-installer --no-tui` を指定します。ランチャーは出力やエラーが見えるようにターミナルウィンドウの中で起動します。
 5. 起動します。
@@ -53,7 +69,7 @@ MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-pytho
 2. パッケージをインストールする  
    pip で Linux 専用パッケージをインストールします。  
    ```bash
-   pip install moleditpy-linux
+   python -m pip install moleditpy-linux
    ```
 
 3. システムの依存パッケージをインストールする  
@@ -72,12 +88,12 @@ MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-pytho
 ### アップグレードとアンインストール
 
 ```bash
-pip install --upgrade moleditpy-linux
+python -m pip install --upgrade moleditpy-linux
 ```
 
 ```bash
-moleditpy-installer --uninstall   # ショートカット/MIME 登録にインストーラーを使った場合
-pip uninstall moleditpy-linux
+python -m moleditpy_installer --uninstall   # ショートカット/MIME 登録にインストーラーを使った場合
+python -m pip uninstall moleditpy-linux
 ```
 
 ### 起動時にウィンドウが真っ白になる、または GL エラーが出る

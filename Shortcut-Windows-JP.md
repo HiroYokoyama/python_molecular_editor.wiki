@@ -1,8 +1,21 @@
 # Windows でのショートカット作成
 
-> **ヒント:** `moleditpy-installer` v3.0 以降では、`moleditpy-installer`（または `moleditpy-installer --no-tui`）を実行するだけで、スタートメニューへのショートカット作成、任意のデスクトップショートカット（`--desktop`）、専用アイコン付きの `.pmeprj` ファイル関連付けまでを自動で行えます（レジストリの手編集は不要です）。詳しくは **[Installation for Windows](./Installation-for-Windows-JP)** を参照してください。以下の手順は、ショートカットを独自の場所に置きたい場合や、インストーラーを使わず `pip install moleditpy` のみで導入した場合など、手動で設定したいときのためのものです。
+[ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Shortcut-Windows)
+
+> **ヒント:** `moleditpy-installer` v3.0 以降では、`moleditpy-installer`（または `moleditpy-installer --no-tui`）を実行するだけで、スタートメニューへのショートカット作成、任意のデスクトップショートカット（`--desktop`）、専用アイコン付きの `.pmeprj` ファイル関連付けまでを自動で行えます（レジストリの手編集は不要です）。詳しくは **[Installation for Windows](./Installation-for-Windows-JP)** を参照してください。以下の手順は、ショートカットを独自の場所に置きたい場合や、インストーラーを使わず `python -m pip install moleditpy` のみで導入した場合など、手動で設定したいときのためのものです。
 
 このドキュメントでは、特定のPythonアプリケーション（`moleditpy.exe`）に対し、特定の拡張子（**.pmeprj**）のファイルを関連付け、ダブルクリックで開けるようにする手順と、使用するアイコンについて説明します。
+
+
+## 目次
+
+- [1. 実行ファイルと関連付けるファイル](#1-実行ファイルと関連付けるファイル)
+- [2. 使用するアイコン (Icon)](#2-使用するアイコン-icon)
+- [3. ファイルの関連付け手順 (Windows)](#3-ファイルの関連付け手順-windows)
+- [4. デスクトップショートカットの作成手順](#4-デスクトップショートカットの作成手順)
+- [5. ショートカットをスタートメニューに配置する方法](#5-ショートカットをスタートメニューに配置する方法)
+- [関連ページ](#関連ページ)
+- [推奨: 同じ Python でランチャーを作る](#推奨-同じ-python-でランチャーを作る)
 
 ## 1. 実行ファイルと関連付けるファイル
 
@@ -129,3 +142,15 @@ Windowsのスタートメニューは通常、特定の隠しフォルダに保�
 - [Installation for Windows](./Installation-for-Windows-JP) — `moleditpy-installer` を使えばこれらを自動化できます
 - [macOS でのショートカット作成](./Shortcut-MacOS-JP) / [Linux でのショートカット作成](./Shortcut-Linux-JP)
 - [Keyboard Shortcuts](./Keyboard-Shortcuts-JP)
+
+## 推奨: 同じ Python でランチャーを作る
+
+`python -m moleditpy_installer` を推奨します。`moleditpy-installer` も有効ですが、モジュール形式は PATH に実行ファイルがない場合も利用できます。以下の例は導入先の Python 環境で実行します。
+
+```bash
+python -m moleditpy_installer --check
+python -m moleditpy_installer
+python -m moleditpy_installer --exe-path "<path-to-moleditpy>"
+```
+
+`<path-to-moleditpy>` は実際の本体実行ファイルか Scripts/bin フォルダに置き換えます。`--exe-path` は自動検出できない場合だけ使います。環境を移動するとランチャーが古いパスを参照するため再作成してください。環境削除前に `python -m moleditpy_installer --uninstall` で関連付けを解除します。

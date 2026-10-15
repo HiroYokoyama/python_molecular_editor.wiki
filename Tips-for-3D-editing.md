@@ -1,31 +1,48 @@
 # Tips for 3D editing
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Tips-for-3D-editing-JP)
+
+
+## On this page
+
+- [Measure before editing](#measure-before-editing)
+- [Optimize around a target dihedral](#optimize-around-a-target-dihedral)
+- [Why a dragged conformation relaxes back](#why-a-dragged-conformation-relaxes-back)
+- [A more reliable alternative: constrained optimization](#a-more-reliable-alternative-constrained-optimization)
+- [Other relevant 3D editing tools](#other-relevant-3d-editing-tools)
+- [See also](#see-also)
+
+## Measure before editing
+
+First use **3D Select** and pick 2, 3, or 4 atoms in order to inspect the distance, angle, or dihedral. Selection order defines the geometry. Save a project before dragging so you can compare with the starting structure.
+
+![Four-atom distance, angle, and dihedral measurement](images/measure-dihedral.png)
+
+*The numbered picks define the measured geometry; this is not a constraint yet.*
+
+## Optimize around a target dihedral
+
+1. Open **3D Edit > Constrained Optimization...**.
+2. Pick four atoms in the 3D view in order and click **Add Constraint**. Initially this records the current dihedral.
+3. Double-click **Value** in the table to enter your target. Distances use Å; angles and dihedrals use degrees.
+4. Choose a force field and click **Optimize**. Inspect the achieved angle and any distortion elsewhere afterward.
+5. Remove unwanted rows with **Remove Selected**. A later unconstrained optimization may return to a different conformation.
+
+![Ethane with a dihedral constraint at zero degrees in the optimization table](images/constrained-optimization.png)
+
+*This example restrains an ethane dihedral to 0°. It illustrates the controls, not a recommended stable ethane conformation. The finite force constant means the achieved value should be checked.*
+
+![3D Scene settings with real-time drag and stereo check options](images/settings-3d-scene.png)
+
+*Real-time 3D Drag affects display updates. Stereo checks help detect configuration changes after geometry operations.*
+
 When you drag an atom in the 3D view to change a molecule's conformation and then optimize it, the structure sometimes snaps right back to where it started. This page explains why, and how to make a conformational change stick.
 
-## How to successfully perform conformation changes
+## Why a dragged conformation relaxes back
 
-When using the 3D Edit Mode, you may notice that after dragging an atom to significantly change the molecule's conformation (e.g., flipping a cyclohexane from chair to boat) and then clicking "Optimize 3D," the structure snaps back to its original shape.
+An ordinary force-field optimization lowers energy locally. If a manually dragged geometry is high in energy, optimization can return toward the previous conformation. Moving a terminal atom or an entire fragment can change the starting geometry, but does not guarantee that a desired conformation will be retained.
 
-This happens because the force field optimization algorithm seeks the nearest low-energy minimum from its starting point, which is often the original, stable conformation.
-
-To avoid this and successfully lock in your intended conformation, the key is to **drag an atom that has fewer bonds and is located at a terminal position of the molecule.**
-
-### Why this works
-
-Atoms that form the core skeleton of a molecule are highly constrained by numerous bonds. If you move one of these atoms slightly, the optimization process will exert strong forces to pull it back to its original, stable position.
-
-In contrast, terminal atoms, such as hydrogens or carbons in a methyl group, are less constrained. By moving one of these atoms a significant distance, you can more effectively guide the entire molecule into a different energy well (a new conformation). This provides a better starting point for the optimizer, encouraging it to find a new stable structure instead of reverting to the old one.
-
-### Practical example
-
-- **Good Practice:** To flip a cyclohexane from a chair to a boat conformation:
-  - Instead of dragging a carbon atom in the ring, grab an **axial hydrogen atom** and pull it significantly across to the other side of the ring.
-
-- **Bad Practice:**
-  - Slightly nudging a carbon atom within the ring.
-  - → In this case, the optimization will almost certainly force the structure back into its original, more stable chair conformation.
-
-**As a general rule, remember to "move the leaves of the tree, not the trunk."** This principle will help you succeed with conformation changes in a wide variety of molecules.
+Use a constraint when you need to hold a torsion, then measure the achieved value. A cyclohexane boat, for example, may relax to another conformation after restraints are removed. One optimization is not a conformer search or proof of the global energy minimum.
 
 ## A more reliable alternative: constrained optimization
 

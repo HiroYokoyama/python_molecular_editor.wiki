@@ -1,5 +1,7 @@
 # Command-Line Options
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Command-Line-Options-JP)
+
 MoleditPy's CLI is defined with `argparse` in `main.py` (`prog="moleditpy"`). This page documents every flag, the positional argument, and the environment variables that change runtime behavior.
 
 ```
@@ -7,6 +9,16 @@ usage: moleditpy [-h] [--version] [--safe] [--install-plugin PATH] [file]
 ```
 
 -----
+
+
+## On this page
+
+- [Positional argument](#positional-argument)
+- [Flags](#flags)
+- [Unrecognized arguments (Qt passthrough)](#unrecognized-arguments-qt-passthrough)
+- [Environment variables](#environment-variables)
+- [Settings that affect the *next* launch (not CLI flags, but launch-time reads)](#settings-that-affect-the-next-launch-not-cli-flags-but-launch-time-reads)
+- [See also](#see-also)
 
 ## Positional argument
 

@@ -1,5 +1,21 @@
 # Installation for macOS
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Installation-for-macOS-JP)
+
+
+## On this page
+
+- [Commands and the Python environment](#commands-and-the-python-environment)
+- [Method A: moleditpy-installer (recommended)](#method-a-moleditpy-installer-recommended)
+- [Method B: Conda environment](#method-b-conda-environment)
+- [See also](#see-also)
+
+## Commands and the Python environment
+
+**Prefer `python -m moleditpy_installer`.** The console command `moleditpy-installer` is also supported and starts the same installer. The module form uses the Python you selected and avoids relying on the console script being on `PATH`. Install with that interpreter too: `python -m pip install moleditpy-installer`.
+
+Below, `python` means the interpreter of the intended environment. On macOS/Linux outside an activated environment, use `python3` or the environment's explicit Python path. For copyable commands that create an isolated environment, use the [Quick start](./Quick-Start).
+
 MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15"`). On Python 3.9 specifically, PyQt6 is pinned to `<6.10` (all other supported versions use `<6.12`); pip resolves this automatically.
 
 > **New to Python?** If `python --version` (or `python3 --version`) does not work, set up Python and pip first: **[Installing Python and pip](./Installing-Python-and-pip)**.
@@ -18,7 +34,7 @@ There are two supported ways to install MoleditPy on macOS:
 1.  **Install the Python package**
 
     ```bash
-    pip install moleditpy-installer
+    python -m pip install moleditpy-installer
     ```
 
     This automatically installs the `moleditpy` package as a dependency.
@@ -26,7 +42,7 @@ There are two supported ways to install MoleditPy on macOS:
 2.  **Run the installer**
 
     ```bash
-    moleditpy-installer
+    python -m moleditpy_installer
     ```
 
     In an interactive terminal this opens a TUI where you pick the components (Desktop shortcut, `.pmeprj` file association) and scope (per-user `~/Applications` or system-wide `/Applications`), then press **Install**. For scripted use: `moleditpy-installer --no-tui` (defaults), `moleditpy-installer --desktop` (also add a Desktop copy), or `sudo moleditpy-installer --system` (system-wide).
@@ -44,15 +60,15 @@ There are two supported ways to install MoleditPy on macOS:
 4.  **Upgrade**
 
     ```bash
-    pip install --upgrade moleditpy moleditpy-installer
-    moleditpy-installer          # re-run to refresh the app bundle/signature if needed
+    python -m pip install --upgrade moleditpy moleditpy-installer
+    python -m moleditpy_installer          # re-run to refresh the app bundle/signature if needed
     ```
 
 5.  **Uninstall**
 
     ```bash
-    moleditpy-installer --uninstall
-    pip uninstall moleditpy
+    python -m moleditpy_installer --uninstall
+    python -m pip uninstall moleditpy
     ```
 
 See the [moleditpy-installer README](https://github.com/HiroYokoyama/python_molecular_editor_installer) for the full option list, or **[Shortcut (macOS)](./Shortcut-MacOS)** to build the `.app` launcher manually with Automator.
@@ -92,11 +108,11 @@ With all the necessary dependencies in place, install moleditpy itself using pip
 1. Install moleditpy with pip  
    Run the following command in the activated conda environment.  
    ```shell
-   pip install moleditpy
+   python -m pip install moleditpy
    ```
-   If you want to install specific versions that are confirmed to be compatible, run this command:  
+   Let pip resolve the version bounds declared by MoleditPy, rather than applying an old dependency lock to a different Python version. Check the installed environment with:
    ```shell
-   pip install numpy==2.3.3 openbabel-wheel==3.1.1.22 PyQt6==6.9.1 QtPy==2.4.3 rdkit==2025.3.6 vtk==9.5.2 pyvista==0.46.3 pyvistaqt==0.11.3 moleditpy
+   python -m pip check
    ```
 
 ### Step 3: launch moleditpy
@@ -115,7 +131,7 @@ Once the installation is complete, launch moleditpy as a GUI application.
 
 ```shell
 conda activate moleditpy-env
-pip install --upgrade moleditpy
+python -m pip install --upgrade moleditpy
 ```
 
 To remove the environment entirely:

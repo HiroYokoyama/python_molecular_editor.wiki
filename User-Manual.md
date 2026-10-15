@@ -1,5 +1,10 @@
 # MoleditPy user manual
 
+For a first session, follow the [illustrated tutorial](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Your-First-Molecule) and [Quick start](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Quick-Start). Prefer `python -m moleditpy_installer`; `moleditpy-installer` is also supported, but the module form selects the intended Python and avoids console-script PATH problems. Install with the same environment’s `python -m pip`.
+
+
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./User-Manual-JP)
+
 This is the complete reference for MoleditPy's features, mirroring the structure of the published manual in the main app repository (`manual/manual.md`). It is for anyone using the application, from first launch through advanced 3D editing.
 
 ## Table of contents
@@ -60,8 +65,8 @@ MoleditPy is a molecular editing application written in Python. Through an intui
 The recommended way to install MoleditPy on any OS is via `moleditpy-installer`, which installs the correct package for your platform (`moleditpy` on Windows/macOS, `moleditpy-linux` on Linux) and can set up a desktop/menu shortcut and the `.pmeprj` file association:
 
 ```bash
-pip install moleditpy-installer
-moleditpy-installer
+python -m pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
 See the per-OS guides for full details and alternatives (Conda-based install, Docker):
@@ -472,3 +477,25 @@ Check the version from **Help > About**, or via `moleditpy --version` on the com
 - [Using Plugins](./Using-Plugins) — installing, managing, and using plugins
 - [Command-Line Options](./Command-Line-Options) — every CLI flag and environment variable
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues)
+
+## Illustrated workflow reference
+
+These examples use built-in tools. Follow the numbered picks for measurements, inspect Value and Force for constraints, and distinguish 2D from 3D exports.
+
+![2D benzene drawing / ベンゼンの 2D 描画](images/first-molecule-2d.png)
+
+![Generated 3D structure / 生成した 3D 構造](images/first-molecule-3d.png)
+
+![Two-atom distance measurement / 2 原子の距離測定](images/measure-distance.png)
+
+![Four-atom angle and dihedral measurement / 4 原子の角度・二面角測定](images/measure-dihedral.png)
+
+![Dihedral target and force constant / 二面角の目標値と力の定数](images/constrained-optimization.png)
+
+![3D drag and stereo-check settings / 3D ドラッグと立体チェックの設定](images/settings-3d-scene.png)
+
+![S configuration in 2D and 3D / 2D と 3D の S 配置](images/stereochemistry.png)
+
+![Export current 3D coordinates / 現在の 3D 座標を出力](images/export-3d.png)
+
+The constraint example targets an ethane dihedral of 0°; it demonstrates the controls rather than a stable conformation. Check the final value because Force is finite. The measurement examples show 1.395 Å for C–C and 1.087 Å for H–C.

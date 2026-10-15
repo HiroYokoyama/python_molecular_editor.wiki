@@ -1,5 +1,30 @@
 # Tips for 2D to 3D conversion
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Tips-for-2D-to-3D-conversion-JP)
+
+
+## On this page
+
+- [A practical conversion sequence](#a-practical-conversion-sequence)
+- [3D structure generation methods](#3d-structure-generation-methods)
+- [Post-generation structure adjustment](#post-generation-structure-adjustment)
+- [See also](#see-also)
+
+## A practical conversion sequence
+
+1. Check elements, bond orders, charges, R/S, and E/Z in the 2D drawing.
+2. Use **Convert 2D to 3D** (`Ctrl+K`) and wait for the completion status.
+3. Rotate the model and inspect overlaps, unusual bonds, and stereochemistry warnings.
+4. If needed, **Optimize 3D** (`Ctrl+L`) relaxes the existing coordinates. Re-conversion can replace manual 3D edits.
+
+![Benzene after RDKit 3D conversion](images/first-molecule-3d.png)
+
+*A completed benzene conversion. The 2D drawing and 3D model serve different editing purposes.*
+
+![S configuration displayed in the drawing and generated model](images/stereochemistry.png)
+
+*Check the intended configuration after conversion; see the stereochemistry guide.*
+
 MoleditPy provides several ways to generate a 3D structure from a 2D drawing, and to refine it afterward. This page helps you choose between them.
 
 ## 3D structure generation methods
@@ -36,7 +61,7 @@ RDKit is a powerful cheminformatics library for generating high-quality 3D coord
 Open Babel is renowned for its high-speed chemical format conversion and structure generation.
 
 * **Pros**:
-    * Generates 3D coordinates **very quickly** using rule-based methods and proprietary algorithms. It is well-suited for processing large batches of data or for quick previews.
+    * Generates 3D coordinates **very quickly** using rule-based coordinate-generation methods. It is well-suited for processing large batches of data or for quick previews.
 * **Cons**:
     * The immediately generated 3D structure is not necessarily the most energetically stable conformation.
     * Therefore, **"re-adjustment" via structure optimization** (using a force field like MMFF94 or UFF) is essential afterward to obtain a more realistic structure.

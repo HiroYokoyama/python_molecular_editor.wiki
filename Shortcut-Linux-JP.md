@@ -1,6 +1,18 @@
 # Linux でのショートカット作成
 
+[ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Shortcut-Linux)
+
 > **ヒント:** `moleditpy-installer` v3.0 以降では、`moleditpy-installer` を実行するだけで、アプリケーションメニューへの `.desktop` エントリ作成、任意のデスクトップショートカット（`--desktop`）、専用アイコン付きの `.pmeprj` MIME タイプ登録（ユーザー単位は `~/.local/share/applications`、システム全体は `sudo moleditpy-installer --system`）までを自動で行えます。詳しくは **[Installation for Linux](./Installation-for-Linux-JP)** を参照してください。以下の手順は `.desktop` ファイルを手動で作成する場合のためのものです。
+
+
+## 目次
+
+- [1. .desktop エントリーファイル (moleditpy.desktop) の作成](#1-desktop-エントリーファイル-moleditpydesktop-の作成)
+- [2. 実行ファイル (Exec) とアイコン (Icon) のパスの確認](#2-実行ファイル-exec-とアイコン-icon-のパスの確認)
+- [3. ランチャーの配置（アプリケーションメニューへの登録）](#3-ランチャーの配置アプリケーションメニューへの登録)
+- [4. デスクトップへのショートカット作成](#4-デスクトップへのショートカット作成)
+- [関連ページ](#関連ページ)
+- [推奨: 同じ Python でランチャーを作る](#推奨-同じ-python-でランチャーを作る)
 
 ## 1. `.desktop` エントリーファイル (moleditpy.desktop) の作成
 
@@ -97,3 +109,15 @@ PCの全ユーザーのメニューに追加します。
 - [Installation for Linux](./Installation-for-Linux-JP) — `moleditpy-installer` を使えばこれらを自動化できます
 - [Windows でのショートカット作成](./Shortcut-Windows-JP) / [macOS でのショートカット作成](./Shortcut-MacOS-JP)
 - [Keyboard Shortcuts](./Keyboard-Shortcuts-JP)
+
+## 推奨: 同じ Python でランチャーを作る
+
+`python -m moleditpy_installer` を推奨します。`moleditpy-installer` も有効ですが、モジュール形式は PATH に実行ファイルがない場合も利用できます。以下の例は導入先の Python 環境で実行します。
+
+```bash
+python -m moleditpy_installer --check
+python -m moleditpy_installer
+python -m moleditpy_installer --exe-path "<path-to-moleditpy>"
+```
+
+`<path-to-moleditpy>` は実際の本体実行ファイルか Scripts/bin フォルダに置き換えます。`--exe-path` は自動検出できない場合だけ使います。環境を移動するとランチャーが古いパスを参照するため再作成してください。環境削除前に `python -m moleditpy_installer --uninstall` で関連付けを解除します。

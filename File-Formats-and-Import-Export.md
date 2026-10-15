@@ -1,5 +1,37 @@
 # File Formats and Import/Export
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./File-Formats-and-Import-Export-JP)
+
+
+## On this page
+
+- [Choose by task](#choose-by-task)
+- [1. Native project format](#1-native-project-format)
+- [2. 2D structural formats](#2-2d-structural-formats)
+- [3. 3D structural formats](#3-3d-structural-formats)
+- [4. Image / rendering export](#4-image--rendering-export)
+- [5. What plugins add on top](#5-what-plugins-add-on-top)
+- [6. See also](#6-see-also)
+
+## Choose by task
+
+| Task | Format/action |
+| --- | --- |
+| Resume editing later | **Save Project** as `.pmeprj` |
+| Send a 2D structure to another editor | **Export > 2D Formats > MOL** |
+| Send the current 3D coordinates | **Export > 3D Formats > XYZ / MOL** |
+| Use a 2D drawing in a paper or presentation | PNG / SVG |
+| Capture the current 3D display | **3D Formats > PNG** |
+| Share a colored 3D model | Keep the OBJ and MTL files together |
+
+![The 3D export menu](images/export-3d.png)
+
+*Choose 3D Formats for the displayed coordinates; 2D Formats exports the drawing.*
+
+![A chiral structure with matching 2D and 3D S labels](images/stereochemistry.png)
+
+*Inspect stereochemistry before exporting. XYZ stores coordinates without explicit bond orders.*
+
 This page lists every file format MoleditPy can open, import, save, or export, grounded in `ui/io_logic.py` (`IOManager`), `ui/export_logic.py` (`ExportManager`), and `ui/string_importers.py` (`StringImporterManager`). "2D" means the format populates the 2D editor canvas; "3D" means it populates/reads the 3D viewer only.
 
 -----
@@ -56,7 +88,7 @@ The **recommended, default** save format (`File ▸ Save Project` / `Ctrl+S`, `S
 
 - Parses a standard headed XYZ (`N` atoms line, title/comment line, then `N` rows) or falls back to a headerless/irregular file (any line that isn't a valid atom-count integer causes the whole file to be treated as bare atom rows with comment lines stripped).
 - Robust to malformed rows: if the declared atom count exceeds the rows actually present, it loads what's there and warns rather than refusing the file; ghost/label columns like `XX : x y z` are tolerated by taking the first three float-parseable tokens as coordinates regardless of extra separator tokens.
-- Any atom symbol not in RDKit's valid element table, or a symbol containing `:`, or one of the recognized dummy tokens (`DUMMY_XYZ_SYMBOLS`) is loaded as a wildcard `*` (ghost atom), with the original text preserved in an `xyz_original_symbol` RDKit property for round-tripping.
+- Any atom symbol not in RDKit's valid element table, or a symbol containing `:`, or one of the recognized dummy tokens (`DUMMY_XYZ_SYMBOLS`) is loaded as a wildcard `*` (ghost atom), with the original token recorded internally as `xyz_original_symbol`. The built-in XYZ exporter writes RDKit atom symbols, so retain the source file if custom ghost labels must survive export.
 - **Bond determination and charge prompting:** unless `skip_chemistry_checks` is enabled in Settings or the file contains any ghost/dummy atoms (which always skip chemistry), the app first tries RDKit's `rdDetermineBonds.DetermineBonds` at charge 0; if that fails (or "Always ask for charge" is enabled in Settings), a modal **"Import XYZ Charge"** dialog prompts for the total molecular charge (default `0`), with a **"Skip chemistry"** button that instead falls back to pure distance-based bond estimation (covalent-radius sum, `0.5×`–`1.2×`/`1.3×` tolerance window depending on whether either atom is H, nearest-pairs-first with a one-bond-per-H cap) and no sanitization at all.
 - Loading enters "3D Viewer Mode": the 2D editor is cleared, the molecule is shown only in the 3D view, and `is_xyz_derived` is set (used elsewhere to gate/adjust some 2D-oriented features).
 - If any atom row had a non-standard leading column, the status bar reports how many rows were affected.

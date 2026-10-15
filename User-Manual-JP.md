@@ -1,5 +1,10 @@
 # MoleditPy ユーザーマニュアル
 
+初めて使う場合は [画像付き入門](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Your-First-Molecule-JP) と [クイックスタート](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Quick-Start-JP) を参照してください。`python -m moleditpy_installer` を推奨します。`moleditpy-installer` も利用できますが、モジュール形式は指定した Python を使い、実行ファイルの PATH 問題を避けられます。導入も同じ環境の `python -m pip` を使ってください。
+
+
+[ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./User-Manual)
+
 このページは、メイン app リポジトリで公開されているマニュアル（`manual/manual-JP.md`）の構成に対応した完全なリファレンスです。初回起動から高度な 3D 編集まで、アプリケーションを使うすべての人向けです。
 
 ## 目次
@@ -36,6 +41,8 @@
   - [9.3. プラグインを探す](#93-プラグインを探す)
 - [10. キーボードショートカット](#10-キーボードショートカット)
 - [11. バージョン情報・ライセンス](#11-バージョン情報ライセンス)
+- [関連ページ](#関連ページ)
+- [操作の画像ガイド](#操作の画像ガイド)
 
 ## 1. はじめに
 
@@ -60,8 +67,8 @@ MoleditPy は、Python で開発された分子編集アプリケーションで
 どの OS でも共通して推奨されるインストール方法は `moleditpy-installer` を使う方法です。お使いの OS に合った本体パッケージ（Windows/macOS では `moleditpy`、Linux では `moleditpy-linux`）を自動インストールし、デスクトップ／アプリケーションメニューのショートカットや `.pmeprj` ファイルの関連付けもまとめてセットアップできます。
 
 ```bash
-pip install moleditpy-installer
-moleditpy-installer
+python -m pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
 詳細な手順や Conda ベースのインストール、Docker を使った方法は各 OS 向けガイドを参照してください。
@@ -472,3 +479,25 @@ MoleditPy は Python スクリプトによる機能拡張をサポートして�
 - [Using Plugins](./Using-Plugins-JP) — プラグインのインストール、管理、使い方
 - [Command-Line Options](./Command-Line-Options-JP) — すべての CLI フラグと環境変数
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP)
+
+## 操作の画像ガイド
+
+各画像は標準機能の操作例です。測定は番号順、拘束は表の Value と Force、出力は 2D/3D の区別を確認してください。
+
+![2D benzene drawing / ベンゼンの 2D 描画](images/first-molecule-2d.png)
+
+![Generated 3D structure / 生成した 3D 構造](images/first-molecule-3d.png)
+
+![Two-atom distance measurement / 2 原子の距離測定](images/measure-distance.png)
+
+![Four-atom angle and dihedral measurement / 4 原子の角度・二面角測定](images/measure-dihedral.png)
+
+![Dihedral target and force constant / 二面角の目標値と力の定数](images/constrained-optimization.png)
+
+![3D drag and stereo-check settings / 3D ドラッグと立体チェックの設定](images/settings-3d-scene.png)
+
+![S configuration in 2D and 3D / 2D と 3D の S 配置](images/stereochemistry.png)
+
+![Export current 3D coordinates / 現在の 3D 座標を出力](images/export-3d.png)
+
+拘束の例はエタンの二面角 0° を指定したもので、安定配座の推奨ではありません。Force は有限なので最終値を確認します。測定の 1.395 Å は C–C、1.087 Å は H–C の例です。

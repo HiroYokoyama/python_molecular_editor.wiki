@@ -1,8 +1,23 @@
 # Using Plugins
 
+[Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Using-Plugins-JP)
+
 This page is for **end users** who want to install, manage, and use MoleditPy plugins. If you want to *write* a plugin, see `docs/PLUGIN_DEVELOPMENT_MANUAL_V4.md` in the main app repository instead — this page deliberately does not duplicate the plugin-authoring API.
 
 -----
+
+
+## On this page
+
+- [1. What a plugin is](#1-what-a-plugin-is)
+- [2. Where plugins live](#2-where-plugins-live)
+- [3. The Plugin Manager (Plugin ▸ Plugin Manager...)](#3-the-plugin-manager-plugin--plugin-manager)
+- [4. Installing plugins another way: --install-plugin](#4-installing-plugins-another-way---install-plugin)
+- [5. Safe Mode — recovering from a broken plugin](#5-safe-mode--recovering-from-a-broken-plugin)
+- [6. Disabling and removing a plugin](#6-disabling-and-removing-a-plugin)
+- [7. The official plugin collection](#7-the-official-plugin-collection)
+- [8. A note on trust](#8-a-note-on-trust)
+- [9. See also](#9-see-also)
 
 ## 1. What a plugin is
 
@@ -70,12 +85,13 @@ This skips plugin discovery entirely — `plugin_manager` is left `None`, so no 
 
 -----
 
-## 6. Uninstalling / disabling a plugin
+## 6. Disabling and removing a plugin
 
-There is no separate "disable" toggle — a plugin is either present in your plugin folder (and therefore loaded) or it isn't. To remove one:
+For a temporary change, uncheck **Enabled** in **Plugin > Plugin Manager...**. This keeps the files and saves the preference in `~/.moleditpy/disabled_plugins.json`. Close the dialog to apply it and restart if needed. Check the box again to re-enable the plugin.
 
-- Use **Remove Plugin** in the Plugin Manager (deletes the file/folder for you), or
-- Manually delete the `.py` file or folder from `~/.moleditpy/plugins/` and click **Reload Plugins** (or restart MoleditPy).
+To remove it permanently, select its row and use **Remove Plugin**. After confirmation, the file/folder is deleted. For diagnosis, disabling first gives you an easier way to reverse the change.
+
+The manager is unavailable in safe mode. If normal startup is impossible, close the app, temporarily move a suspected plugin outside the plugin folder, and try normal startup again.
 
 -----
 
