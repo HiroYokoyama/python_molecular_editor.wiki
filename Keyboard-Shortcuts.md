@@ -24,7 +24,7 @@
 
 Keys entered into a text field edit that field. For atom/bond shortcuts, move the pointer over the intended target in the 2D canvas first. For measurements, use **3D Select**.
 
-![3D Select with four atoms picked](images/measure-dihedral.png)
+![3D Select with four atoms picked](images/tutorial-benzene-dihedral.png)
 
 *Measurements use the numbered picking order; they do not require a keyboard chord.*
 

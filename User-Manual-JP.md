@@ -482,22 +482,34 @@ MoleditPy は Python スクリプトによる機能拡張をサポートして�
 
 ## 操作の画像ガイド
 
-各画像は標準機能の操作例です。測定は番号順、拘束は表の Value と Force、出力は 2D/3D の区別を確認してください。
+### 例1: ベンゼンの描画・変換・測定・出力
 
-![2D benzene drawing / ベンゼンの 2D 描画](images/first-molecule-2d.png)
+以下の5枚は、同じベンゼンを使った連続操作です。[画像付き入門](./Your-First-Molecule-JP) の手順に対応します。距離は H–C の 1.087 Å、4 原子の選択順は H–C–C–H です。
 
-![Generated 3D structure / 生成した 3D 構造](images/first-molecule-3d.png)
+![2D drawing / 2D 描画](images/tutorial-benzene-2d.png)
 
-![Two-atom distance measurement / 2 原子の距離測定](images/measure-distance.png)
+![3D conversion / 3D 変換](images/tutorial-benzene-3d.png)
 
-![Four-atom angle and dihedral measurement / 4 原子の角度・二面角測定](images/measure-dihedral.png)
+![H–C distance / H–C 距離](images/tutorial-benzene-distance.png)
 
-![Dihedral target and force constant / 二面角の目標値と力の定数](images/constrained-optimization.png)
+![H–C–C–H angle and dihedral / 角度と二面角](images/tutorial-benzene-dihedral.png)
 
-![3D drag and stereo-check settings / 3D ドラッグと立体チェックの設定](images/settings-3d-scene.png)
+![Bottom-right Export 3D / 右下の Export 3D](images/tutorial-benzene-export.png)
 
-![S configuration in 2D and 3D / 2D と 3D の S 配置](images/stereochemistry.png)
+### 例2: エタンの拘束付き最適化
 
-![Export current 3D coordinates / 現在の 3D 座標を出力](images/export-3d.png)
+ここからは別の例です。[3D 編集の例2](./Tips-for-3D-editing-JP) に従ってエタンを用意します。画像は二面角 0° の操作例で、ベンゼンの測定結果の続きではありません。
 
-拘束の例はエタンの二面角 0° を指定したもので、安定配座の推奨ではありません。Force は有限なので最終値を確認します。測定の 1.395 Å は C–C、1.087 Å は H–C の例です。
+![Ethane dihedral constraint / エタンの二面角拘束](images/constrained-optimization.png)
+
+### 例3: キラル分子の立体配置
+
+これは Br・Cl・F・I を持つ立体中心の独立した例です。[立体化学ガイド](./Stereochemistry-JP) を参照してください。
+
+![S configuration / S 配置](images/stereochemistry.png)
+
+### 表示と確認の設定
+
+分子共通の設定画面です。
+
+![3D Scene settings / 3D Scene 設定](images/settings-3d-scene.png)

@@ -14,13 +14,17 @@
 
 ## Measure before editing
 
+**Example 1: measuring benzene.** The image below picks H–C–C–H in order.
+
 First use **3D Select** and pick 2, 3, or 4 atoms in order to inspect the distance, angle, or dihedral. Selection order defines the geometry. Save a project before dragging so you can compare with the starting structure.
 
-![Four-atom distance, angle, and dihedral measurement](images/measure-dihedral.png)
+![Four-atom distance, angle, and dihedral measurement](images/tutorial-benzene-dihedral.png)
 
 *The numbered picks define the measured geometry; this is not a constraint yet.*
 
 ## Optimize around a target dihedral
+
+**Example 2: constrained ethane.** This is a separate example. Save the benzene work, start a new document, import `CC` with **File > Import > SMILES...** to create ethane (C2H6), and run **Convert 2D to 3D**. The image shows this ethane with an H–C–C–H dihedral target of 0°.
 
 1. Open **3D Edit > Constrained Optimization...**.
 2. Pick four atoms in the 3D view in order and click **Add Constraint**. Initially this records the current dihedral.

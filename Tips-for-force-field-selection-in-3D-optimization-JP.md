@@ -58,6 +58,4 @@ MMFF94/MMFF94s のパラメータが対応していない元素（多くの遷�
 
 ![Constrained Optimization: MMFF94s and dihedral target](images/constrained-optimization.png)
 
-![3D measurement readouts](images/measure-dihedral.png)
-
-力場の選択と幾何拘束は別の設定です。最適化後は測定で確認してください。
+画像はエタン（C2H6）の独立した拘束例です。H–C–C–H の二面角を 0° に設定しています。力場の選択と幾何拘束は別の設定です。具体的な作成・測定手順は [3D 編集の例2](./Tips-for-3D-editing-JP) を参照してください。

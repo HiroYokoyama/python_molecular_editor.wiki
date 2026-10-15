@@ -24,7 +24,7 @@
 
 入力欄でキーを押すと文字入力になります。原子・結合を変更するキーは、まずポインターを 2D キャンバス上の対象へ移動してください。測定では **3D Select** を使います。
 
-![3D Select で 4 原子を選択](images/measure-dihedral.png)
+![3D Select で 4 原子を選択](images/tutorial-benzene-dihedral.png)
 
 *測定は番号の選択順で決まり、専用のキー同時押しは不要です。*
 

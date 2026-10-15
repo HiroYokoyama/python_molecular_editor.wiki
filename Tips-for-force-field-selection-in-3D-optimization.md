@@ -58,6 +58,4 @@ If MMFF94/MMFF94s setup fails because the molecule contains an element the param
 
 ![Constrained Optimization: MMFF94s and dihedral target](images/constrained-optimization.png)
 
-![3D measurement readouts](images/measure-dihedral.png)
-
-Force-field choice and geometric restraints are separate settings. Measure the resulting geometry after optimization.
+This is a separate ethane (C2H6) example with an H–C–C–H dihedral target of 0°. Force-field choice and geometric restraints are separate settings. Follow [example 2 in the 3D editing guide](./Tips-for-3D-editing) to create and inspect that molecule.

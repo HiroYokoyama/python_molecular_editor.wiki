@@ -20,7 +20,7 @@ python -m moleditpy_installer
 | Choose an export format | [File formats](./File-Formats-and-Import-Export) |
 | Fix a launch or conversion problem | [Troubleshooting](./Troubleshooting-Common-Issues) |
 
-![MoleditPy with a benzene drawing and generated 3D structure](images/first-molecule-3d.png)
+![MoleditPy with a benzene drawing and generated 3D structure](images/tutorial-benzene-3d.png)
 
 *From drawing to 3D using built-in tools. Follow the illustrated tutorial to reproduce this example.*
 

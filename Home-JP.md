@@ -20,7 +20,7 @@ python -m moleditpy_installer
 | 保存形式を選ぶ | [ファイル形式](./File-Formats-and-Import-Export-JP) |
 | 起動や変換で困った | [トラブルシューティング](./Troubleshooting-Common-Issues-JP) |
 
-![2D 図と生成した 3D 構造](images/first-molecule-3d.png)
+![2D 図と生成した 3D 構造](images/tutorial-benzene-3d.png)
 
 *標準機能だけで描画から 3D 変換へ。画像付き入門で順番に試せます。*
 

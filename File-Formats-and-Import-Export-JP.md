@@ -24,13 +24,11 @@
 | 現在の 3D 表示を画像にする | **3D Formats > PNG** |
 | 色付き 3D モデル | OBJ と MTL を一緒に保存・共有 |
 
-![3D 出力メニュー](images/export-3d.png)
+![3D 出力メニュー](images/tutorial-benzene-export.png)
 
-*表示中の座標は 3D Formats、描画は 2D Formats から出力します。*
+*ベンゼンの右下の Export 3D から MOL・XYZ・PNG を選べます。File > Export > 3D Formats も利用できます。2D 図は 2D Formats を使います。*
 
-![2D と 3D で S が一致するキラル構造](images/stereochemistry.png)
-
-*出力前に立体配置を確認します。XYZ に明示的な結合次数はありません。*
+[キラル分子の配置確認は立体化学ガイドの独立した例を参照してください。](./Stereochemistry-JP)
 
 このページは、MoleditPy が開く・インポートする・保存する・エクスポートできるすべてのファイル形式を、`ui/io_logic.py`（`IOManager`）、`ui/export_logic.py`（`ExportManager`）、`ui/string_importers.py`（`StringImporterManager`）に基づいて一覧化したものです。「2D」は 2D エディタのキャンバスに反映される形式、「3D」は 3D ビューアのみに反映される形式を意味します。
 

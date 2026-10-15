@@ -24,13 +24,11 @@
 | Capture the current 3D display | **3D Formats > PNG** |
 | Share a colored 3D model | Keep the OBJ and MTL files together |
 
-![The 3D export menu](images/export-3d.png)
+![The 3D export menu](images/tutorial-benzene-export.png)
 
-*Choose 3D Formats for the displayed coordinates; 2D Formats exports the drawing.*
+*For benzene, the bottom-right Export 3D menu offers MOL, XYZ, and PNG. File > Export > 3D Formats is also available; use 2D Formats for the drawing.*
 
-![A chiral structure with matching 2D and 3D S labels](images/stereochemistry.png)
-
-*Inspect stereochemistry before exporting. XYZ stores coordinates without explicit bond orders.*
+[For a separate chiral-molecule example, see the stereochemistry guide.](./Stereochemistry)
 
 This page lists every file format MoleditPy can open, import, save, or export, grounded in `ui/io_logic.py` (`IOManager`), `ui/export_logic.py` (`ExportManager`), and `ui/string_importers.py` (`StringImporterManager`). "2D" means the format populates the 2D editor canvas; "3D" means it populates/reads the 3D viewer only.
 

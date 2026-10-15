@@ -480,22 +480,34 @@ Check the version from **Help > About**, or via `moleditpy --version` on the com
 
 ## Illustrated workflow reference
 
-These examples use built-in tools. Follow the numbered picks for measurements, inspect Value and Force for constraints, and distinguish 2D from 3D exports.
+### Example 1: benzene drawing, conversion, measurement, and export
 
-![2D benzene drawing / ベンゼンの 2D 描画](images/first-molecule-2d.png)
+These five images follow the same benzene molecule and correspond to the [illustrated tutorial](./Your-First-Molecule). The distance is 1.087 Å for H–C; the four-atom selection is H–C–C–H.
 
-![Generated 3D structure / 生成した 3D 構造](images/first-molecule-3d.png)
+![2D drawing / 2D 描画](images/tutorial-benzene-2d.png)
 
-![Two-atom distance measurement / 2 原子の距離測定](images/measure-distance.png)
+![3D conversion / 3D 変換](images/tutorial-benzene-3d.png)
 
-![Four-atom angle and dihedral measurement / 4 原子の角度・二面角測定](images/measure-dihedral.png)
+![H–C distance / H–C 距離](images/tutorial-benzene-distance.png)
 
-![Dihedral target and force constant / 二面角の目標値と力の定数](images/constrained-optimization.png)
+![H–C–C–H angle and dihedral / 角度と二面角](images/tutorial-benzene-dihedral.png)
 
-![3D drag and stereo-check settings / 3D ドラッグと立体チェックの設定](images/settings-3d-scene.png)
+![Bottom-right Export 3D / 右下の Export 3D](images/tutorial-benzene-export.png)
 
-![S configuration in 2D and 3D / 2D と 3D の S 配置](images/stereochemistry.png)
+### Example 2: constrained ethane
 
-![Export current 3D coordinates / 現在の 3D 座標を出力](images/export-3d.png)
+This is a separate example. Prepare ethane using [example 2 in the 3D editing guide](./Tips-for-3D-editing). The image demonstrates a 0° dihedral target, rather than continuing the benzene measurements.
 
-The constraint example targets an ethane dihedral of 0°; it demonstrates the controls rather than a stable conformation. Check the final value because Force is finite. The measurement examples show 1.395 Å for C–C and 1.087 Å for H–C.
+![Ethane dihedral constraint / エタンの二面角拘束](images/constrained-optimization.png)
+
+### Example 3: a chiral molecule
+
+This separate example has a stereocenter bonded to Br, Cl, F, and I. Follow the [stereochemistry guide](./Stereochemistry).
+
+![S configuration / S 配置](images/stereochemistry.png)
+
+### Display and checking settings
+
+These settings apply across molecules.
+
+![3D Scene settings / 3D Scene 設定](images/settings-3d-scene.png)

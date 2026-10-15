@@ -17,13 +17,11 @@
 3. Rotate the model and inspect overlaps, unusual bonds, and stereochemistry warnings.
 4. If needed, **Optimize 3D** (`Ctrl+L`) relaxes the existing coordinates. Re-conversion can replace manual 3D edits.
 
-![Benzene after RDKit 3D conversion](images/first-molecule-3d.png)
+![Benzene after RDKit 3D conversion](images/tutorial-benzene-3d.png)
 
 *A completed benzene conversion. The 2D drawing and 3D model serve different editing purposes.*
 
-![S configuration displayed in the drawing and generated model](images/stereochemistry.png)
-
-*Check the intended configuration after conversion; see the stereochemistry guide.*
+[For a separate chiral-molecule example, see the stereochemistry guide.](./Stereochemistry)
 
 MoleditPy provides several ways to generate a 3D structure from a 2D drawing, and to refine it afterward. This page helps you choose between them.
 
