@@ -2,6 +2,8 @@
 
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Using-Plugins)
 
+MoleditPy 5 の GUI プラグインは PySide6 を使用してください。PyQt6/PyQt5/PySide2 のプラグインは本体に読み込めません。本体は LGPL-3.0-or-later ですが、独立に開発されたプラグインは作者がライセンスを選べます。既存プラグインのライセンスは変更しません。詳細は [本体のライセンス方針](https://github.com/HiroYokoyama/python_molecular_editor/blob/migrate/pyside6-without-openbabel/LICENSING.md) を参照してください。
+
 このページは、MoleditPy プラグインを **インストールして使う** ユーザー向けのページです。プラグインを *開発* したい場合は、メイン app リポジトリの `docs/PLUGIN_DEVELOPMENT_MANUAL_V4.md` を参照してください — このページではプラグイン開発 API はあえて重複させていません。
 
 -----

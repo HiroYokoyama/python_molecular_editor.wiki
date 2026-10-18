@@ -51,7 +51,7 @@ MoleditPy は、Python で開発された分子編集アプリケーションで
 **主な機能:**
 
 - **2D 分子編集** — 原子や結合の追加・削除・変更、テンプレートを用いた構造作成。ユーザーが保存した独自のユーザーテンプレートにも対応。
-- **3D 構造生成** — RDKit や Open Babel（オプション）を利用した 2D 構造からの 3D 座標生成と構造最適化。
+- **3D 構造生成** — RDKit や別途導入した最適化プラグインを利用した 2D 構造からの 3D 座標生成と構造最適化。
 - **3D 分子表示** — Ball & Stick、CPK（空間充填）、Wireframe、Stick の各スタイル。
 - **ファイル操作** — 独自形式（`.pmeprj`）でのプロジェクト保存・読み込み。標準的な化学ファイル形式（MOL、SDF、XYZ）や SMILES/InChI 文字列のインポート・エクスポートに対応し、DFT 計算ソフトウェアへの入力として利用できます。画像（PNG/SVG）や 3D 印刷用の 3D モデル（STL、OBJ）としてのエクスポートも可能です。対応形式の詳細は [File Formats and Import/Export](./File-Formats-and-Import-Export-JP) を参照してください。
 - **分子分析** — SMILES、InChI、分子式、分子量、LogP、TPSA など。
@@ -64,7 +64,7 @@ MoleditPy は、Python で開発された分子編集アプリケーションで
 
 ## 2. インストールと起動
 
-MoleditPy 5 は Python 3.10–3.14 に対応し、Windows・macOS・Linux のすべてで同じ `moleditpy` パッケージと公式 Open Babel wheel を使用します。更新時は、先に `python -m pip uninstall moleditpy-linux openbabel-wheel` で旧パッケージを削除し、`python -m pip install --upgrade moleditpy` を実行してください。インストーラーヘルパーはショートカットとファイルの関連付けを作成するもので、アプリケーションをバンドルするものではありません。
+MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.14 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。 インストーラーヘルパーはショートカットとファイルの関連付けを作成します。
 
 
 どの OS でも共通して推奨されるインストール方法は `moleditpy-installer` を使う方法です。全 OS 共通の `moleditpy` 本体を自動インストールし、デスクトップ／アプリケーションメニューのショートカットや `.pmeprj` ファイルの関連付けもまとめてセットアップできます。
@@ -178,15 +178,14 @@ MoleditPy は、描画した 2D 構造から 3D 構造を生成し、表示、�
 3. ステータスバーに進捗が表示されます。RDKit（ETKDGv2 アルゴリズム）で 3D 座標が生成され、力場（MMFF94 または UFF）で軽い構造最適化が行われます。
 4. 成功すると、生成された 3D 構造が 3D ビューに表示されます。
 
-**設定:** **Settings > 3D Conversion** から、使用するライブラリ（RDKit、Open Babel）の優先順位、または **Direct** モード（2D 座標をそのまま使い水素を追加）を選択できます。Open Babel が未インストールの場合、関連オプションは無効になります。
+**設定:** **Settings > 3D Conversion** から RDKit・Direct・Fallback を選択できます。Fallback は RDKit → Direct の順に試行し、本体の変換に Open Babel は使いません。
 
 **変換モード:**
 
 | モード | 挙動 |
 | --- | --- |
-| **Fallback（デフォルト）** | RDKit → Open Babel（利用可能な場合）→ Direct の順に自動で試行 |
+| **Fallback（デフォルト）** | RDKit → Direct の順に自動で試行 |
 | **RDKit** | RDKit の ETKDGv2（Experimental-Torsion Knowledge Distance Geometry）でコンフォーマー生成。最初の埋め込みに失敗した場合、立体化学制約を明示した距離限界マトリックスのトライアングル・スムージングを適用して再試行 |
-| **Open Babel** | Open Babel の `make3D()` ジェネレーターを、ハングアップやクラッシュを防ぐため分離されたバックグラウンドサブプロセスで実行 |
 | **Direct** | 3D 埋め込みを行わず、2D の配置（Z = 0）をそのまま保持。不足する水素を幾何学的に追加し、立体化学は Wedge/Dash 原子への Z 座標オフセット（±1.5 Å）で再現 |
 
 各モードの使い分けは [Tips for 2D-to-3D conversion](./Tips-for-2D-to-3D-conversion-JP) を参照してください。
@@ -200,7 +199,7 @@ MoleditPy は、描画した 2D 構造から 3D 構造を生成し、表示、�
 - 手法が失敗した場合、一時的な UFF オーバーライドを提案するインタラクティブなフォールバックが表示されることがあります。
 - 完了すると、最適化された構造が 3D ビューに再描画されます。
 
-**設定:** **Settings > 3D Optimization Settings** から、力場計算ライブラリとメソッド（RDKit MMFF94/MMFF94s/UFF、Open Babel MMFF94/MMFF94s/UFF/GAFF/Ghemical）を選択できます。
+**設定:** **Settings > 3D Optimization Settings** から、力場計算ライブラリとメソッド（RDKit MMFF94/MMFF94s/UFF、および別途導入したプラグインの最適化手法）を選択できます。
 
 **クイック選択:** **Optimize 3D** を右クリックすると、デフォルトを変更せずに任意のメソッドで一度だけ最適化を実行できます。
 
@@ -209,7 +208,6 @@ MoleditPy は、描画した 2D 構造から 3D 構造を生成し、表示、�
 | バックエンド | サポート | 備考 |
 | --- | --- | --- |
 | RDKit | MMFF94s（デフォルト）、MMFF94、UFF | 遷移金属など未サポート原子で MMFF94s のセットアップが失敗した場合、自動的に UFF にフォールバック |
-| Open Babel | MMFF94s、MMFF94、UFF、GAFF、Ghemical | 最急降下法を 100 反復して主要な衝突を解消した後、共役勾配法で最小化 |
 | プラグイン | プラグインが登録する任意の最適化手法 | 組み込みの力場と並んで **Settings > 3D Optimization Settings** と **Optimize 3D** の右クリックメニューに表示 |
 
 MMFF と UFF の比較・使い分けは [Force Field Selection: MMFF vs. UFF](./Tips-for-force-field-selection-in-3D-optimization-JP) を参照してください。
@@ -469,7 +467,7 @@ MoleditPy は Python スクリプトによる機能拡張をサポートして�
 ## 11. バージョン情報・ライセンス
 
 - **作者:** Hiromichi Yokoyama
-- **ライセンス:** GPL-3.0
+- **ライセンス:** LGPL-3.0-or-later
 - **リポジトリ:** <https://github.com/HiroYokoyama/python_molecular_editor>
 - **DOI:** 10.5281/zenodo.17268532
 

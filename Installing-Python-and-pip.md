@@ -4,7 +4,7 @@
 
 MoleditPy is installed with `pip`, so you need a working Python first. This page covers getting Python and pip onto Windows, macOS and Linux, and the problems people most often hit along the way. If you already have Python, check the version below and go straight to your platform's installation page.
 
-MoleditPy supports **Python 3.10 through 3.14**. Any of them works; a recent version such as 3.12 or 3.13 is a good choice.
+MoleditPy supports **Python 3.9 through 3.14**. Any of them works; a recent version such as 3.12 or 3.13 is a good choice.
 
 > **Prefer conda?** If you use Anaconda or Miniconda, you already have Python and pip. Follow the Conda method on the [Windows](./Installation-for-Windows) or [macOS](./Installation-for-macOS) page instead.
 
@@ -37,7 +37,7 @@ python3 --version
 python3 -m pip --version
 ```
 
-If both print a version and the Python version is 3.10–3.14, you are ready — skip to [Next steps](#next-steps).
+If both print a version and the Python version is 3.9–3.14, you are ready — skip to [Next steps](#next-steps).
 
 > **Use `python -m pip`, not bare `pip`.** If more than one Python is installed, `pip` may belong to a different one than `python`, and MoleditPy ends up installed somewhere you are not running. `python -m pip` always uses the Python you named. The commands on this page follow that rule.
 
@@ -189,7 +189,7 @@ Activate the environment (`source ~/moleditpy-env/bin/activate`) each time befor
 
 ### Wrong Python version
 
-`moleditpy` needs Python 3.10–3.14. If pip says it cannot find a matching version, check `python --version`. On Windows, `py -0` lists every installed Python and `py -3.13 -m pip ...` picks one; on macOS and Linux, call a specific version such as `python3.13`.
+`moleditpy` needs Python 3.9–3.14. If pip says it cannot find a matching version, check `python --version`. On Windows, `py -0` lists every installed Python and `py -3.13 -m pip ...` picks one; on macOS and Linux, call a specific version such as `python3.13`.
 
 ## See also
 

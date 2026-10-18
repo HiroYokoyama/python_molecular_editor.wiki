@@ -16,7 +16,7 @@
 
 Below, `python` means the interpreter of the intended environment. On macOS/Linux outside an activated environment, use `python3` or the environment's explicit Python path. The [Quick start](./Quick-Start) shows the two-line install and setup procedure; a virtual environment is a separate option.
 
-MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15"`). On Python 3.9 specifically, PyQt6 is pinned to `<6.10` (all other supported versions use `<6.12`); pip resolves this automatically.
+MoleditPy supports **Python 3.9–3.14**. The GUI uses PySide6-Essentials: pip selects Qt 6.9 on Python 3.9 and Qt 6.10–6.11 on newer supported interpreters.
 
 > **New to Python?** If `python --version` (or `python3 --version`) does not work, set up Python and pip first: **[Installing Python and pip](./Installing-Python-and-pip)**.
 >

@@ -2,7 +2,9 @@
 
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Quick-Start)
 
-初めて使う場合はこのページから始めてください。**Python 3.10～3.14** と GUI を表示できるデスクトップ環境が必要です。Python がまだない場合は、先に [Python と pip のインストール](./Installing-Python-and-pip-JP) を確認してください。
+初めて使う場合はこのページから始めてください。**Python 3.9～3.14** と GUI を表示できるデスクトップ環境が必要です。Python がまだない場合は、先に [Python と pip のインストール](./Installing-Python-and-pip-JP) を確認してください。
+
+5.0 の alpha 版は `python -m pip install MoleditPy==5.0.0a1` とバージョンを指定して導入してください。通常のアップグレードでは安定版が選択されます。
 
 
 ## 目次
@@ -107,4 +109,4 @@ python -m moleditpy_installer
 | `No module named moleditpy_installer` | その Python の `-m pip` で導入する。別の Python に入っている可能性があります |
 | 本体が見つからない | `--check` で確認し、`--exe-path` に環境内の本体実行ファイルか Scripts/bin フォルダを指定する |
 | クラッシュ・3D が空白 | `--safe` を試し、[トラブルシューティング](./Troubleshooting-Common-Issues-JP) へ。セーフモードは描画ドライバーの代わりにはなりません |
-| Linux のパッケージ競合 | MoleditPy 5 を使い、プラグインでは RDKit を Open Babel より先に読み込む |
+| Linux のパッケージ競合 | 統合された MoleditPy 5 を使用する。本体は Open Babel を読み込まない |

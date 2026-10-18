@@ -49,7 +49,7 @@ MoleditPy is a molecular editing application written in Python. Through an intui
 **Main features:**
 
 - **2D molecular editing** — add, delete, or modify atoms and bonds; create structures using templates, including your own saved user templates.
-- **3D structure generation** — generate 3D coordinates from 2D structures and optimize them using RDKit or Open Babel (optional).
+- **3D structure generation** — generate 3D coordinates from 2D structures and optimize them using RDKit or separately installed optimizer plugins.
 - **3D molecular display** — Ball & Stick, CPK (space-filling), Wireframe, and Stick styles.
 - **File operations** — save and load projects in a proprietary format (`.pmeprj`). Import/export standard chemical file formats (MOL, SDF, XYZ) and SMILES/InChI strings, suitable as input for DFT calculation software. Export as images (PNG/SVG) or 3D models (STL, OBJ) for 3D printing. See [File Formats and Import/Export](./File-Formats-and-Import-Export) for the full reference.
 - **Molecular analysis** — SMILES, InChI, molecular formula, molecular weight, LogP, TPSA, and more.
@@ -62,7 +62,7 @@ MoleditPy is a molecular editing application written in Python. Through an intui
 
 ## 2. Installation and launch
 
-MoleditPy 5 requires Python 3.10–3.14 and uses the same `moleditpy` package on Windows, macOS, and Linux, including the official Open Babel wheels. When upgrading, first remove the old distributions with `python -m pip uninstall moleditpy-linux openbabel-wheel`, then run `python -m pip install --upgrade moleditpy`. The installer helper creates shortcuts and file associations; it does not bundle the application.
+MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.14 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins. The installer helper creates shortcuts and file associations; it does not bundle the application.
 
 
 The recommended way to install MoleditPy on any OS is via `moleditpy-installer`, which installs the unified `moleditpy` package and can set up a desktop/menu shortcut and the `.pmeprj` file association:
@@ -176,15 +176,14 @@ MoleditPy provides functions to generate, display, measure, and edit 3D structur
 3. Progress is shown in the status bar. 3D coordinates are generated using RDKit (ETKDGv2 algorithm), then lightly optimized with a force field (MMFF94 or UFF).
 4. On success, the generated 3D structure appears in the 3D view.
 
-**Settings:** choose the library priority (RDKit, Open Babel) or the **Direct** mode (use 2D coordinates + add H) from **Settings > 3D Conversion**. If Open Babel isn't installed, its options are disabled.
+**Settings:** choose RDKit, Direct, or Fallback from **Settings > 3D Conversion**. Fallback tries RDKit and then Direct; core conversion does not use Open Babel.
 
 **Conversion modes:**
 
 | Mode | Behavior |
 | --- | --- |
-| **Fallback (default)** | Tries RDKit first, then Open Babel (if available), then Direct |
+| **Fallback (default)** | Tries RDKit first, then Direct |
 | **RDKit** | RDKit's ETKDGv2 (Experimental-Torsion Knowledge Distance Geometry) conformer generation; retries with bounds-matrix triangle smoothing and explicit stereochemistry constraints if the first embedding fails |
-| **Open Babel** | Open Babel's `make3D()` generator, run in an isolated background subprocess to prevent application hangs or crashes |
 | **Direct** | Bypasses 3D embedding; keeps your exact 2D layout (Z = 0), adds missing hydrogens geometrically, and preserves stereochemistry via offset Z-coordinates (±1.5 Å) on wedge/dash atoms |
 
 See [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion) for guidance on choosing between these.
@@ -198,7 +197,7 @@ See [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion) for guidance 
 - If the method fails, an interactive fallback prompt may offer a temporary UFF override.
 - The optimized structure is redrawn in the 3D view when complete.
 
-**Settings:** choose the force-field library and method (RDKit MMFF94/MMFF94s/UFF, Open Babel MMFF94/MMFF94s/UFF/GAFF/Ghemical) from **Settings > 3D Optimization Settings**.
+**Settings:** choose the force-field library and method (RDKit MMFF94/MMFF94s/UFF, plus separately installed plugin optimizers) from **Settings > 3D Optimization Settings**.
 
 **Quick select:** right-click **Optimize 3D** to run any available method once, without changing your default.
 
@@ -207,7 +206,6 @@ See [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion) for guidance 
 | Backend | Supports | Notes |
 | --- | --- | --- |
 | RDKit | MMFF94s (default), MMFF94, UFF | Falls back to UFF automatically if MMFF94s can't be set up (e.g. transition metals) |
-| Open Babel | MMFF94s, MMFF94, UFF, GAFF, Ghemical | 100 Steepest Descent iterations to clear major clashes, then Conjugate Gradients minimization |
 | Plugins | Any optimizer a plugin registers | Appears in **Settings > 3D Optimization Settings** and the **Optimize 3D** right-click menu alongside the built-ins |
 
 See [Force Field Selection: MMFF vs. UFF](./Tips-for-force-field-selection-in-3D-optimization) for a comparison and when to use each.
@@ -467,7 +465,7 @@ See [Keyboard Shortcuts](./Keyboard-Shortcuts) for the complete reference. The m
 ## 11. Version / license
 
 - **Author:** Hiromichi Yokoyama
-- **License:** GPL-3.0
+- **License:** LGPL-3.0-or-later
 - **Repository:** <https://github.com/HiroYokoyama/python_molecular_editor>
 - **DOI:** 10.5281/zenodo.17268532
 

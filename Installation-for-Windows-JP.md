@@ -16,7 +16,7 @@
 
 以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。[クイックスタート](./Quick-Start-JP) に導入・設定の 2 行を掲載しています。仮想環境は任意の選択肢です。
 
-MoleditPy は **Python 3.10 〜 3.14** に対応しています（`requires-python = ">=3.10, <3.15"`）。PyQt6 は 6.12 未満を使用します。
+MoleditPy は **Python 3.9〜3.14** に対応します。GUI は PySide6-Essentials を使い、Python 3.9 では Qt 6.9、それ以外では Qt 6.10〜6.11 を pip が自動選択します。
 
 > **Python を使うのが初めての場合:** `python --version`（または `python3 --version`）が動かないときは、先に **[Python と pip のインストール](./Installing-Python-and-pip-JP)** を済ませてください。
 

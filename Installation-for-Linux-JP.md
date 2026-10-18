@@ -16,11 +16,11 @@
 
 以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。[クイックスタート](./Quick-Start-JP) に導入・設定の 2 行を掲載しています。仮想環境は任意の選択肢です。
 
-MoleditPy 5 は Windows・macOS・Linux のすべてで同じ `moleditpy` パッケージと公式 Open Babel wheel を使用します。Python 3.10–3.14 が必要です。既存の Linux 環境を更新する場合は、先に `moleditpy-linux` と `openbabel-wheel` を削除してから `moleditpy` をインストールしてください。両方のネイティブライブラリを使うプラグインやスクリプトでは、RDKit を Open Babel より先に読み込んでください。逆順ではネイティブクラッシュが発生することがあります。
+MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.14 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。
 
 > **Python を使うのが初めての場合:** `python --version`（または `python3 --version`）が動かないときは、先に **[Python と pip のインストール](./Installing-Python-and-pip-JP)** を済ませてください。
 
-MoleditPy は **Python 3.10〜3.14** に対応しています。PyQt6 は 6.12 未満を使用します。
+MoleditPy は **Python 3.9〜3.14** に対応します。GUI は PySide6-Essentials を使い、Python 3.9 では Qt 6.9、それ以外では Qt 6.10〜6.11 を pip が自動選択します。
 
 > **はじめに — Linux では起動時のトラブルがよくあります。** Linux のデスクトップ環境は多様で（X11 か Wayland か、GPU ドライバ、Mesa のバージョン、仮想マシンやリモートセッションか）、MoleditPy は起動時に 3D ビューを OpenGL/VTK 上に直接構築し、フォールバックを持ちません。そのため、初回起動でウィンドウが真っ白になったり、そのままクラッシュしたりすることが結構な確率で起こります。その原因はほぼ常にインストールの失敗ではなくグラフィックススタック側です。該当した場合は、入れ直す前にまず下の **[起動時にウィンドウが真っ白になる、または GL エラーが出る](#起動時にウィンドウが真っ白になるまたは-gl-エラーが出る)** を参照してください。
 

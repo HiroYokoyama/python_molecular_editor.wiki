@@ -115,7 +115,7 @@ This is how MoleditPy's own test suite runs (see the main-app `CLAUDE.md`): `MOL
 
 ### `QT_QPA_PLATFORM`
 
-Not read by MoleditPy's own code — this is a **Qt/PyQt6 environment variable** consumed by the Qt platform-abstraction layer itself, before any Python `moleditpy` code runs. Setting it to `offscreen` makes Qt render without an actual display/X server/compositor, which is what lets MoleditPy start at all on a headless CI runner or an SSH session with no `DISPLAY`. Without a real display and without this variable, Qt fails to initialize with a platform-plugin error (see [Troubleshooting Common Issues](./Troubleshooting-Common-Issues)).
+Not read by MoleditPy's own code — this is a **Qt/PySide6 environment variable** consumed by the Qt platform-abstraction layer itself, before any Python `moleditpy` code runs. Setting it to `offscreen` makes Qt render without an actual display/X server/compositor, which is what lets MoleditPy start at all on a headless CI runner or an SSH session with no `DISPLAY`. Without a real display and without this variable, Qt fails to initialize with a platform-plugin error (see [Troubleshooting Common Issues](./Troubleshooting-Common-Issues)).
 
 ```bash
 MOLEDITPY_HEADLESS=1 QT_QPA_PLATFORM=offscreen moleditpy --safe

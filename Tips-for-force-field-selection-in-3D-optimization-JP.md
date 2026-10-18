@@ -40,10 +40,9 @@ RDKit は `MMFFHasAllMoleculeParams` と `UFFHasAllMoleculeParams` でパラメ�
 | バックエンド | 利用できる力場 |
 | :--- | :--- |
 | **RDKit**（常に利用可能） | MMFF94s（デフォルト）、MMFF94、UFF |
-| **Open Babel**（任意の依存関係） | MMFF94s、MMFF94、UFF、**GAFF**（General Amber Force Field）、**Ghemical** |
 | **プラグイン** | インストールされたプラグインが独自の最適化手法を提供する場合、上記2つのメニューで組み込みの力場と並んで表示されます。 |
 
-> MoleditPy 5 は Windows・macOS・Linux のすべてで同じ `moleditpy` パッケージと公式 Open Babel wheel を使用します。Python 3.10–3.14 が必要です。既存の Linux 環境を更新する場合は、先に `moleditpy-linux` と `openbabel-wheel` を削除してから `moleditpy` をインストールしてください。両方のネイティブライブラリを使うプラグインやスクリプトでは、RDKit を Open Babel より先に読み込んでください。逆順ではネイティブクラッシュが発生することがあります。
+> MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.14 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。
 
 MMFF94/MMFF94s のパラメータが対応していない元素（多くの遷移金属など）を分子が含んでいてセットアップに失敗した場合、MoleditPy はクラッシュせずに自動的に UFF へフォールバックします。そのような分子を継続して扱う場合は、最初から UFF を選んでおくのがよいでしょう。
 

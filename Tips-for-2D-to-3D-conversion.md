@@ -34,12 +34,11 @@ MoleditPy supports multiple external libraries (backends) to generate 3D structu
 | Library | Processing Speed | Structural Accuracy | Key Features |
 | :--- | :--- | :--- | :--- |
 | **RDKit** | Slower (esp. for strained molecules) | Relatively Accurate | Generates chemically plausible initial structures based on Distance Geometry. |
-| **Open Babel** | Very Fast | **Requires Re-adjustment** | Generates coordinates rapidly, but requires optimization with a force field. |
 | **Direct Method** | Instantaneous | Depends on 2D Drawing | Bypasses 3D embedding. Uses 2D (X,Y) coordinates directly. |
 
-You choose between these from **Settings > 3D Conversion** (also documented in the [User Manual](./User-Manual#51-2d-to-3d-conversion)). There is also a **Fallback** mode (the default), which tries RDKit first, then Open Babel if available, then falls back to Direct — a reasonable default if you don't want to think about it. Set the mode explicitly if you know which backend suits your molecule (e.g. large/strained rings often benefit from starting with Open Babel + re-optimization; molecules where 3D embedding keeps failing benefit from Direct).
+Choose RDKit, Direct, or Fallback from **Settings > 3D Conversion**. Fallback tries RDKit and then Direct. Direct is useful when embedding repeatedly fails, followed by optimization when suitable parameters are available.
 
-> MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux, including official Open Babel wheels. It requires Python 3.10–3.14. Upgrade an existing Linux environment by removing `moleditpy-linux` and `openbabel-wheel` before installing `moleditpy`. Plugins and scripts that use both native libraries must load RDKit before Open Babel; the reverse order can cause a native crash.
+> MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.14 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins.
 
 ---
 
@@ -51,18 +50,6 @@ RDKit is a powerful cheminformatics library for generating high-quality 3D coord
     * Excels at generating **relatively accurate conformations** that are chemically plausible, using methods like Distance Geometry.
 * **Cons**:
     * It is computationally more expensive, meaning it tends to be **slower** when generating 3D structures, especially for **large molecules or complex ring systems**.
-
----
-
-### Open Babel
-
-Open Babel is renowned for its high-speed chemical format conversion and structure generation.
-
-* **Pros**:
-    * Generates 3D coordinates **very quickly** using rule-based coordinate-generation methods. It is well-suited for processing large batches of data or for quick previews.
-* **Cons**:
-    * The immediately generated 3D structure is not necessarily the most energetically stable conformation.
-    * Therefore, **"re-adjustment" via structure optimization** (using a force field like MMFF94 or UFF) is essential afterward to obtain a more realistic structure.
 
 ---
 
@@ -101,7 +88,7 @@ This feature allows the user to intuitively modify the 3D structure using mouse 
 
 ### Re-optimization (cleanup)
 
-This feature automatically corrects distorted structures (from manual dragging) or initial structures (from fast generation like Open Babel) into a chemically more plausible state.
+This feature automatically corrects distorted structures (from manual dragging) or initial structures (from Direct coordinate transfer) into a chemically more plausible state.
 
 * **Purpose**:
     * To correct unnatural bond lengths and angles to their standard values.
@@ -109,7 +96,7 @@ This feature automatically corrects distorted structures (from manual dragging) 
     * To adjust the structure so that the molecule's overall energy approaches a more stable state.
 * **When to Run**:
     1.  **After manual 3D dragging**: This is essential to resolve the structural strain introduced by the drag operation.
-    2.  **After generating a 3D structure with Open Babel**: This is strongly recommended to obtain an energetically stable and realistic structure.
+    2.  **After transferring coordinates with Direct**: This is strongly recommended to obtain an energetically stable and realistic structure.
 * **Mechanism**:
     * It uses a **Force Field** (such as MMFF94 or UFF) to recalculate the coordinates of each atom, minimizing the molecule's overall potential energy. This process relieves strain and moves the structure toward a stable conformation.
 

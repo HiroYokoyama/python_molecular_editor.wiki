@@ -71,4 +71,4 @@ python -m moleditpy_installer
 - [Introduction video](https://www.youtube.com/watch?v=ccWn9psgBlM)
 - [PySCF Calculator video](https://www.youtube.com/watch?v=Iwm9JFXpXE4)
 
-作者: HiroYokoyama。ライセンス: GPL-3.0。プラグインは別途導入します。セーフモードでは読み込みません。
+作者: HiroYokoyama。ライセンス: LGPL-3.0-or-later。プラグインは別途導入します。セーフモードでは読み込みません。

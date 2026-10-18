@@ -115,7 +115,7 @@ moleditpy --safe -platform offscreen
 
 ### `QT_QPA_PLATFORM`
 
-MoleditPy 自身のコードでは読み取られていません — これは **Qt/PyQt6 の環境変数** であり、`moleditpy` の Python コードが動く前に Qt のプラットフォーム抽象化レイヤー自体が読み取ります。`offscreen` に設定すると、実際のディスプレイ/X サーバ/コンポジタなしで Qt を描画できるようになります。これにより、ヘッドレスな CI ランナーや `DISPLAY` のない SSH セッションでも MoleditPy を起動できます。実ディスプレイもこの変数もない状態では、Qt はプラットフォームプラグインエラーで初期化に失敗します（[Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) 参照）。
+MoleditPy 自身のコードでは読み取られていません — これは **Qt/PySide6 の環境変数** であり、`moleditpy` の Python コードが動く前に Qt のプラットフォーム抽象化レイヤー自体が読み取ります。`offscreen` に設定すると、実際のディスプレイ/X サーバ/コンポジタなしで Qt を描画できるようになります。これにより、ヘッドレスな CI ランナーや `DISPLAY` のない SSH セッションでも MoleditPy を起動できます。実ディスプレイもこの変数もない状態では、Qt はプラットフォームプラグインエラーで初期化に失敗します（[Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) 参照）。
 
 ```bash
 MOLEDITPY_HEADLESS=1 QT_QPA_PLATFORM=offscreen moleditpy --safe

@@ -38,7 +38,7 @@ MoleditPy 本体は動くのに、インターネットを使うプラグイン�
 これは想定内の挙動で、自然に解消します。インストール直後（またはアップグレード直後）の最初の起動は、以降の起動よりも明らかに時間がかかることがよくあり、理由は独立した 2 つです。
 
 1. **Matplotlib がフォントキャッシュを構築する。** マシン上で Matplotlib（NMR/MS/スペクトルアナライザーなど複数のプラグインで使用）が初めて動作するとき、インストール済みフォントをスキャンしてキャッシュを書き込みます。それに関するコンソールメッセージが表示されることがあります。これは一度だけ発生します。
-2. **Python が大きなライブラリの `.pyc` バイトコードキャッシュをコンパイルする** — RDKit、PyVista/VTK、Open Babel について、インストール後や Python バージョン変更後に各ライブラリが最初にインポートされる際に発生します。
+2. **Python が大きなライブラリの `.pyc` バイトコードキャッシュをコンパイルする** — RDKit、PyVista/VTK について、インストール後や Python バージョン変更後に各ライブラリが最初にインポートされる際に発生します。
 
 毎回の起動が遅いままの場合（初回だけでなく）はこの問題ではありません — その場合は次のセクションの 3D/OpenGL 関連の遅延や失敗を参照してください。
 
@@ -100,7 +100,7 @@ MoleditPy が読み書きできる全形式と、各プラグインが追加す�
 
 ## Linux: 3D 変換と Open Babel
 
-MoleditPy 5 は Windows・macOS・Linux のすべてで同じ `moleditpy` パッケージと公式 Open Babel wheel を使用します。Python 3.10–3.14 が必要です。既存の Linux 環境を更新する場合は、先に `moleditpy-linux` と `openbabel-wheel` を削除してから `moleditpy` をインストールしてください。両方のネイティブライブラリを使うプラグインやスクリプトでは、RDKit を Open Babel より先に読み込んでください。逆順ではネイティブクラッシュが発生することがあります。
+MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.14 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。
 
 ## 上級者向け/診断
 
@@ -108,7 +108,7 @@ MoleditPy 5 は Windows・macOS・Linux のすべてで同じ `moleditpy` パッ
 
 ### Qt platform plugin のエラー（ヘッドレス/SSH、または CI）
 
-ディスプレイの接続されていない SSH セッション、コンテナ、CI ランナー上で `moleditpy` を実行すると、Qt の既定のプラットフォームバックエンド（Linux では `xcb`）が初期化できず、PyQt6 は Qt platform plugin に関するエラーで起動に失敗します。以下を設定してください。
+ディスプレイの接続されていない SSH セッション、コンテナ、CI ランナー上で `moleditpy` を実行すると、Qt の既定のプラットフォームバックエンド（Linux では `xcb`）が初期化できず、PySide6 は Qt platform plugin に関するエラーで起動に失敗します。以下を設定してください。
 
 ```bash
 export QT_QPA_PLATFORM=offscreen
@@ -136,3 +136,7 @@ moleditpy
 - [Using Plugins](./Using-Plugins-JP) — インストール、削除、セーフモードでの復旧
 - [File Formats and Import/Export](./File-Formats-and-Import-Export-JP) — MoleditPy が読み書きできる全形式
 - [Installation for Linux](./Installation-for-Linux-JP) / [Windows](./Installation-for-Windows-JP) / [macOS](./Installation-for-macOS-JP) / [with Docker](./Installation-with-Docker)
+
+## Qt バインディングの警告
+
+以前の環境に `QT_API=pyqt6` が残っていても、MoleditPy 5 は Qt アダプターの読み込み前に自身のプロセス内で `pyside6` を選択します。PyVista と本体のウィジェットを同じバインディングに揃え、OS 全体の永続的な環境変数は変更しません。古いバインディングへのフォールバック警告が残る場合は、本体を更新してください。

@@ -38,7 +38,7 @@ If MoleditPy itself works but plugins that use the internet (the Plugin Installe
 This is expected and self-resolving. The very first run after installing (or after upgrading) commonly takes noticeably longer than every run after it, for two independent reasons:
 
 1. **Matplotlib builds its font cache.** The first time Matplotlib (used by several plugins, e.g. NMR/MS/spectrum analyzers) runs on a machine, it scans installed fonts and writes a cache; you may see a console message about this. It only happens once.
-2. **Python compiles `.pyc` bytecode caches** for large libraries — RDKit, PyVista/VTK, and Open Babel — the first time each is imported after an install or Python-version change.
+2. **Python compiles `.pyc` bytecode caches** for large libraries — RDKit and PyVista/VTK — the first time each is imported after an install or Python-version change.
 
 If launches stay slow on every run, not just the first, that is not this issue — see the next section for 3D/OpenGL-related slowness or failures instead.
 
@@ -100,7 +100,7 @@ See [File Formats and Import/Export](./File-Formats-and-Import-Export) for the f
 
 ## Linux: 3D conversion and Open Babel
 
-MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux, including official Open Babel wheels. It requires Python 3.10–3.14. Upgrade an existing Linux environment by removing `moleditpy-linux` and `openbabel-wheel` before installing `moleditpy`. Plugins and scripts that use both native libraries must load RDKit before Open Babel; the reverse order can cause a native crash.
+MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.14 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins.
 
 ## Advanced / diagnostic
 
@@ -108,7 +108,7 @@ The rest of this page is for headless environments, CI, and debugging with logs 
 
 ### Qt platform plugin errors (headless/SSH, or CI)
 
-If you run `moleditpy` over SSH, inside a container, or on a CI runner with no display attached, Qt's default platform backend (`xcb` on Linux) cannot initialize, and PyQt6 fails to start with an error mentioning the Qt platform plugin. Set:
+If you run `moleditpy` over SSH, inside a container, or on a CI runner with no display attached, Qt's default platform backend (`xcb` on Linux) cannot initialize, and PySide6 fails to start with an error mentioning the Qt platform plugin. Set:
 
 ```bash
 export QT_QPA_PLATFORM=offscreen
@@ -136,3 +136,7 @@ Every `ERROR`/`CRITICAL`-level log record (including uncaught exceptions) also p
 - [Using Plugins](./Using-Plugins) — installing, removing, and safe-mode recovery
 - [File Formats and Import/Export](./File-Formats-and-Import-Export) — every format MoleditPy reads and writes
 - [Installation for Linux](./Installation-for-Linux) / [Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [with Docker](./Installation-with-Docker)
+
+## Qt binding warning
+
+If an older environment contains `QT_API=pyqt6`, MoleditPy 5 selects `pyside6` inside its own process before importing Qt adapters. This keeps PyVista and native widgets on the same binding without changing the operating system's persistent environment variables. Update the app if the old binding fallback warning still appears.

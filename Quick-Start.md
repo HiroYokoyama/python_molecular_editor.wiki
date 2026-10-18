@@ -2,7 +2,9 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Quick-Start-JP)
 
-Start here for a fresh installation. You need Python **3.10–3.14** and a graphical desktop. If Python is missing, follow [Installing Python and pip](./Installing-Python-and-pip) first.
+Start here for a fresh installation. You need Python **3.9–3.14** and a graphical desktop. If Python is missing, follow [Installing Python and pip](./Installing-Python-and-pip) first.
+
+For the 5.0 alpha, install the explicit prerelease with `python -m pip install MoleditPy==5.0.0a1`; an ordinary upgrade keeps selecting stable releases.
 
 
 ## On this page
@@ -24,7 +26,7 @@ Start here for a fresh installation. You need Python **3.10–3.14** and a graph
 | Apple Silicon application without setting up Python | [macOS standalone bundle](https://hiroyokoyama.github.io/python_molecular_editor/macos-installer/macos_installer) |
 | Container environment | [Docker guide](./Installation-with-Docker); a working GUI/display connection is still needed |
 
-The standalone Windows/macOS packages include Open Babel and omit pip. Plugins that need additional Python packages require a Python-based installation instead.
+The standalone Windows/macOS packages omit Open Babel and pip. Plugins that need additional Python packages require a Python-based installation instead.
 
 ## Windows: PowerShell
 
@@ -107,4 +109,4 @@ Before removing the environment, remove its launchers and associations with `pyt
 | `No module named moleditpy_installer` | Install with that exact interpreter's `-m pip`; a different Python may hold the package |
 | Installer cannot locate MoleditPy | Use `--check`, then `--exe-path` with the environment's `moleditpy` executable or Scripts/bin folder |
 | Window crashes or 3D is blank | Try `--safe`, then follow [Troubleshooting](./Troubleshooting-Common-Issues); safe mode does not replace graphics drivers |
-| Linux package conflict | Use MoleditPy 5 and load RDKit before Open Babel in plugins |
+| Linux package conflict | Use the unified MoleditPy 5 package; Open Babel is not loaded by the core |
