@@ -54,7 +54,7 @@ If both print a version and the Python version is 3.9–3.14, you are ready — 
    python -m pip --version
    ```
 
-If `python` is still not found, the Python Launcher always works: use `py` in place of `python` (for example `py -m pip install moleditpy-installer`).
+If `python` is still not found, the Python Launcher always works: use `py` in place of `python` (for example `py -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"`).
 
 ### Typing `python` opens the Microsoft Store
 
@@ -111,7 +111,7 @@ Recent distributions block `pip install` into the system Python ([externally-man
 Install MoleditPy with:
 
 ```bash
-pip install moleditpy-installer
+python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
 python -m moleditpy_installer
 ```
 
@@ -152,7 +152,7 @@ Pythons from Homebrew or conda do not have this problem.
 On a university or company network, downloads can fail with timeouts or `ProxyError`. If your network uses an HTTP proxy, give it to pip:
 
 ```bash
-python -m pip install --proxy http://proxy.example.com:8080 moleditpy-installer
+python -m pip install --proxy http://proxy.example.com:8080 "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
 ```
 
 To let MoleditPy and its plugins use the proxy too, set it in the environment before starting the app:
@@ -182,7 +182,7 @@ Your system or Homebrew Python is protected from `pip install`. Create a virtual
 ```bash
 python3 -m venv ~/moleditpy-env
 source ~/moleditpy-env/bin/activate
-pip install moleditpy-installer
+python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
 ```
 
 Activate the environment (`source ~/moleditpy-env/bin/activate`) each time before running `moleditpy` from a terminal; the shortcut created by `moleditpy-installer` remembers the environment for you.

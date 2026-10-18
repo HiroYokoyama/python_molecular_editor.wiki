@@ -51,7 +51,7 @@ MoleditPy は、Python で開発された分子編集アプリケーションで
 **主な機能:**
 
 - **2D 分子編集** — 原子や結合の追加・削除・変更、テンプレートを用いた構造作成。ユーザーが保存した独自のユーザーテンプレートにも対応。
-- **3D 構造生成** — RDKit や別途導入した最適化プラグインを利用した 2D 構造からの 3D 座標生成と構造最適化。
+- **3D 構造生成** — RDKit または Direct で 3D 座標を生成し、RDKit または別途導入した最適化プラグインで構造を最適化します。
 - **3D 分子表示** — Ball & Stick、CPK（空間充填）、Wireframe、Stick の各スタイル。
 - **ファイル操作** — 独自形式（`.pmeprj`）でのプロジェクト保存・読み込み。標準的な化学ファイル形式（MOL、SDF、XYZ）や SMILES/InChI 文字列のインポート・エクスポートに対応し、DFT 計算ソフトウェアへの入力として利用できます。画像（PNG/SVG）や 3D 印刷用の 3D モデル（STL、OBJ）としてのエクスポートも可能です。対応形式の詳細は [File Formats and Import/Export](./File-Formats-and-Import-Export-JP) を参照してください。
 - **分子分析** — SMILES、InChI、分子式、分子量、LogP、TPSA など。
@@ -67,11 +67,11 @@ MoleditPy は、Python で開発された分子編集アプリケーションで
 MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.14 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。 インストーラーヘルパーはショートカットとファイルの関連付けを作成します。
 
 
-どの OS でも共通して推奨されるインストール方法は `moleditpy-installer` を使う方法です。全 OS 共通の `moleditpy` 本体を自動インストールし、デスクトップ／アプリケーションメニューのショートカットや `.pmeprj` ファイルの関連付けもまとめてセットアップできます。
+どの OS でも、公開済み alpha 版を直接インストールして起動できます。
 
 ```bash
-pip install moleditpy-installer
-python -m moleditpy_installer
+python -m pip install MoleditPy==5.0.0a1
+moleditpy
 ```
 
 詳細な手順や Conda ベースのインストール、Docker を使った方法は各 OS 向けガイドを参照してください。

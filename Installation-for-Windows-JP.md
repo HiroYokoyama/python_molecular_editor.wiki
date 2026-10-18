@@ -2,6 +2,8 @@
 
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Installation-for-Windows)
 
+alpha 版の本体は `python -m pip install MoleditPy==5.0.0a1` で導入できます。MoleditPy 5 対応のショートカット用ヘルパーは PyPI 未公開です。以下のヘルパー手順は移行ブランチを明示して導入するため Git が必要です。ショートカットが不要なら本体だけで起動できます。
+
 
 ## 目次
 
@@ -12,7 +14,7 @@
 
 ## コマンドと Python 環境
 
-**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` も同じインストーラーを起動する有効なコマンドです。モジュール形式は実行ファイルの `PATH` に依存せず、指定した Python を使えます。導入も同じ環境で `pip install moleditpy-installer` と実行してください。
+**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` も同じインストーラーを起動する有効なコマンドです。モジュール形式は実行ファイルの `PATH` に依存せず、指定した Python を使えます。導入も同じ環境で `python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"` と実行してください。
 
 以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。[クイックスタート](./Quick-Start-JP) に導入・設定の 2 行を掲載しています。仮想環境は任意の選択肢です。
 
@@ -34,7 +36,7 @@ Windows でのインストール方法は2通りサポートされています�
     ターミナル（PowerShell、コマンドプロンプト、または Conda Prompt）を開いて実行します。
 
     ```powershell
-    pip install moleditpy-installer
+    python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
     ```
 
     これにより `moleditpy` パッケージ（Windows/macOS 向けビルド）が依存関係として自動的にインストールされます。
@@ -65,7 +67,8 @@ Windows でのインストール方法は2通りサポートされています�
 4.  **アップグレード**
 
     ```powershell
-    python -m pip install --upgrade moleditpy moleditpy-installer
+    python -m pip install MoleditPy==5.0.0a1
+python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
     ```
 
 5.  **アンインストール**
@@ -117,7 +120,7 @@ Windows でのインストール方法は2通りサポートされています�
 1. pip で moleditpy をインストールする  
    有効化した conda 環境で以下を実行します。  
    ```powershell
-   python -m pip install moleditpy
+   python -m pip install MoleditPy==5.0.0a1
    ```
    依存パッケージは MoleditPy の指定範囲に従って pip に解決させます。古い固定バージョンを別の Python に適用せず、導入後に次で整合性を確認してください。
    ```powershell
@@ -139,7 +142,7 @@ Windows でのインストール方法は2通りサポートされています�
 
 ```powershell
 conda activate moleditpy-env
-python -m pip install --upgrade moleditpy
+python -m pip install MoleditPy==5.0.0a1
 ```
 
 環境ごと削除する場合（moleditpy と固定したすべての依存関係も一緒に削除されます）。

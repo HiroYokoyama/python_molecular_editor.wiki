@@ -2,7 +2,7 @@
 
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Shortcut-Windows)
 
-> **ヒント:** `moleditpy-installer` v3.0 以降では、`moleditpy-installer`（または `moleditpy-installer --no-tui`）を実行するだけで、スタートメニューへのショートカット作成、任意のデスクトップショートカット（`--desktop`）、専用アイコン付きの `.pmeprj` ファイル関連付けまでを自動で行えます（レジストリの手編集は不要です）。詳しくは **[Installation for Windows](./Installation-for-Windows-JP)** を参照してください。以下の手順は、ショートカットを独自の場所に置きたい場合や、インストーラーを使わず `python -m pip install moleditpy` のみで導入した場合など、手動で設定したいときのためのものです。
+> **ヒント:** `moleditpy-installer` v3.0 以降では、`moleditpy-installer`（または `moleditpy-installer --no-tui`）を実行するだけで、スタートメニューへのショートカット作成、任意のデスクトップショートカット（`--desktop`）、専用アイコン付きの `.pmeprj` ファイル関連付けまでを自動で行えます（レジストリの手編集は不要です）。詳しくは **[Installation for Windows](./Installation-for-Windows-JP)** を参照してください。以下の手順は、ショートカットを独自の場所に置きたい場合や、インストーラーを使わず `python -m pip install MoleditPy==5.0.0a1` のみで導入した場合など、手動で設定したいときのためのものです。
 
 このドキュメントでは、特定のPythonアプリケーション（`moleditpy.exe`）に対し、特定の拡張子（**.pmeprj**）のファイルを関連付け、ダブルクリックで開けるようにする手順と、使用するアイコンについて説明します。
 

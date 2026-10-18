@@ -4,7 +4,7 @@
 
 > **Tip:** As of `moleditpy-installer` v3.0, running `moleditpy-installer` builds and signs a `MoleditPy.app` launcher for you (in `~/Applications`, or `/Applications` with `--system`), including the `.pmeprj` document type/icon and Launch Services registration. It also correctly pairs the launcher with the Python interpreter of its own environment, which the manual Automator method below cannot do automatically. See **[Installation for macOS](./Installation-for-macOS)**. Use the manual steps below only if you want to build the `.app` by hand.
 
-This guide explains how to make a Python app installed with `python -m pip install moleditpy` runnable as a `.app` application on macOS and how to set a custom icon.
+This guide explains how to make a Python app installed with `python -m pip install MoleditPy==5.0.0a1` runnable as a `.app` application on macOS and how to set a custom icon.
 
 -----
 

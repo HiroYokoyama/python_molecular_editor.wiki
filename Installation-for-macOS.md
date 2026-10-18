@@ -2,6 +2,8 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Installation-for-macOS-JP)
 
+Install the alpha app with `python -m pip install MoleditPy==5.0.0a1`. The MoleditPy 5 shortcut helper is not published on PyPI yet. The optional helper steps below explicitly install its migration branch and require Git. The app runs without that helper.
+
 
 ## On this page
 
@@ -12,7 +14,7 @@
 
 ## Commands and the Python environment
 
-**Prefer `python -m moleditpy_installer`.** The console command `moleditpy-installer` is also supported and starts the same installer. The module form uses the Python you selected and avoids relying on the console script being on `PATH`. Install with `pip install moleditpy-installer`, using pip from the same Python environment.
+**Prefer `python -m moleditpy_installer`.** The console command `moleditpy-installer` is also supported and starts the same installer. The module form uses the Python you selected and avoids relying on the console script being on `PATH`. Install with `python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"`, using pip from the same Python environment.
 
 Below, `python` means the interpreter of the intended environment. On macOS/Linux outside an activated environment, use `python3` or the environment's explicit Python path. The [Quick start](./Quick-Start) shows the two-line install and setup procedure; a virtual environment is a separate option.
 
@@ -34,7 +36,7 @@ There are two supported ways to install MoleditPy on macOS:
 1.  **Install the Python package**
 
     ```bash
-    pip install moleditpy-installer
+    python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
     ```
 
     This automatically installs the `moleditpy` package as a dependency.
@@ -60,7 +62,8 @@ There are two supported ways to install MoleditPy on macOS:
 4.  **Upgrade**
 
     ```bash
-    python -m pip install --upgrade moleditpy moleditpy-installer
+    python -m pip install MoleditPy==5.0.0a1
+python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
     python -m moleditpy_installer          # re-run to refresh the app bundle/signature if needed
     ```
 
@@ -108,7 +111,7 @@ With all the necessary dependencies in place, install moleditpy itself using pip
 1. Install moleditpy with pip  
    Run the following command in the activated conda environment.  
    ```shell
-   python -m pip install moleditpy
+   python -m pip install MoleditPy==5.0.0a1
    ```
    Let pip resolve the version bounds declared by MoleditPy, rather than applying an old dependency lock to a different Python version. Check the installed environment with:
    ```shell
@@ -131,7 +134,7 @@ Once the installation is complete, launch moleditpy as a GUI application.
 
 ```shell
 conda activate moleditpy-env
-python -m pip install --upgrade moleditpy
+python -m pip install MoleditPy==5.0.0a1
 ```
 
 To remove the environment entirely:

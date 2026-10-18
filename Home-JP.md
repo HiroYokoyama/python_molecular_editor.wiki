@@ -4,11 +4,11 @@
 
 2D で分子を描き、3D 座標を作成・測定・編集し、計算ソフトへ出力するためのガイドです。初めて使う場合はクイックスタート、導入済みなら画像付き入門へ進んでください。
 
-基本の導入・設定は次の 2 行です。仮想環境は必要に応じて使えます。
+alpha 版の導入・起動は次の 2 行です。仮想環境は必要に応じて使えます。
 
 ```bash
-pip install moleditpy-installer
-python -m moleditpy_installer
+python -m pip install MoleditPy==5.0.0a1
+moleditpy
 ```
 
 | やりたいこと | ガイド |

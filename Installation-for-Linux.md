@@ -2,6 +2,8 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Installation-for-Linux-JP)
 
+Install the alpha app with `python -m pip install MoleditPy==5.0.0a1`. The MoleditPy 5 shortcut helper is not published on PyPI yet. The optional helper steps below explicitly install its migration branch and require Git. The app runs without that helper.
+
 
 ## On this page
 
@@ -12,7 +14,7 @@
 
 ## Commands and the Python environment
 
-**Prefer `python -m moleditpy_installer`.** The console command `moleditpy-installer` is also supported and starts the same installer. The module form uses the Python you selected and avoids relying on the console script being on `PATH`. Install with `pip install moleditpy-installer`, using pip from the same Python environment.
+**Prefer `python -m moleditpy_installer`.** The console command `moleditpy-installer` is also supported and starts the same installer. The module form uses the Python you selected and avoids relying on the console script being on `PATH`. Install with `python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"`, using pip from the same Python environment.
 
 Below, `python` means the interpreter of the intended environment. On macOS/Linux outside an activated environment, use `python3` or the environment's explicit Python path. The [Quick start](./Quick-Start) shows the two-line install and setup procedure; a virtual environment is a separate option.
 
@@ -35,7 +37,7 @@ MoleditPy supports **Python 3.9–3.14**. The GUI uses PySide6-Essentials: pip s
 
 1. Run these two lines in order:
    ```bash
-   pip install moleditpy-installer
+   python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
    python -m moleditpy_installer
    ```
    This also installs the unified `moleditpy` package automatically. Choose components in the terminal installer and press **Install** to configure shortcuts and file associations.
@@ -58,7 +60,7 @@ See the [Installer README](https://github.com/HiroYokoyama/python_molecular_edit
 2. Install the package  
    Install the dedicated Linux package using pip.  
    ```bash
-   python -m pip install moleditpy
+   python -m pip install MoleditPy==5.0.0a1
    ```
 
 3. Install system dependencies  
@@ -77,7 +79,7 @@ See the [Installer README](https://github.com/HiroYokoyama/python_molecular_edit
 ### Upgrading and uninstalling
 
 ```bash
-python -m pip install --upgrade moleditpy
+python -m pip install MoleditPy==5.0.0a1
 ```
 
 ```bash

@@ -2,6 +2,8 @@
 
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Quick-Start)
 
+alpha 版の本体は `python -m pip install MoleditPy==5.0.0a1` で導入できます。MoleditPy 5 対応のショートカット用ヘルパーは PyPI 未公開です。以下のヘルパー手順は移行ブランチを明示して導入するため Git が必要です。ショートカットが不要なら本体だけで起動できます。
+
 初めて使う場合はこのページから始めてください。**Python 3.9～3.14** と GUI を表示できるデスクトップ環境が必要です。Python がまだない場合は、先に [Python と pip のインストール](./Installing-Python-and-pip-JP) を確認してください。
 
 5.0 の alpha 版は `python -m pip install MoleditPy==5.0.0a1` とバージョンを指定して導入してください。通常のアップグレードでは安定版が選択されます。
@@ -21,7 +23,7 @@
 
 | 目的 | 方法 |
 | --- | --- |
-| Python 環境・プラグイン・パッケージ更新を使う | 以下の `moleditpy-installer`。OS に合う本体パッケージを自動で選びます |
+| Python 環境・プラグイン・パッケージ更新を使う | 以下のコマンドで MoleditPy alpha 版を直接導入します。全 OS 共通です |
 | Python を設定せず Windows で使う | [Windows 単体版インストーラー](https://hiroyokoyama.github.io/python_molecular_editor/windows-installer/windows_installer-jp) |
 | Python を設定せず Apple Silicon Mac で使う | [macOS 単体版バンドル](https://hiroyokoyama.github.io/python_molecular_editor/macos-installer/macos_installer-jp) |
 | コンテナ環境で使う | [Docker](./Installation-with-Docker-JP)。GUI の表示接続は別途必要です |
@@ -33,26 +35,33 @@ Windows/macOS の単体版には Open Babel と pip が含まれません。追�
 ターミナルで次の 2 行を順番に実行してください。仮想環境の作成は必須ではありません。
 
 ```powershell
-pip install moleditpy-installer
-python -m moleditpy_installer
+python -m pip install MoleditPy==5.0.0a1
+moleditpy
 ```
 
-最初の行で本体も自動的にインストールされます。次の行でショートカット・ファイル関連付けを設定できます。
+最初の行で alpha 版の本体を導入し、次の行で起動します。ショートカットの設定は任意です。
 
 ## macOS / Linux: ターミナル
 
 ```bash
-pip install moleditpy-installer
-python -m moleditpy_installer
+python -m pip install MoleditPy==5.0.0a1
+moleditpy
 ```
 
-macOS/Linux で Python のコマンド名が `python3` の場合は、2 行目を `python3 -m moleditpy_installer` とします。`pip` と `python` は同じ Python 環境のものを使ってください。
+macOS/Linux で Python のコマンド名が `python3` の場合は、インストールコマンドで `python3` を使ってください。`pip` と `python` は同じ Python 環境のものを使ってください。
 
 仮想環境は必要に応じて利用する選択肢です。Linux で `externally-managed-environment` と表示される場合は、[Python と pip のトラブルシューティング](./Installing-Python-and-pip-JP) にある仮想環境の手順を使い、その中で上の 2 行を実行してください。
 
 Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場合があります。macOS の python.org 版 Python では **Install Certificates.command** も実行してください。詳細は [Windows](./Installation-for-Windows-JP)、[macOS](./Installation-for-macOS-JP)、[Linux](./Installation-for-Linux-JP) のページにあります。
 
 ## インストーラーで行うこと
+
+任意のショートカット設定には、未公開の移行ヘルパーを Git から導入してください。
+
+```bash
+python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
+```
+
 
 ターミナル内の対話画面で項目を選び、**Install** を押します。初期値はアプリケーションメニュー **オン**、`.pmeprj` 関連付け **オン**、デスクトップ **オフ**、ユーザー単位です。Python 環境を置き換えるものではなく、その環境を使うランチャーを作成します。
 
@@ -63,7 +72,7 @@ python -m moleditpy_installer
 moleditpy-installer
 ```
 
-**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` が `PATH` にない場合も、指定した Python で実行できます。インストールも同じ Python で `pip install moleditpy-installer` と実行します。パッケージ名はハイフン、モジュール名はアンダースコアです。複数の Python がある場合は、`python -m pip install moleditpy-installer` で実行する Python を指定して導入できます。
+**`python -m moleditpy_installer` を推奨します。** `moleditpy-installer` が `PATH` にない場合も、指定した Python で実行できます。インストールも同じ Python で `pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"` と実行します。パッケージ名はハイフン、モジュール名はアンダースコアです。複数の Python がある場合は、`python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"` で実行する Python を指定して導入できます。
 
 対話画面を使わない場合は `--no-tui` を付けます。`--desktop`、`--check`、`--exe-path`、`--uninstall` も利用できます。
 
@@ -92,9 +101,11 @@ moleditpy --safe
 
 ```bash
 # Windows/macOS
-python -m pip install --upgrade moleditpy moleditpy-installer
+python -m pip install MoleditPy==5.0.0a1
+python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
 # Linux
-python -m pip install --upgrade moleditpy moleditpy-installer
+python -m pip install MoleditPy==5.0.0a1
+python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
 # 環境やパスを変更したらランチャーを更新
 python -m moleditpy_installer
 ```

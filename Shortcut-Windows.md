@@ -2,7 +2,7 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Shortcut-Windows-JP)
 
-> **Tip:** As of `moleditpy-installer` v3.0, running `moleditpy-installer` (or `moleditpy-installer --no-tui`) does all of the following automatically — Start Menu shortcut, optional Desktop shortcut (`--desktop`), and the `.pmeprj` file association with its own icon — with no registry editing required. See **[Installation for Windows](./Installation-for-Windows)**. The manual steps below are for setting things up by hand (e.g. custom shortcut placement, or if you installed with plain `python -m pip install moleditpy` and skipped the installer).
+> **Tip:** As of `moleditpy-installer` v3.0, running `moleditpy-installer` (or `moleditpy-installer --no-tui`) does all of the following automatically — Start Menu shortcut, optional Desktop shortcut (`--desktop`), and the `.pmeprj` file association with its own icon — with no registry editing required. See **[Installation for Windows](./Installation-for-Windows)**. The manual steps below are for setting things up by hand (e.g. custom shortcut placement, or if you installed with plain `python -m pip install MoleditPy==5.0.0a1` and skipped the installer).
 
 This document explains how to associate files with a specific extension (**.pmeprj**) with a Python application (`moleditpy.exe`) so they can be opened by double-clicking, and how to set the icon to be used.
 

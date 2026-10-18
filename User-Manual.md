@@ -49,7 +49,7 @@ MoleditPy is a molecular editing application written in Python. Through an intui
 **Main features:**
 
 - **2D molecular editing** — add, delete, or modify atoms and bonds; create structures using templates, including your own saved user templates.
-- **3D structure generation** — generate 3D coordinates from 2D structures and optimize them using RDKit or separately installed optimizer plugins.
+- **3D structure generation** — generate coordinates with RDKit or Direct mode and optimize with RDKit or separately installed optimizer plugins.
 - **3D molecular display** — Ball & Stick, CPK (space-filling), Wireframe, and Stick styles.
 - **File operations** — save and load projects in a proprietary format (`.pmeprj`). Import/export standard chemical file formats (MOL, SDF, XYZ) and SMILES/InChI strings, suitable as input for DFT calculation software. Export as images (PNG/SVG) or 3D models (STL, OBJ) for 3D printing. See [File Formats and Import/Export](./File-Formats-and-Import-Export) for the full reference.
 - **Molecular analysis** — SMILES, InChI, molecular formula, molecular weight, LogP, TPSA, and more.
@@ -65,11 +65,11 @@ MoleditPy is a molecular editing application written in Python. Through an intui
 MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.14 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins. The installer helper creates shortcuts and file associations; it does not bundle the application.
 
 
-The recommended way to install MoleditPy on any OS is via `moleditpy-installer`, which installs the unified `moleditpy` package and can set up a desktop/menu shortcut and the `.pmeprj` file association:
+Install and launch the published alpha directly on every OS:
 
 ```bash
-pip install moleditpy-installer
-python -m moleditpy_installer
+python -m pip install MoleditPy==5.0.0a1
+moleditpy
 ```
 
 See the per-OS guides for full details and alternatives (Conda-based install, Docker):
