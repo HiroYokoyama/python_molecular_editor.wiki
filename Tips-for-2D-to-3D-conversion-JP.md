@@ -39,7 +39,7 @@ MoleditPyは、3D構造を生成するために複数の外部ライブラリ（
 
 これらは **Settings > 3D Conversion** から切り替えます（[ユーザーマニュアル](./User-Manual-JP#51-2d-から-3d-への変換)にも記載があります）。デフォルトは **Fallback** モードで、RDKit → Open Babel（利用可能な場合）→ Direct の順に自動で試行します。迷ったときはこのままで問題ありませんが、分子の性質が分かっている場合は明示的に選んだ方が良い結果になることがあります（例：大きく歪んだ環系はまず Open Babel で生成してから再最適化する方が速いことが多い、埋め込みが繰り返し失敗する構造には Direct が有効）。
 
-> **Linux での注意:** `moleditpy-linux` パッケージはライブラリ競合によるセグメンテーション違反を避けるため、Open Babel を無効化した状態で配布されています（[Installation for Linux](./Installation-for-Linux-JP) 参照）。Linux では **Settings > 3D Conversion** の Open Babel 関連の項目は無効化され、RDKit と Direct のみが利用できます。
+> MoleditPy 5 は Windows・macOS・Linux のすべてで同じ `moleditpy` パッケージと公式 Open Babel wheel を使用します。Python 3.10–3.14 が必要です。既存の Linux 環境を更新する場合は、先に `moleditpy-linux` と `openbabel-wheel` を削除してから `moleditpy` をインストールしてください。両方のネイティブライブラリを使うプラグインやスクリプトでは、RDKit を Open Babel より先に読み込んでください。逆順ではネイティブクラッシュが発生することがあります。
 
 ---
 

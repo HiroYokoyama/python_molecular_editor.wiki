@@ -62,7 +62,10 @@ MoleditPy is a molecular editing application written in Python. Through an intui
 
 ## 2. Installation and launch
 
-The recommended way to install MoleditPy on any OS is via `moleditpy-installer`, which installs the correct package for your platform (`moleditpy` on Windows/macOS, `moleditpy-linux` on Linux) and can set up a desktop/menu shortcut and the `.pmeprj` file association:
+MoleditPy 5 requires Python 3.10–3.14 and uses the same `moleditpy` package on Windows, macOS, and Linux, including the official Open Babel wheels. When upgrading, first remove the old distributions with `python -m pip uninstall moleditpy-linux openbabel-wheel`, then run `python -m pip install --upgrade moleditpy`. The installer helper creates shortcuts and file associations; it does not bundle the application.
+
+
+The recommended way to install MoleditPy on any OS is via `moleditpy-installer`, which installs the unified `moleditpy` package and can set up a desktop/menu shortcut and the `.pmeprj` file association:
 
 ```bash
 pip install moleditpy-installer
@@ -73,7 +76,7 @@ See the per-OS guides for full details and alternatives (Conda-based install, Do
 
 - [Installation for Windows](./Installation-for-Windows)
 - [Installation for macOS](./Installation-for-macOS)
-- [Installation for Linux](./Installation-for-Linux) (uses the dedicated `moleditpy-linux` package)
+- [Installation for Linux](./Installation-for-Linux)
 - [Installation with Docker](./Installation-with-Docker)
 
 **Launch:**

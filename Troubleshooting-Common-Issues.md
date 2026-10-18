@@ -12,7 +12,7 @@
 - [A plugin fails to load, or breaks the app on startup](#a-plugin-fails-to-load-or-breaks-the-app-on-startup)
 - [The Plugin Installer greys out or won't install a plugin](#the-plugin-installer-greys-out-or-wont-install-a-plugin)
 - [File import or export problems](#file-import-or-export-problems)
-- [Linux: 3D conversion doesn't fall back to Open Babel](#linux-3d-conversion-doesnt-fall-back-to-open-babel)
+- [Linux: 3D conversion and Open Babel](#linux-3d-conversion-and-open-babel)
 - [Advanced / diagnostic](#advanced--diagnostic)
 - [See also](#see-also)
 
@@ -38,7 +38,7 @@ If MoleditPy itself works but plugins that use the internet (the Plugin Installe
 This is expected and self-resolving. The very first run after installing (or after upgrading) commonly takes noticeably longer than every run after it, for two independent reasons:
 
 1. **Matplotlib builds its font cache.** The first time Matplotlib (used by several plugins, e.g. NMR/MS/spectrum analyzers) runs on a machine, it scans installed fonts and writes a cache; you may see a console message about this. It only happens once.
-2. **Python compiles `.pyc` bytecode caches** for large libraries — RDKit, PyVista/VTK, and (on Windows/macOS) Open Babel — the first time each is imported after an install or Python-version change. `moleditpy-linux`'s dependency stack is smaller (see [Linux: 3D conversion doesn't fall back to Open Babel](#linux-3d-conversion-doesnt-fall-back-to-open-babel)) but is not exempt from this in general.
+2. **Python compiles `.pyc` bytecode caches** for large libraries — RDKit, PyVista/VTK, and Open Babel — the first time each is imported after an install or Python-version change.
 
 If launches stay slow on every run, not just the first, that is not this issue — see the next section for 3D/OpenGL-related slowness or failures instead.
 
@@ -98,13 +98,9 @@ If a plugin is greyed out or won't install through the Plugin Installer plugin, 
 
 See [File Formats and Import/Export](./File-Formats-and-Import-Export) for the full list of formats MoleditPy reads and writes, and what each plugin adds on top.
 
-## Linux: 3D conversion doesn't fall back to Open Babel
+## Linux: 3D conversion and Open Babel
 
-On Linux, install `moleditpy-linux` (not plain `moleditpy` — `pip install moleditpy-installer` picks the right one automatically per platform). In this distribution, Open Babel support is disabled unconditionally, to avoid library conflicts between Open Babel's bundled native libraries and the rest of the Linux dependency stack. Consequences:
-
-- The RDKit-to-Open-Babel fallback during 2D-to-3D conversion does not exist on Linux — Open Babel is not tried; Fallback mode can still continue to Direct conversion. Direct does not provide the same stereochemical guarantees as embedding.
-- Any 3D-optimization method that specifically requires Open Babel is unavailable.
-- This is a packaging choice for this distribution — see [Installation for Linux](./Installation-for-Linux) for the full install story.
+MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux, including official Open Babel wheels. It requires Python 3.10–3.14. Upgrade an existing Linux environment by removing `moleditpy-linux` and `openbabel-wheel` before installing `moleditpy`. Plugins and scripts that use both native libraries must load RDKit before Open Babel; the reverse order can cause a native crash.
 
 ## Advanced / diagnostic
 

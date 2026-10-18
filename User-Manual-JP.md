@@ -64,7 +64,10 @@ MoleditPy は、Python で開発された分子編集アプリケーションで
 
 ## 2. インストールと起動
 
-どの OS でも共通して推奨されるインストール方法は `moleditpy-installer` を使う方法です。お使いの OS に合った本体パッケージ（Windows/macOS では `moleditpy`、Linux では `moleditpy-linux`）を自動インストールし、デスクトップ／アプリケーションメニューのショートカットや `.pmeprj` ファイルの関連付けもまとめてセットアップできます。
+MoleditPy 5 は Python 3.10–3.14 に対応し、Windows・macOS・Linux のすべてで同じ `moleditpy` パッケージと公式 Open Babel wheel を使用します。更新時は、先に `python -m pip uninstall moleditpy-linux openbabel-wheel` で旧パッケージを削除し、`python -m pip install --upgrade moleditpy` を実行してください。インストーラーヘルパーはショートカットとファイルの関連付けを作成するもので、アプリケーションをバンドルするものではありません。
+
+
+どの OS でも共通して推奨されるインストール方法は `moleditpy-installer` を使う方法です。全 OS 共通の `moleditpy` 本体を自動インストールし、デスクトップ／アプリケーションメニューのショートカットや `.pmeprj` ファイルの関連付けもまとめてセットアップできます。
 
 ```bash
 pip install moleditpy-installer
@@ -75,7 +78,7 @@ python -m moleditpy_installer
 
 - [Installation for Windows](./Installation-for-Windows-JP)
 - [Installation for macOS](./Installation-for-macOS-JP)
-- [Installation for Linux](./Installation-for-Linux-JP)（専用パッケージ `moleditpy-linux` を使用）
+- [Installation for Linux](./Installation-for-Linux-JP)
 - [Installation with Docker](./Installation-with-Docker)
 
 **起動:**

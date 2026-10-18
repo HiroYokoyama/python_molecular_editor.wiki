@@ -12,7 +12,7 @@
 - [プラグインが読み込めない、またはプラグインが起動時にアプリを壊した](#プラグインが読み込めないまたはプラグインが起動時にアプリを壊した)
 - [Plugin Installer がグレーアウトする、またはインストールできない](#plugin-installer-がグレーアウトするまたはインストールできない)
 - [ファイルのインポート/エクスポートの問題](#ファイルのインポートエクスポートの問題)
-- [Linux: 3D 変換が Open Babel にフォールバックしない](#linux-3d-変換が-open-babel-にフォールバックしない)
+- [Linux: 3D 変換と Open Babel](#linux-3d-変換と-open-babel)
 - [上級者向け/診断](#上級者向け診断)
 - [関連ページ](#関連ページ)
 
@@ -38,7 +38,7 @@ MoleditPy 本体は動くのに、インターネットを使うプラグイン�
 これは想定内の挙動で、自然に解消します。インストール直後（またはアップグレード直後）の最初の起動は、以降の起動よりも明らかに時間がかかることがよくあり、理由は独立した 2 つです。
 
 1. **Matplotlib がフォントキャッシュを構築する。** マシン上で Matplotlib（NMR/MS/スペクトルアナライザーなど複数のプラグインで使用）が初めて動作するとき、インストール済みフォントをスキャンしてキャッシュを書き込みます。それに関するコンソールメッセージが表示されることがあります。これは一度だけ発生します。
-2. **Python が大きなライブラリの `.pyc` バイトコードキャッシュをコンパイルする** — RDKit、PyVista/VTK、（Windows/macOS では）Open Babel について、インストール後や Python バージョン変更後に各ライブラリが最初にインポートされる際に発生します。`moleditpy-linux` の依存関係スタックはより小さいですが（[Linux: 3D 変換が Open Babel にフォールバックしない](#linux-3d-変換が-open-babel-にフォールバックしない)参照）、これも一般的には無縁ではありません。
+2. **Python が大きなライブラリの `.pyc` バイトコードキャッシュをコンパイルする** — RDKit、PyVista/VTK、Open Babel について、インストール後や Python バージョン変更後に各ライブラリが最初にインポートされる際に発生します。
 
 毎回の起動が遅いままの場合（初回だけでなく）はこの問題ではありません — その場合は次のセクションの 3D/OpenGL 関連の遅延や失敗を参照してください。
 
@@ -98,13 +98,9 @@ Plugin Installer プラグイン経由でプラグインがグレーアウトし
 
 MoleditPy が読み書きできる全形式と、各プラグインが追加する形式については [File Formats and Import/Export](./File-Formats-and-Import-Export-JP) を参照してください。
 
-## Linux: 3D 変換が Open Babel にフォールバックしない
+## Linux: 3D 変換と Open Babel
 
-Linux では `moleditpy-linux`（プレーンな `moleditpy` ではない — `pip install moleditpy-installer` はプラットフォームに応じて正しい方を自動選択します）をインストールしてください。このディストリビューションでは、Open Babel サポートが無条件に無効化されています。これは、Open Babel にバンドルされたネイティブライブラリと Linux 依存関係スタックの残りの部分とのライブラリ競合を避けるための措置です。結果として。
-
-- 2D から 3D への変換時の RDKit→Open Babel フォールバックは Linux には存在しません — Open Babel は試行されませんが、Fallback モードでは Direct 変換へ進む場合があります。Direct の結果は立体配置を確認してください。
-- Open Babel を特に必要とする 3D 最適化手法の選択肢は利用できません。
-- これはこのディストリビューションのパッケージ構成によるものです — インストールの全体像については [Installation for Linux](./Installation-for-Linux-JP) ページを参照してください。
+MoleditPy 5 は Windows・macOS・Linux のすべてで同じ `moleditpy` パッケージと公式 Open Babel wheel を使用します。Python 3.10–3.14 が必要です。既存の Linux 環境を更新する場合は、先に `moleditpy-linux` と `openbabel-wheel` を削除してから `moleditpy` をインストールしてください。両方のネイティブライブラリを使うプラグインやスクリプトでは、RDKit を Open Babel より先に読み込んでください。逆順ではネイティブクラッシュが発生することがあります。
 
 ## 上級者向け/診断
 

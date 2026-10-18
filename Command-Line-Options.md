@@ -43,7 +43,7 @@ Standard argparse help text; prints usage and exits.
 
 ### `--version`
 
-`action="version"` — prints `MoleditPy {VERSION}` (or `MoleditPy (Linux) {VERSION}` when running from the `moleditpy-linux` distribution — detected by checking whether `"moleditpy_linux"` appears in `__file__`) and exits immediately, **before Qt is even imported**. `VERSION` comes from `moleditpy/src/moleditpy/utils/constants.py`.
+`action="version"` — prints `MoleditPy {VERSION}` on every platform and exits before creating the GUI. `VERSION` comes from `moleditpy/src/moleditpy/utils/constants.py`.
 
 ```bash
 moleditpy --version

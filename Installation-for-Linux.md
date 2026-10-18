@@ -16,11 +16,11 @@
 
 Below, `python` means the interpreter of the intended environment. On macOS/Linux outside an activated environment, use `python3` or the environment's explicit Python path. The [Quick start](./Quick-Start) shows the two-line install and setup procedure; a virtual environment is a separate option.
 
-On Linux, MoleditPy is distributed as a separate package, **`moleditpy-linux`**, which ships with Open Babel disabled. This avoids segmentation faults caused by conflicts between Open Babel's native libraries and the system/Qt libraries on many distributions — this is still the current, recommended package for Linux (the plain `moleditpy` PyPI package is built for Windows/macOS only). Because Open Babel is unavailable, 2D-to-3D conversion and force-field optimization on Linux always use the RDKit backend (or Direct mode); see **[Tips for 2D-to-3D conversion](./Tips-for-2D-to-3D-conversion)**.
+MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux, including official Open Babel wheels. It requires Python 3.10–3.14. Upgrade an existing Linux environment by removing `moleditpy-linux` and `openbabel-wheel` before installing `moleditpy`. Plugins and scripts that use both native libraries must load RDKit before Open Babel; the reverse order can cause a native crash.
 
 > **New to Python?** If `python --version` (or `python3 --version`) does not work, set up Python and pip first: **[Installing Python and pip](./Installing-Python-and-pip)**.
 
-MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15"`). On Python 3.9 specifically, PyQt6 is pinned to `<6.10` (all other supported versions use `<6.12`); pip resolves this automatically.
+MoleditPy supports **Python 3.10 through 3.14** (`requires-python = ">=3.10, <3.15"`). PyQt6 is pinned below 6.12.
 
 > **Before you start — launch problems on Linux are common.** Linux desktops vary enormously (X11 vs Wayland, GPU driver, Mesa version, VM or remote session), and MoleditPy builds its 3D view directly on OpenGL/VTK at startup with no fallback. A blank window or an outright crash on the first launch happens fairly often, and it is almost always the graphics stack rather than a failed install. If it happens to you, see **[Blank window or GL errors on launch](#blank-window-or-gl-errors-on-launch)** below before reinstalling anything.
 
@@ -31,14 +31,14 @@ MoleditPy supports **Python 3.9 through 3.14** (`requires-python = ">=3.9, <3.15
 
 ## Method A: moleditpy-installer (recommended)
 
-`moleditpy-installer` installs `moleditpy-linux` automatically (it detects Linux via `sys_platform == 'linux'`) and can register an application-menu `.desktop` entry, a Desktop shortcut, and the `.pmeprj` MIME type/file association.
+`moleditpy-installer` installs `moleditpy` on every platform and can register an application-menu `.desktop` entry, a Desktop shortcut, and the `.pmeprj` MIME type/file association.
 
 1. Run these two lines in order:
    ```bash
    pip install moleditpy-installer
    python -m moleditpy_installer
    ```
-   This also installs `moleditpy-linux` automatically. Choose components in the terminal installer and press **Install** to configure shortcuts and file associations.
+   This also installs the unified `moleditpy` package automatically. Choose components in the terminal installer and press **Install** to configure shortcuts and file associations.
 2. Launch with `moleditpy`.
 
 Debian/Ubuntu may need `sudo apt install libxcb-cursor0` for Qt. If the Python command is named `python3`, use `python3 -m moleditpy_installer`.
@@ -58,7 +58,7 @@ See the [Installer README](https://github.com/HiroYokoyama/python_molecular_edit
 2. Install the package  
    Install the dedicated Linux package using pip.  
    ```bash
-   python -m pip install moleditpy-linux
+   python -m pip install moleditpy
    ```
 
 3. Install system dependencies  
@@ -77,12 +77,12 @@ See the [Installer README](https://github.com/HiroYokoyama/python_molecular_edit
 ### Upgrading and uninstalling
 
 ```bash
-python -m pip install --upgrade moleditpy-linux
+python -m pip install --upgrade moleditpy
 ```
 
 ```bash
 python -m moleditpy_installer --uninstall   # if you used the installer for shortcuts/MIME registration
-python -m pip uninstall moleditpy-linux
+python -m pip uninstall moleditpy
 ```
 
 ### Blank window or GL errors on launch

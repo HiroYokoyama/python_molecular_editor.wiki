@@ -16,11 +16,11 @@
 
 以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。[クイックスタート](./Quick-Start-JP) に導入・設定の 2 行を掲載しています。仮想環境は任意の選択肢です。
 
-Linux では、MoleditPy は Open Babel を無効化した別パッケージ **`moleditpy-linux`** として配布されています。これは、多くのディストリビューションで Open Babel のネイティブライブラリとシステム/Qt のライブラリが衝突して起きるセグメンテーションフォルトを避けるためです。現在も Linux ではこちらが推奨パッケージです（PyPI の素の `moleditpy` パッケージは Windows/macOS 向けのビルドです）。Open Babel が使えないため、Linux では 2D→3D 変換と力場による最適化は常に RDKit バックエンド（または Direct モード）を使います。**[Tips for 2D-to-3D conversion](./Tips-for-2D-to-3D-conversion-JP)** を参照してください。
+MoleditPy 5 は Windows・macOS・Linux のすべてで同じ `moleditpy` パッケージと公式 Open Babel wheel を使用します。Python 3.10–3.14 が必要です。既存の Linux 環境を更新する場合は、先に `moleditpy-linux` と `openbabel-wheel` を削除してから `moleditpy` をインストールしてください。両方のネイティブライブラリを使うプラグインやスクリプトでは、RDKit を Open Babel より先に読み込んでください。逆順ではネイティブクラッシュが発生することがあります。
 
 > **Python を使うのが初めての場合:** `python --version`（または `python3 --version`）が動かないときは、先に **[Python と pip のインストール](./Installing-Python-and-pip-JP)** を済ませてください。
 
-MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-python = ">=3.9, <3.15"`）。Python 3.9 の場合のみ PyQt6 が `<6.10` に固定されます（それ以外の対応バージョンは `<6.12`）。これは pip が自動的に解決します。
+MoleditPy は **Python 3.10〜3.14** に対応しています。PyQt6 は 6.12 未満を使用します。
 
 > **はじめに — Linux では起動時のトラブルがよくあります。** Linux のデスクトップ環境は多様で（X11 か Wayland か、GPU ドライバ、Mesa のバージョン、仮想マシンやリモートセッションか）、MoleditPy は起動時に 3D ビューを OpenGL/VTK 上に直接構築し、フォールバックを持ちません。そのため、初回起動でウィンドウが真っ白になったり、そのままクラッシュしたりすることが結構な確率で起こります。その原因はほぼ常にインストールの失敗ではなくグラフィックススタック側です。該当した場合は、入れ直す前にまず下の **[起動時にウィンドウが真っ白になる、または GL エラーが出る](#起動時にウィンドウが真っ白になるまたは-gl-エラーが出る)** を参照してください。
 
@@ -31,14 +31,14 @@ MoleditPy は **Python 3.9 〜 3.14** に対応しています（`requires-pytho
 
 ## 方法 A: moleditpy-installer（推奨）
 
-`moleditpy-installer` は `moleditpy-linux` を自動的にインストールし（`sys_platform == 'linux'` で Linux を判定します）、アプリケーションメニュー用の `.desktop` エントリ、デスクトップショートカット、`.pmeprj` の MIME タイプ/ファイル関連付けを登録できます。
+`moleditpy-installer` は全 OS 共通の `moleditpy` をインストールし、アプリケーションメニュー用の `.desktop` エントリ、デスクトップショートカット、`.pmeprj` の MIME タイプ/ファイル関連付けを登録できます。
 
 1. 次の 2 行を順番に実行します。
    ```bash
    pip install moleditpy-installer
    python -m moleditpy_installer
    ```
-   本体の `moleditpy-linux` も自動で入ります。インストーラーの対話画面で項目を選び **Install** を押すと、ショートカットと関連付けを設定できます。
+   本体の `moleditpy` も自動で入ります。インストーラーの対話画面で項目を選び **Install** を押すと、ショートカットと関連付けを設定できます。
 2. `moleditpy` で起動します。
 
 Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場合があります。`python` がない場合は `python3 -m moleditpy_installer` を使ってください。
@@ -58,7 +58,7 @@ Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場
 2. パッケージをインストールする  
    pip で Linux 専用パッケージをインストールします。  
    ```bash
-   python -m pip install moleditpy-linux
+   python -m pip install moleditpy
    ```
 
 3. システムの依存パッケージをインストールする  
@@ -77,12 +77,12 @@ Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場
 ### アップグレードとアンインストール
 
 ```bash
-python -m pip install --upgrade moleditpy-linux
+python -m pip install --upgrade moleditpy
 ```
 
 ```bash
 python -m moleditpy_installer --uninstall   # ショートカット/MIME 登録にインストーラーを使った場合
-python -m pip uninstall moleditpy-linux
+python -m pip uninstall moleditpy
 ```
 
 ### 起動時にウィンドウが真っ白になる、または GL エラーが出る

@@ -39,7 +39,7 @@ MoleditPy supports multiple external libraries (backends) to generate 3D structu
 
 You choose between these from **Settings > 3D Conversion** (also documented in the [User Manual](./User-Manual#51-2d-to-3d-conversion)). There is also a **Fallback** mode (the default), which tries RDKit first, then Open Babel if available, then falls back to Direct — a reasonable default if you don't want to think about it. Set the mode explicitly if you know which backend suits your molecule (e.g. large/strained rings often benefit from starting with Open Babel + re-optimization; molecules where 3D embedding keeps failing benefit from Direct).
 
-> **Linux note:** the `moleditpy-linux` package ships with Open Babel disabled to avoid a library-conflict segfault (see [Installation for Linux](./Installation-for-Linux)). On Linux, only the RDKit and Direct options are available — the Open Babel entries in **Settings > 3D Conversion** will be disabled.
+> MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux, including official Open Babel wheels. It requires Python 3.10–3.14. Upgrade an existing Linux environment by removing `moleditpy-linux` and `openbabel-wheel` before installing `moleditpy`. Plugins and scripts that use both native libraries must load RDKit before Open Babel; the reverse order can cause a native crash.
 
 ---
 

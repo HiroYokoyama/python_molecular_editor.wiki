@@ -43,7 +43,7 @@ The force field/backend selectors live in **Settings > 3D Optimization Settings*
 | **Open Babel** (optional dependency) | MMFF94s, MMFF94, UFF, **GAFF** (General Amber Force Field), **Ghemical** |
 | **Plugins** | Some installed plugins register their own optimizers, which then appear alongside the built-in force fields in both menus above. |
 
-> **Linux note:** the `moleditpy-linux` package ships with Open Babel disabled (see [Installation for Linux](./Installation-for-Linux)), so on Linux only the RDKit force fields (MMFF94s/MMFF94/UFF) — and any plugin-provided optimizers — are available; GAFF and Ghemical require Open Babel and won't appear.
+> MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux, including official Open Babel wheels. It requires Python 3.10–3.14. Upgrade an existing Linux environment by removing `moleditpy-linux` and `openbabel-wheel` before installing `moleditpy`. Plugins and scripts that use both native libraries must load RDKit before Open Babel; the reverse order can cause a native crash.
 
 If MMFF94/MMFF94s setup fails because the molecule contains an element the parameterization doesn't cover (most transition metals), MoleditPy automatically falls back to UFF rather than crashing — you'll typically want to just switch to UFF yourself for such molecules going forward.
 

@@ -43,7 +43,7 @@ moleditpy project.pmeprj
 
 ### `--version`
 
-`action="version"` — `MoleditPy {VERSION}`（`moleditpy-linux` ディストリビューションから実行している場合は `MoleditPy (Linux) {VERSION}` — `__file__` に `"moleditpy_linux"` が含まれるかで判定）を表示して即座に終了します。**Qt をインポートするより前に** 実行されます。`VERSION` は `moleditpy/src/moleditpy/utils/constants.py` から取得されます。
+`action="version"` — 全 OS で `MoleditPy {VERSION}` を表示し、GUI を作成する前に終了します。`VERSION` は `moleditpy/src/moleditpy/utils/constants.py` から取得します。
 
 ```bash
 moleditpy --version
