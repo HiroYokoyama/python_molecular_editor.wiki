@@ -2,7 +2,6 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Installation-for-Windows-JP)
 
-Install the alpha app with `python -m pip install MoleditPy==5.0.0a1`. The optional helper steps below install the shortcut helper from PyPI. The app runs without that helper.
 
 
 ## On this page
@@ -67,7 +66,7 @@ There are two supported ways to install MoleditPy on Windows:
 4.  **Upgrade**
 
     ```powershell
-    python -m pip install MoleditPy==5.0.0a1
+    python -m pip install MoleditPy
 python -m pip install moleditpy-installer
     ```
 
@@ -120,7 +119,7 @@ With all the necessary dependencies in place, install moleditpy itself using pip
 1. Install moleditpy with pip  
    Run the following command in the activated conda environment.  
    ```powershell
-   python -m pip install MoleditPy==5.0.0a1
+   python -m pip install MoleditPy
    ```
    Let pip resolve the version bounds declared by MoleditPy, rather than applying an old dependency lock to a different Python version. Check the installed environment with:
    ```powershell
@@ -142,7 +141,7 @@ Once the installation is complete, launch moleditpy as a GUI application. The in
 
 ```powershell
 conda activate moleditpy-env
-python -m pip install MoleditPy==5.0.0a1
+python -m pip install MoleditPy
 ```
 
 To remove the environment entirely (this also removes moleditpy and every pinned dependency):

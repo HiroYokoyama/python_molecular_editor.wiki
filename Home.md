@@ -4,11 +4,11 @@
 
 Draw molecules in 2D, generate and refine 3D coordinates, and export structures for computational chemistry. New users can start with installation; existing users can follow the illustrated tutorial.
 
-Install and launch the alpha with these two lines. A virtual environment is optional when needed.
+Install MoleditPy and configure its launchers with these two lines. A virtual environment is optional when needed.
 
 ```bash
-python -m pip install MoleditPy==5.0.0a1
-moleditpy
+python -m pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
 | I want to… | Read… |

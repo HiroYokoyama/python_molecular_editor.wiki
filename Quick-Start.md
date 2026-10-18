@@ -2,11 +2,9 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Quick-Start-JP)
 
-Install the alpha app with `python -m pip install MoleditPy==5.0.0a1`. The optional helper steps below install the shortcut helper from PyPI. The app runs without that helper.
 
 Start here for a fresh installation. You need Python **3.9–3.14** and a graphical desktop. If Python is missing, follow [Installing Python and pip](./Installing-Python-and-pip) first.
 
-For the 5.0 alpha, install the explicit prerelease with `python -m pip install MoleditPy==5.0.0a1`; an ordinary upgrade keeps selecting stable releases.
 
 
 ## On this page
@@ -23,7 +21,7 @@ For the 5.0 alpha, install the explicit prerelease with `python -m pip install M
 
 | Your goal | Route |
 | --- | --- |
-| Python environment, plugins, and package updates | Install the explicit MoleditPy alpha below; the package is shared across OSes |
+| Python environment, plugins, and package updates | Use the installer helper below; the app package is shared across OSes |
 | Windows application without setting up Python | [Windows standalone installer](https://hiroyokoyama.github.io/python_molecular_editor/windows-installer/windows_installer) |
 | Apple Silicon application without setting up Python | [macOS standalone bundle](https://hiroyokoyama.github.io/python_molecular_editor/macos-installer/macos_installer) |
 | Container environment | [Docker guide](./Installation-with-Docker); a working GUI/display connection is still needed |
@@ -35,17 +33,17 @@ The standalone Windows/macOS packages omit Open Babel and pip. Plugins that need
 Run these two lines in order in a terminal. Creating a virtual environment is not a required first step.
 
 ```powershell
-python -m pip install MoleditPy==5.0.0a1
-moleditpy
+python -m pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
-The first line installs the alpha application. The second launches it; shortcut setup is optional below.
+The first line installs the application and helper. The second opens the helper to configure shortcuts and file associations.
 
 ## macOS and Linux: Terminal
 
 ```bash
-python -m pip install MoleditPy==5.0.0a1
-moleditpy
+python -m pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
 If your Python command is named `python3`, use it in the installation command. Use `pip` and `python` from the same Python environment.
@@ -55,13 +53,6 @@ A virtual environment is an option when needed. If Linux reports `externally-man
 Debian/Ubuntu may also need `sudo apt install libxcb-cursor0` for Qt. For python.org Python on macOS, run **Install Certificates.command**. See the [Windows](./Installation-for-Windows), [macOS](./Installation-for-macOS), and [Linux](./Installation-for-Linux) pages for platform details.
 
 ## What happens in the installer?
-
-For optional shortcut setup, install the helper from PyPI.
-
-```bash
-python -m pip install moleditpy-installer
-```
-
 
 The installer opens an interactive terminal interface. Choose components, then press **Install**. Defaults are application-menu entry **on**, `.pmeprj` association **on**, Desktop shortcut **off**, and per-user scope. It creates a launcher; it does not replace the Python environment.
 
@@ -101,10 +92,10 @@ Activate the same environment before using these commands; or substitute its exp
 
 ```bash
 # Windows/macOS
-python -m pip install MoleditPy==5.0.0a1
+python -m pip install MoleditPy
 python -m pip install moleditpy-installer
 # Linux
-python -m pip install MoleditPy==5.0.0a1
+python -m pip install MoleditPy
 python -m pip install moleditpy-installer
 # Refresh the launcher after an environment/path change
 python -m moleditpy_installer

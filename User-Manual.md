@@ -65,11 +65,11 @@ MoleditPy is a molecular editing application written in Python. Through an intui
 MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.14 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins. The installer helper creates shortcuts and file associations; it does not bundle the application.
 
 
-Install and launch the published alpha directly on every OS:
+Install MoleditPy and configure its launchers on every OS:
 
 ```bash
-python -m pip install MoleditPy==5.0.0a1
-moleditpy
+python -m pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
 See the per-OS guides for full details and alternatives (Conda-based install, Docker):

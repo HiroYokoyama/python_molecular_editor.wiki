@@ -2,7 +2,6 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Installation-for-Linux-JP)
 
-Install the alpha app with `python -m pip install MoleditPy==5.0.0a1`. The optional helper steps below install the shortcut helper from PyPI. The app runs without that helper.
 
 
 ## On this page
@@ -60,7 +59,7 @@ See the [Installer README](https://github.com/HiroYokoyama/python_molecular_edit
 2. Install the package  
    Install the dedicated Linux package using pip.  
    ```bash
-   python -m pip install MoleditPy==5.0.0a1
+   python -m pip install MoleditPy
    ```
 
 3. Install system dependencies  
@@ -79,7 +78,7 @@ See the [Installer README](https://github.com/HiroYokoyama/python_molecular_edit
 ### Upgrading and uninstalling
 
 ```bash
-python -m pip install MoleditPy==5.0.0a1
+python -m pip install MoleditPy
 ```
 
 ```bash

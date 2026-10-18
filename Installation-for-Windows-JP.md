@@ -2,7 +2,6 @@
 
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Installation-for-Windows)
 
-alpha 版の本体は `python -m pip install MoleditPy==5.0.0a1` で導入できます。以下の手順では、任意のショートカット用ヘルパーを PyPI から導入します。ショートカットが不要なら本体だけで起動できます。
 
 
 ## 目次
@@ -67,7 +66,7 @@ Windows でのインストール方法は2通りサポートされています�
 4.  **アップグレード**
 
     ```powershell
-    python -m pip install MoleditPy==5.0.0a1
+    python -m pip install MoleditPy
 python -m pip install moleditpy-installer
     ```
 
@@ -120,7 +119,7 @@ python -m pip install moleditpy-installer
 1. pip で moleditpy をインストールする  
    有効化した conda 環境で以下を実行します。  
    ```powershell
-   python -m pip install MoleditPy==5.0.0a1
+   python -m pip install MoleditPy
    ```
    依存パッケージは MoleditPy の指定範囲に従って pip に解決させます。古い固定バージョンを別の Python に適用せず、導入後に次で整合性を確認してください。
    ```powershell
@@ -142,7 +141,7 @@ python -m pip install moleditpy-installer
 
 ```powershell
 conda activate moleditpy-env
-python -m pip install MoleditPy==5.0.0a1
+python -m pip install MoleditPy
 ```
 
 環境ごと削除する場合（moleditpy と固定したすべての依存関係も一緒に削除されます）。

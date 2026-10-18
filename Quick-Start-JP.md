@@ -2,11 +2,9 @@
 
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Quick-Start)
 
-alpha 版の本体は `python -m pip install MoleditPy==5.0.0a1` で導入できます。以下の手順では、任意のショートカット用ヘルパーを PyPI から導入します。ショートカットが不要なら本体だけで起動できます。
 
 初めて使う場合はこのページから始めてください。**Python 3.9～3.14** と GUI を表示できるデスクトップ環境が必要です。Python がまだない場合は、先に [Python と pip のインストール](./Installing-Python-and-pip-JP) を確認してください。
 
-5.0 の alpha 版は `python -m pip install MoleditPy==5.0.0a1` とバージョンを指定して導入してください。通常のアップグレードでは安定版が選択されます。
 
 
 ## 目次
@@ -23,7 +21,7 @@ alpha 版の本体は `python -m pip install MoleditPy==5.0.0a1` で導入でき
 
 | 目的 | 方法 |
 | --- | --- |
-| Python 環境・プラグイン・パッケージ更新を使う | 以下のコマンドで MoleditPy alpha 版を直接導入します。全 OS 共通です |
+| Python 環境・プラグイン・パッケージ更新を使う | 以下のコマンドでインストーラーヘルパーを使います。本体は全 OS 共通です |
 | Python を設定せず Windows で使う | [Windows 単体版インストーラー](https://hiroyokoyama.github.io/python_molecular_editor/windows-installer/windows_installer-jp) |
 | Python を設定せず Apple Silicon Mac で使う | [macOS 単体版バンドル](https://hiroyokoyama.github.io/python_molecular_editor/macos-installer/macos_installer-jp) |
 | コンテナ環境で使う | [Docker](./Installation-with-Docker-JP)。GUI の表示接続は別途必要です |
@@ -35,17 +33,17 @@ Windows/macOS の単体版には Open Babel と pip が含まれません。追�
 ターミナルで次の 2 行を順番に実行してください。仮想環境の作成は必須ではありません。
 
 ```powershell
-python -m pip install MoleditPy==5.0.0a1
-moleditpy
+python -m pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
-最初の行で alpha 版の本体を導入し、次の行で起動します。ショートカットの設定は任意です。
+最初の行で本体とヘルパーを導入し、次の行でヘルパーを起動してショートカットとファイルの関連付けを設定します。
 
 ## macOS / Linux: ターミナル
 
 ```bash
-python -m pip install MoleditPy==5.0.0a1
-moleditpy
+python -m pip install moleditpy-installer
+python -m moleditpy_installer
 ```
 
 macOS/Linux で Python のコマンド名が `python3` の場合は、インストールコマンドで `python3` を使ってください。`pip` と `python` は同じ Python 環境のものを使ってください。
@@ -55,13 +53,6 @@ macOS/Linux で Python のコマンド名が `python3` の場合は、インス�
 Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場合があります。macOS の python.org 版 Python では **Install Certificates.command** も実行してください。詳細は [Windows](./Installation-for-Windows-JP)、[macOS](./Installation-for-macOS-JP)、[Linux](./Installation-for-Linux-JP) のページにあります。
 
 ## インストーラーで行うこと
-
-任意のショートカット設定には、ヘルパーを PyPI から導入してください。
-
-```bash
-python -m pip install moleditpy-installer
-```
-
 
 ターミナル内の対話画面で項目を選び、**Install** を押します。初期値はアプリケーションメニュー **オン**、`.pmeprj` 関連付け **オン**、デスクトップ **オフ**、ユーザー単位です。Python 環境を置き換えるものではなく、その環境を使うランチャーを作成します。
 
@@ -101,10 +92,10 @@ moleditpy --safe
 
 ```bash
 # Windows/macOS
-python -m pip install MoleditPy==5.0.0a1
+python -m pip install MoleditPy
 python -m pip install moleditpy-installer
 # Linux
-python -m pip install MoleditPy==5.0.0a1
+python -m pip install MoleditPy
 python -m pip install moleditpy-installer
 # 環境やパスを変更したらランチャーを更新
 python -m moleditpy_installer

@@ -2,7 +2,6 @@
 
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Installation-for-Linux)
 
-alpha 版の本体は `python -m pip install MoleditPy==5.0.0a1` で導入できます。以下の手順では、任意のショートカット用ヘルパーを PyPI から導入します。ショートカットが不要なら本体だけで起動できます。
 
 
 ## 目次
@@ -60,7 +59,7 @@ Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場
 2. パッケージをインストールする  
    pip で Linux 専用パッケージをインストールします。  
    ```bash
-   python -m pip install MoleditPy==5.0.0a1
+   python -m pip install MoleditPy
    ```
 
 3. システムの依存パッケージをインストールする  
@@ -79,7 +78,7 @@ Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場
 ### アップグレードとアンインストール
 
 ```bash
-python -m pip install MoleditPy==5.0.0a1
+python -m pip install MoleditPy
 ```
 
 ```bash
