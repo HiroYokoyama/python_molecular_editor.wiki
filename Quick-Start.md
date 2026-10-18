@@ -2,7 +2,7 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Quick-Start-JP)
 
-Install the alpha app with `python -m pip install MoleditPy==5.0.0a1`. The MoleditPy 5 shortcut helper is not published on PyPI yet. The optional helper steps below explicitly install its migration branch and require Git. The app runs without that helper.
+Install the alpha app with `python -m pip install MoleditPy==5.0.0a1`. The optional helper steps below install the shortcut helper from PyPI. The app runs without that helper.
 
 Start here for a fresh installation. You need Python **3.9–3.14** and a graphical desktop. If Python is missing, follow [Installing Python and pip](./Installing-Python-and-pip) first.
 
@@ -56,10 +56,10 @@ Debian/Ubuntu may also need `sudo apt install libxcb-cursor0` for Qt. For python
 
 ## What happens in the installer?
 
-For optional shortcut setup, install the unpublished migration helper from Git.
+For optional shortcut setup, install the helper from PyPI.
 
 ```bash
-python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
+python -m pip install moleditpy-installer
 ```
 
 
@@ -72,7 +72,7 @@ python -m moleditpy_installer
 moleditpy-installer
 ```
 
-**Prefer `python -m moleditpy_installer`**: it uses the Python you selected even when the `moleditpy-installer` command is missing from `PATH`. Install into that same interpreter with `pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"`. The package name uses a hyphen; the Python module uses an underscore. If multiple Python versions are installed, `python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"` can target the Python used for the installer.
+**Prefer `python -m moleditpy_installer`**: it uses the Python you selected even when the `moleditpy-installer` command is missing from `PATH`. Install into that same interpreter with `pip install moleditpy-installer`. The package name uses a hyphen; the Python module uses an underscore. If multiple Python versions are installed, `python -m pip install moleditpy-installer` can target the Python used for the installer.
 
 For scripted installation, append `--no-tui`. Other useful options are `--desktop`, `--check`, `--exe-path`, and `--uninstall`:
 
@@ -102,10 +102,10 @@ Activate the same environment before using these commands; or substitute its exp
 ```bash
 # Windows/macOS
 python -m pip install MoleditPy==5.0.0a1
-python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
+python -m pip install moleditpy-installer
 # Linux
 python -m pip install MoleditPy==5.0.0a1
-python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
+python -m pip install moleditpy-installer
 # Refresh the launcher after an environment/path change
 python -m moleditpy_installer
 ```

@@ -54,7 +54,7 @@ python3 -m pip --version
    python -m pip --version
    ```
 
-それでも `python` が見つからない場合は、Python ランチャーの `py` を `python` の代わりに使えます（例: `py -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"`）。
+それでも `python` が見つからない場合は、Python ランチャーの `py` を `python` の代わりに使えます（例: `py -m pip install moleditpy-installer`）。
 
 ### `python` と入力すると Microsoft Store が開く
 
@@ -111,7 +111,7 @@ sudo dnf install python3 python3-pip
 MoleditPy をインストールします。
 
 ```bash
-python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
+python -m pip install moleditpy-installer
 python -m moleditpy_installer
 ```
 
@@ -152,7 +152,7 @@ Homebrew や conda の Python では、この問題は起きません。
 大学や会社のネットワークでは、タイムアウトや `ProxyError` でダウンロードが失敗することがあります。ネットワークが HTTP プロキシを使っている場合は、pip にプロキシを指定します。
 
 ```bash
-python -m pip install --proxy http://proxy.example.com:8080 "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
+python -m pip install --proxy http://proxy.example.com:8080 moleditpy-installer
 ```
 
 MoleditPy やプラグインにもプロキシを使わせるには、アプリを起動する前に環境変数を設定します。
@@ -182,7 +182,7 @@ $env:HTTP_PROXY = "http://proxy.example.com:8080"
 ```bash
 python3 -m venv ~/moleditpy-env
 source ~/moleditpy-env/bin/activate
-python -m pip install "moleditpy-installer @ git+https://github.com/HiroYokoyama/python_molecular_editor_installer.git@migrate/unified-moleditpy-5#subdirectory=moleditpy-installer"
+python -m pip install moleditpy-installer
 ```
 
 ターミナルから `moleditpy` を実行するときは、毎回先に仮想環境を有効にしてください（`source ~/moleditpy-env/bin/activate`）。`moleditpy-installer` で作ったショートカットは環境を覚えているので、そのまま起動できます。
