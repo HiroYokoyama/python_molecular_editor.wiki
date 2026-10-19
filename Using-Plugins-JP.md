@@ -116,7 +116,15 @@ MoleditPy の公式プラグインは、別リポジトリ [`moleditpy-plugins`]
 
 -----
 
-## 9. 関連ページ
+## 9. プラグインのライセンス
+
+MoleditPy 5 本体は LGPL-3.0-or-later です。公開 API を使う独立したプラグインは、プロプライエタリを含め、作者が独自にライセンスを選べます。この許可は、本体からコピーしたコードや、第三者のライブラリ・モデル・データのライセンスを変更するものではありません。
+
+各プラグインのライセンスと依存関係の通知を確認してください。保守中の公式プラグインは、ソースと依存関係の条件が許すものを個別に移行しています。コレクション内の除外対象と過去の版には従来の条件が適用されます。LGPL の配布物には `LICENSE` と `COPYING` の両方を含め、`LICENSING.md` で適用範囲を説明します。本体の[ライセンス方針](https://github.com/HiroYokoyama/python_molecular_editor/blob/migrate/pyside6-without-openbabel/LICENSING.md)も参照してください。
+
+-----
+
+## 10. 関連ページ
 
 - [プラグインでできること](https://github.com/HiroYokoyama/moleditpy-plugins/wiki/What-You-Can-Do-with-Plugins-JP) — 代表的なユースケースと公式プラグインの課題・解決策一覧
 - [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) — すべての公式プラグインの全カタログ

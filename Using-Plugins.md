@@ -116,7 +116,15 @@ Plugins run with the same privileges as MoleditPy itself and have no sandboxing 
 
 -----
 
-## 9. See also
+## 9. Plugin licenses
+
+MoleditPy 5 uses LGPL-3.0-or-later. Independently developed plugins using its documented API may choose their own license, including proprietary licenses. This permission does not relicense copied host code or third-party libraries, models, or data.
+
+Read each plugin's own license and dependency notices. The maintained official plugins are being migrated individually where their source and dependency terms permit it; collection exceptions and historical versions retain their existing terms. An LGPL distribution includes both `LICENSE` and `COPYING`, with `LICENSING.md` explaining its scope. See the main application's [licensing policy](https://github.com/HiroYokoyama/python_molecular_editor/blob/migrate/pyside6-without-openbabel/LICENSING.md).
+
+-----
+
+## 10. See also
 
 - [What You Can Do with Plugins](https://github.com/HiroYokoyama/moleditpy-plugins/wiki/What-You-Can-Do-with-Plugins) — typical use cases and complete problem-solution guide for official plugins
 - [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) — full catalogue of every official plugin
