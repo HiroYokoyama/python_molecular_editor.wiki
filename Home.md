@@ -1,5 +1,7 @@
 # MoleditPy Wiki
 
+MoleditPy 5 uses PySide6. Installer 4.x installs the same MoleditPy package on every OS and creates launchers and file associations. Update legacy PyQt6 plugins to their matching PySide6 releases.
+
 [English](./Home) · [日本語](./Home-JP)
 
 Draw molecules in 2D, generate and refine 3D coordinates, and export structures for computational chemistry. New users can start with installation; existing users can follow the illustrated tutorial.
@@ -72,3 +74,5 @@ python -m moleditpy_installer
 - [PySCF Calculator video](https://www.youtube.com/watch?v=Iwm9JFXpXE4)
 
 Author: HiroYokoyama. License: LGPL-3.0-or-later. Plugins are installed separately and are skipped in safe mode.
+
+[Security and plugin trust](./Security-and-Trust)

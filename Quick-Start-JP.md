@@ -1,5 +1,7 @@
 # クイックスタート: MoleditPy のインストールと起動
 
+MoleditPy 5 は PySide6 を使い、Installer 4.x は全 OS で同じ MoleditPy パッケージを導入してショートカットと関連付けを作成します。旧 PyQt6 プラグインは対応する PySide6 版へ更新してください。
+
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Quick-Start)
 
 

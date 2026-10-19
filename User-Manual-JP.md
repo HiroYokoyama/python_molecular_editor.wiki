@@ -514,3 +514,5 @@ MoleditPy は Python スクリプトによる機能拡張をサポートして�
 分子共通の設定画面です。
 
 ![3D Scene settings / 3D Scene 設定](images/settings-3d-scene.png)
+
+[セキュリティとプラグインの信頼](./Security-and-Trust-JP)

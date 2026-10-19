@@ -1,5 +1,7 @@
 # Quick start: install and launch MoleditPy
 
+MoleditPy 5 uses PySide6. Installer 4.x installs the same MoleditPy package on every OS and creates launchers and file associations. Update legacy PyQt6 plugins to their matching PySide6 releases.
+
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Quick-Start-JP)
 
 

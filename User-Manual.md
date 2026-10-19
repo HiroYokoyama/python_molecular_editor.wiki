@@ -512,3 +512,5 @@ This separate example has a stereocenter bonded to Br, Cl, F, and I. Follow the 
 These settings apply across molecules.
 
 ![3D Scene settings / 3D Scene 設定](images/settings-3d-scene.png)
+
+[Security and plugin trust](./Security-and-Trust)

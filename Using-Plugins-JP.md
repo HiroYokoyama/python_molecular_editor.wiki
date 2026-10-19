@@ -2,7 +2,7 @@
 
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Using-Plugins)
 
-MoleditPy 5 の GUI プラグインは PySide6 を使用してください。PyQt6/PyQt5/PySide2 のプラグインは本体に読み込めません。本体は LGPL-3.0-or-later ですが、独立に開発されたプラグインは作者がライセンスを選べます。既存プラグインのライセンスは変更しません。詳細は [本体のライセンス方針](https://github.com/HiroYokoyama/python_molecular_editor/blob/migrate/pyside6-without-openbabel/LICENSING.md) を参照してください。
+MoleditPy 5 の GUI プラグインは PySide6 を使用してください。PyQt6/PyQt5/PySide2 のプラグインは本体に読み込めません。本体は LGPL-3.0-or-later ですが、独立に開発されたプラグインは作者がライセンスを選べます。各プラグインには独自のライセンス条件が適用され、過去の公開版の条件は維持されます。詳細は [本体のライセンス方針](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/LICENSING.md) を参照してください。
 
 このページは、MoleditPy プラグインを **インストールして使う** ユーザー向けのページです。プラグインを *開発* したい場合は、メイン app リポジトリの `docs/PLUGIN_DEVELOPMENT_MANUAL_V5.md` を参照してください — このページではプラグイン開発 API はあえて重複させていません。
 
@@ -120,7 +120,7 @@ MoleditPy の公式プラグインは、別リポジトリ [`moleditpy-plugins`]
 
 MoleditPy 5 本体は LGPL-3.0-or-later です。公開 API を使う独立したプラグインは、プロプライエタリを含め、作者が独自にライセンスを選べます。この許可は、本体からコピーしたコードや、第三者のライブラリ・モデル・データのライセンスを変更するものではありません。
 
-各プラグインのライセンスと依存関係の通知を確認してください。保守中の公式プラグインは、ソースと依存関係の条件が許すものを個別に移行しています。コレクション内の除外対象と過去の版には従来の条件が適用されます。LGPL の配布物には `LICENSE` と `COPYING` の両方を含め、`LICENSING.md` で適用範囲を説明します。本体の[ライセンス方針](https://github.com/HiroYokoyama/python_molecular_editor/blob/migrate/pyside6-without-openbabel/LICENSING.md)も参照してください。
+各プラグインのライセンスと依存関係の通知を確認してください。保守中の公式プラグインは、ソースと依存関係の条件が許すものを個別に移行しています。コレクション内の除外対象と過去の版には従来の条件が適用されます。LGPL の配布物には `LICENSE` と `COPYING` の両方を含め、`LICENSING.md` で適用範囲を説明します。本体の[ライセンス方針](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/LICENSING.md)も参照してください。
 
 -----
 
@@ -131,3 +131,5 @@ MoleditPy 5 本体は LGPL-3.0-or-later です。公開 API を使う独立し�
 - [Command-Line Options](./Command-Line-Options-JP) — `--safe` と `--install-plugin` の詳細
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) — 読み込みに失敗したプラグインの診断
 - `docs/PLUGIN_DEVELOPMENT_MANUAL_V5.md`（メイン app リポジトリ）— プラグイン開発者向け
+
+[セキュリティとプラグインの信頼](./Security-and-Trust-JP)

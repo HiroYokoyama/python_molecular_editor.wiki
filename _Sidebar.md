@@ -36,3 +36,4 @@
 - [Install and manage plugins](./Using-Plugins) · [JP](./Using-Plugins-JP)
 - [Troubleshooting](./Troubleshooting-Common-Issues) · [JP](./Troubleshooting-Common-Issues-JP)
 - [Raspberry Pi launch issues](./Troubleshooting-Launch-Issues-on-Raspberry-Pi) · [JP](./Troubleshooting-Launch-Issues-on-Raspberry-Pi-JP)
+- [Security and trust](./Security-and-Trust) · [JP](./Security-and-Trust-JP)

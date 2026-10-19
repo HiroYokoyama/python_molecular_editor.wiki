@@ -140,3 +140,9 @@ moleditpy
 ## Qt バインディングの警告
 
 以前の環境に `QT_API=pyqt6` が残っていても、MoleditPy 5 は Qt アダプターの読み込み前に自身のプロセス内で `pyside6` を選択します。PyVista と本体のウィジェットを同じバインディングに揃え、OS 全体の永続的な環境変数は変更しません。古いバインディングへのフォールバック警告が残る場合は、本体を更新してください。
+
+## Ubuntu: xcb ライブラリと描画方式
+
+`libxcb-cursor.so.0` が見つからない場合は、`sudo apt install libxcb-cursor0` で対応ライブラリを導入してください。他の `.so` 名が出る場合は、そのライブラリを提供する OS パッケージも必要です。
+
+Wayland 側で表示できない場合は、その起動だけ `QT_QPA_PLATFORM=xcb moleditpy` を試せます。X11/XWayland と xcb の依存ライブラリは別途必要です。`MESA_GL_VERSION_OVERRIDE` と `MESA_GLSL_VERSION_OVERRIDE` は機能を追加する設定ではなく、標準の起動設定には含めません。

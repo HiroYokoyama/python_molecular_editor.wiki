@@ -2,7 +2,7 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Using-Plugins-JP)
 
-MoleditPy 5 GUI plugins must use PySide6. PyQt6/PyQt5/PySide2 plugins cannot load into the host. The core is LGPL-3.0-or-later; independently developed plugins may choose their own licenses. Existing plugin licenses are unchanged. See the [core licensing policy](https://github.com/HiroYokoyama/python_molecular_editor/blob/migrate/pyside6-without-openbabel/LICENSING.md).
+MoleditPy 5 GUI plugins must use PySide6. PyQt6/PyQt5/PySide2 plugins cannot load into the host. The core is LGPL-3.0-or-later; independently developed plugins may choose their own licenses. Each plugin carries its own license; historical releases retain their original terms. See the [core licensing policy](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/LICENSING.md).
 
 This page is for **end users** who want to install, manage, and use MoleditPy plugins. If you want to *write* a plugin, see `docs/PLUGIN_DEVELOPMENT_MANUAL_V5.md` in the main app repository instead — this page deliberately does not duplicate the plugin-authoring API.
 
@@ -120,7 +120,7 @@ Plugins run with the same privileges as MoleditPy itself and have no sandboxing 
 
 MoleditPy 5 uses LGPL-3.0-or-later. Independently developed plugins using its documented API may choose their own license, including proprietary licenses. This permission does not relicense copied host code or third-party libraries, models, or data.
 
-Read each plugin's own license and dependency notices. The maintained official plugins are being migrated individually where their source and dependency terms permit it; collection exceptions and historical versions retain their existing terms. An LGPL distribution includes both `LICENSE` and `COPYING`, with `LICENSING.md` explaining its scope. See the main application's [licensing policy](https://github.com/HiroYokoyama/python_molecular_editor/blob/migrate/pyside6-without-openbabel/LICENSING.md).
+Read each plugin's own license and dependency notices. The maintained official plugins are being migrated individually where their source and dependency terms permit it; collection exceptions and historical versions retain their existing terms. An LGPL distribution includes both `LICENSE` and `COPYING`, with `LICENSING.md` explaining its scope. See the main application's [licensing policy](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/LICENSING.md).
 
 -----
 
@@ -131,3 +131,5 @@ Read each plugin's own license and dependency notices. The maintained official p
 - [Command-Line Options](./Command-Line-Options) — `--safe` and `--install-plugin` in full
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues) — diagnosing a plugin that fails to load
 - `docs/PLUGIN_DEVELOPMENT_MANUAL_V5.md` (main app repo) — for plugin authors
+
+[Security and plugin trust](./Security-and-Trust)

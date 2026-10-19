@@ -1,5 +1,7 @@
 # MoleditPy Wiki
 
+MoleditPy 5 は PySide6 を使い、Installer 4.x は全 OS で同じ MoleditPy パッケージを導入してショートカットと関連付けを作成します。旧 PyQt6 プラグインは対応する PySide6 版へ更新してください。
+
 [English](./Home) · [日本語](./Home-JP)
 
 2D で分子を描き、3D 座標を作成・測定・編集し、計算ソフトへ出力するためのガイドです。初めて使う場合はクイックスタート、導入済みなら画像付き入門へ進んでください。
@@ -72,3 +74,5 @@ python -m moleditpy_installer
 - [PySCF Calculator video](https://www.youtube.com/watch?v=Iwm9JFXpXE4)
 
 作者: HiroYokoyama。ライセンス: LGPL-3.0-or-later。プラグインは別途導入します。セーフモードでは読み込みません。
+
+[セキュリティとプラグインの信頼](./Security-and-Trust-JP)

@@ -140,3 +140,9 @@ Every `ERROR`/`CRITICAL`-level log record (including uncaught exceptions) also p
 ## Qt binding warning
 
 If an older environment contains `QT_API=pyqt6`, MoleditPy 5 selects `pyside6` inside its own process before importing Qt adapters. This keeps PyVista and native widgets on the same binding without changing the operating system's persistent environment variables. Update the app if the old binding fallback warning still appears.
+
+## Ubuntu: xcb libraries and display selection
+
+If `libxcb-cursor.so.0` is missing, install its OS package with `sudo apt install libxcb-cursor0`. Other missing `.so` names require their corresponding OS packages too.
+
+For a Wayland-specific display problem, try `QT_QPA_PLATFORM=xcb moleditpy` for that launch only. This still requires X11/XWayland and the xcb libraries. `MESA_GL_VERSION_OVERRIDE` and `MESA_GLSL_VERSION_OVERRIDE` do not add driver capabilities and are not part of the standard launch settings.
