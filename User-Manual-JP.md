@@ -442,13 +442,13 @@ MoleditPy は Python スクリプトによる機能拡張をサポートして�
 
 ### 9.2. プラグインのインストール
 
-- **ドラッグ&ドロップ** — プラグインマネージャーを開き、`.py`/`.zip`（またはフォルダ）をウィンドウにドロップします。確認前に SHA-256 ハッシュが表示されます。
+- **ドラッグ&ドロップ** — プラグインマネージャーを開き、`.py`/`.zip`（またはフォルダ）をウィンドウにドロップします。確認前に SHA-256 ハッシュが表示されるため、レビュー済みファイルのハッシュと比較できます。
 - **コマンドライン** — `moleditpy --install-plugin PATH` でヘッドレスにインストールできます（ターミナルでの確認あり）。
 - **手動インストール** — `~/.moleditpy/plugins` にスクリプトを直接配置します。
 
 ### 9.3. プラグインを探す
 
-[Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) から公式プラグインを閲覧・ダウンロードできます。また **Plugin Installer** プラグインをインストールすれば、MoleditPy の中から直接プラグインの閲覧・更新ができ、ダウンロードのたびに公式レジストリと SHA-256 ハッシュを照合します。全カタログは [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) を参照してください。
+[Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) から公式プラグインを閲覧・ダウンロードできます。また **Plugin Installer** プラグインをインストールすれば、MoleditPy の中から直接プラグインの閲覧・更新ができ、ダウンロードのたびに公式レジストリと SHA-256 ハッシュを照合し、レビュー済みのバージョンから変更されていないことを確認します。不一致の場合はインストールをブロックします。全カタログは [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) を参照してください。
 
 ## 10. キーボードショートカット
 

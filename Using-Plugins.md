@@ -104,7 +104,7 @@ MoleditPy's official plugins live in a separate repository, [`moleditpy-plugins`
 Two ways to get plugins from this collection:
 
 1. **Plugin Explorer (browser)** — <https://hiroyokoyama.github.io/moleditpy-plugins/explorer/>, reachable directly from the Plugin Manager's **Explore Plugins Online** button. Browse by tag/description, download the `.py`/`.zip`, then drag it onto the Plugin Manager window or use `--install-plugin`.
-2. **Plugin Installer plugin** — itself one of the official plugins (see the [plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki)); once installed, `Plugin ▸ Plugin Installer...` lets you check for updates and install/update plugins **from inside MoleditPy**, without leaving the app. It fetches the same `plugins.json` registry, compares your installed versions, verifies every download's SHA-256 against the registry before installing (a mismatch hard-blocks the install), and only ever fetches over `http`/`https`.
+2. **Plugin Installer plugin** — itself one of the official plugins (see the [plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki)); once installed, `Plugin ▸ Plugin Installer...` lets you check for updates and install/update plugins **from inside MoleditPy**, without leaving the app. It fetches the same `plugins.json` registry, compares your installed versions, verifies every download's SHA-256 against the registry before installing to confirm that the file is unchanged from the reviewed version (a mismatch hard-blocks the install), and only ever fetches over `http`/`https`.
 
 For the full list of official plugins — what each one does, where it appears in the menus, and its requirements — see the [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki).
 

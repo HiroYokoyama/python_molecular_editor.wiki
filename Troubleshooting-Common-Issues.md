@@ -84,7 +84,7 @@ If a plugin is greyed out or won't install through the Plugin Installer plugin, 
 | `supported_python_version` | Same idea, for your Python interpreter. |
 | `supported_os` | Some plugins are restricted to operating systems where their backend can actually run — for example, the PySCF Calculator plugin lists only macOS/Linux/WSL, because PySCF itself is documented to be unreliable to install on Windows. |
 | Missing Python dependency | The Installer checks each plugin's declared dependencies and offers a "Copy install command" you can run yourself (e.g. `python -m pip install pyscf geometric`) before the plugin will actually function, even if the plugin file installs successfully. |
-| SHA-256 mismatch | A mismatch between the downloaded file and the registry's recorded hash hard-blocks installation outright — this is a deliberate integrity check, not a bug. It usually means either a corrupted download or a stale local copy of the registry; try again. |
+| SHA-256 mismatch | A mismatch between the downloaded file and the registry's recorded hash hard-blocks installation outright — this deliberately prevents installing a file that differs from the reviewed version recorded in the registry. It usually means either a corrupted download or a stale local copy of the registry; try again. |
 
 ## File import or export problems
 

@@ -440,13 +440,13 @@ Open the Plugin Manager via **Plugin > Plugin Manager...** to view, reload, and 
 
 ### 9.2. Installing plugins
 
-- **Drag & drop** — open the Plugin Manager and drop a `.py`/`.zip` file (or folder) onto the window; it shows the SHA-256 hash for you to verify before confirming.
+- **Drag & drop** — open the Plugin Manager and drop a `.py`/`.zip` file (or folder) onto the window; it shows the SHA-256 hash for you to compare with the reviewed file's hash before confirming.
 - **Command line** — `moleditpy --install-plugin PATH` installs headlessly, with a terminal confirmation prompt.
 - **Manual install** — place custom scripts directly in `~/.moleditpy/plugins`.
 
 ### 9.3. Finding plugins
 
-Browse and download official plugins from the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/), or install and use the **Plugin Installer** plugin to browse and install updates directly from inside MoleditPy — it verifies the SHA-256 hash of every download against the official registry. See the [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) for the full catalogue.
+Browse and download official plugins from the [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/), or install and use the **Plugin Installer** plugin to browse and install updates directly from inside MoleditPy — it compares every download's SHA-256 hash with the official registry to confirm that the file is unchanged from the reviewed version. A mismatch blocks installation. See the [moleditpy-plugins wiki](https://github.com/HiroYokoyama/moleditpy-plugins/wiki) for the full catalogue.
 
 ## 10. Keyboard shortcuts
 
