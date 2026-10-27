@@ -143,6 +143,7 @@
 | `Ctrl+X`（プラットフォーム標準の `Cut`） | 切り取り |
 | `Ctrl+C`（プラットフォーム標準の `Copy`） | コピー |
 | `Ctrl+V`（プラットフォーム標準の `Paste`） | 貼り付け |
+| `Ctrl+E` | Adjust Charge (B/C/N/O の曖昧でない不正な形式電荷を補正) |
 | `Ctrl+R` | 2D を回転...（2D 回転ダイアログを開く） |
 | `Ctrl+J` | 2D をクリーンアップ（`Edit ▸ Clean Up 2D`、RDKit の `Compute2DCoords` による再レイアウト） |
 | `Ctrl+K` | 2D を 3D に変換 |

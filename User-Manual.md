@@ -162,6 +162,7 @@ In **Select** mode, select atoms or bonds and use **Edit > Copy** (`Ctrl+C`) or 
 - **Rotate 2D...** — **Edit > Rotate 2D...** (`Ctrl+R`) opens a dialog to rotate the 2D molecule by a specified angle.
 - **Add Hydrogens** — **Edit > Add Hydrogens** adds explicit hydrogen atoms based on each atom's current implicit valence (RDKit's `AddHs`).
 - **Remove Hydrogens** — **Edit > Remove Hydrogens** removes all hydrogen atoms.
+- **Adjust Charge** — **Edit > Adjust Charge** (`Ctrl+E`), below Remove Hydrogens, repairs invalid B/C/N/O formal charges when exactly one of -1, 0, or +1 passes RDKit's valence check (for example, four-bonded nitrogen becomes +1). Valid existing charges, radicals, unsupported elements, and ambiguous cases are preserved. Bonds and hydrogens are unchanged. Supports Undo/Redo; this does not predict protonation states or partial charges.
 - **Select All / Clear All** — **Edit > Select All** (`Ctrl+A`) selects everything; **Edit > Clear All** (`Ctrl+Shift+C`) deletes everything on the canvas.
 - **Show Chiral Labels** — **View > Show Chiral Labels** displays R/S labels for chiral centers in the 3D view. Label colors, font and size are set in **Settings > 3D Labels**.
 
@@ -456,6 +457,7 @@ See [Keyboard Shortcuts](./Keyboard-Shortcuts) for the complete reference. The m
 | `Space` | Select mode / Select All |
 | `1` / `2` / `3` | Single / double / triple bond |
 | `W` / `D` | Wedge / dash bond |
+| `Ctrl+E` | Adjust Charge |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / Redo |
 | `Ctrl+J` | Clean Up 2D |
 | `Ctrl+K` | Convert 2D to 3D |

@@ -164,6 +164,7 @@ MoleditPy のメインウィンドウは、主に以下の要素で構成され�
 - **Rotate 2D...** — **Edit > Rotate 2D...**（`Ctrl+R`）で、角度を指定して 2D 分子を回転させるダイアログを開きます。
 - **Add Hydrogens** — **Edit > Add Hydrogens** で、各原子の現在の暗黙原子価に基づき（RDKit の `AddHs`）水素原子を明示的に追加します。
 - **Remove Hydrogens** — **Edit > Remove Hydrogens** ですべての水素原子を削除します。
+- **Adjust Charge** — Remove Hydrogens の下にある **Edit > Adjust Charge** (`Ctrl+E`) は、B/C/N/O 原子の形式電荷が不正で、-1、0、+1 のうち RDKit の原子価チェックを通過する候補が一つだけの場合に補正します（例：結合次数の合計が 4 の窒素を +1 に補正）。有効な既存電荷、ラジカル、未対応元素、曖昧なケースは維持します。結合や水素は変更せず、Undo/Redo に対応します。プロトン化状態や部分電荷を予測する機能ではありません。
 - **Select All / Clear All** — **Edit > Select All**（`Ctrl+A`）ですべて選択、**Edit > Clear All**（`Ctrl+Shift+C`）でキャンバス上のすべてを削除します。
 - **Show Chiral Labels** — **View > Show Chiral Labels** で、3D ビューに不斉中心の R/S ラベルを表示します。ラベルの色・フォント・サイズは **Settings > 3D Labels** で設定できます。
 
@@ -458,6 +459,7 @@ MoleditPy は Python スクリプトによる機能拡張をサポートして�
 | `Space` | Select モード / 全選択 |
 | `1` / `2` / `3` | 単結合 / 二重結合 / 三重結合 |
 | `W` / `D` | Wedge / Dash 結合 |
+| `Ctrl+E` | Adjust Charge |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / Redo |
 | `Ctrl+J` | Clean Up 2D |
 | `Ctrl+K` | Convert 2D to 3D |
