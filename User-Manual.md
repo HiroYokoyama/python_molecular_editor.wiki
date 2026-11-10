@@ -297,7 +297,7 @@ Perform file operations from the **File** menu. See [File Formats and Import/Exp
 ### 6.1. Project files (.pmeprj)
 
 - **New** (`Ctrl+N`) — clears all current work and starts a new session (confirms first if there are unsaved changes).
-- **Open Project...** (`Ctrl+O`) — opens a previously saved project file (`.pmeprj` or `.pmeraw`). A `.pmeraw` file is a Python pickle and can execute arbitrary code when read, so opening one always asks for confirmation first (`Cancel` is the default button) — from the menu, a drag-and-drop, or the command line alike.
+- **Open Project...** (`Ctrl+O`) — opens a previously saved project file (`.pmeprj` or `.pmeraw`). A `.pmeraw` file is a Python pickle; MoleditPy reads it with a restricted loader that rejects any code embedded in the file, but because it is a legacy format opening one always asks for confirmation first (`Cancel` is the default button) — from the menu, a drag-and-drop, or the command line alike.
 - **Save Project** (`Ctrl+S`) — overwrites the current project file (opens **Save As** if none is set yet). `.pmeprj` (JSON) is the recommended format. A file opened from `.pmeraw` is read-only: `Ctrl+S` never writes the legacy pickle back and opens **Save As** (which only writes `.pmeprj`) instead.
 - **Save Project As...** (`Ctrl+Shift+S`) — saves the current work as a project file under a new name or location.
 

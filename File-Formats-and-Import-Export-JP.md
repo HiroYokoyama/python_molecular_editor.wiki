@@ -49,7 +49,7 @@
 ### `.pmeraw` — PME Raw（レガシー、Python pickle）
 
 - `Export ▸ PME Raw Format...`（`save_raw_data`）で `pickle.dump(get_current_state(), f)` により書き込まれ、`Open Project File`（拡張子による自動判定）または明示的に `load_raw_data` で読み込まれます。
-- **セキュリティに関する注意（プロジェクト README より）：** この形式は Python の `pickle` を使用しており、デシリアライズ時に任意のコードが実行される可能性があります。自分自身が作成した `.pmeraw` ファイルのみを開くようにし、共有する場合は `.pmeprj` を使ってください。これはこのレガシー形式が持つ、意図的かつ既知のリスクであり、バグではありません。
+- **セキュリティに関する注意（プロジェクト README より）：** この形式は Python の `pickle` を使用しています。MoleditPy はファイルに埋め込まれたコードを拒否する制限付きアンピックラーで読み込みます（スナップショットに含まれる通常のコンテナ、数値、文字列と座標型 `PointTuple` のみを受け付け、それ以外は「無効なプロジェクトファイル形式」として報告されます）。それでも、自分自身が作成した `.pmeraw` ファイルのみを開くようにし、共有する場合は `.pmeprj` を使ってください。
 - 4.7.0 以降、メニュー・ドラッグ＆ドロップ・コマンドラインのすべての入口が `load_raw_data()` を経由し、unpickle の前に「Open Raw Project File?」という確認ダイアログ（既定は `Cancel`）が表示されます。確認するまでファイルは読み込まれません。
 - 同じく 4.7.0 以降、`.pmeraw` から開いたドキュメントは読み取り専用です。`Save Project`（`Ctrl+S`）は pickle に書き戻さず `Save As`（常に `.pmeprj` を出力）に移ります。旧式の形式を書き出せるのは `Export ▸ PME Raw Format...` のみです。
 - 読み込み失敗は `pickle.UnpicklingError`、`EOFError`、`ImportError`（もう存在しないクラスを参照する `.pmeraw`）を明示的に捕捉し、「無効なプロジェクトファイル形式」として報告されます。
