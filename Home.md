@@ -56,6 +56,7 @@ python -m moleditpy_installer
 - [Measurements, editing, and constraints](./Tips-for-3D-editing)
 - [Choose a force field](./Tips-for-force-field-selection-in-3D-optimization)
 - [Dummy and ghost atoms](./Tips-for-working-with-Dummy-Atoms)
+- [Build a pentavalent carbon](./Building-Pentavalent-Carbon)
 
 ## Plugins and help
 

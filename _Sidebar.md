@@ -30,6 +30,7 @@
 - [Measurements, editing, and constraints](./Tips-for-3D-editing) · [JP](./Tips-for-3D-editing-JP)
 - [Choose a force field](./Tips-for-force-field-selection-in-3D-optimization) · [JP](./Tips-for-force-field-selection-in-3D-optimization-JP)
 - [Dummy and ghost atoms](./Tips-for-working-with-Dummy-Atoms) · [JP](./Tips-for-working-with-Dummy-Atoms-JP)
+- [Pentavalent carbon](./Building-Pentavalent-Carbon) · [JP](./Building-Pentavalent-Carbon-JP)
 
 **Plugins and help / プラグインと困ったとき**
 

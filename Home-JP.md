@@ -56,6 +56,7 @@ python -m moleditpy_installer
 - [測定・編集・拘束](./Tips-for-3D-editing-JP)
 - [力場の選択](./Tips-for-force-field-selection-in-3D-optimization-JP)
 - [ダミー・ゴースト原子](./Tips-for-working-with-Dummy-Atoms-JP)
+- [5 価の炭素を作る](./Building-Pentavalent-Carbon-JP)
 
 ## プラグインと困ったとき
 
