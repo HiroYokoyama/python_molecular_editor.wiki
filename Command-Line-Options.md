@@ -93,13 +93,14 @@ moleditpy --install-plugin ~/Downloads/some_plugin_folder/
 
 > `nargs=argparse.REMAINDER, metavar="NAME [ARGS]"` — "Run a plugin's command line without opening the editor"
 
-Runs an installed plugin on its own, **without creating `QApplication` or the main window** and without calling the plugin's `initialize()`. It behaves like `python -m NAME ARGS` run from the plugin's parent folder (`runpy.run_module(NAME, run_name="__main__")`):
+Runs an installed plugin on its own, **without creating `QApplication` or the main window** and without calling the plugin's `initialize()`. It behaves like `python -m NAME ARGS` with the plugin's parent folder on `sys.path` (`runpy.run_module(NAME, run_name="__main__")`):
 
 - Only an **enabled package plugin with a `__main__.py`** can be run. `NAME` is its folder name; folders inside category folders are found too. Single-file plugins cannot be run.
 - Everything after `NAME` goes to the plugin unchanged, options included — `moleditpy -r job_server serve --config x.json` hands `serve --config x.json` to the plugin, not to MoleditPy.
 - The plugin's `sys.exit(code)` becomes MoleditPy's exit status. An unknown name, two plugins sharing one name, or a missing `NAME` print an error and exit `2`.
 - `--safe` loads no plugins, so `--safe --run-plugin` is an error (exit `2`).
-- The usual startup banner is printed first.
+- The working directory is not changed: only `sys.path` gets the plugin's parent folder, so relative file arguments resolve from where the command was run.
+- No startup banner is printed, so the plugin's output can be piped to another program (`moleditpy -r job_server status | jq`).
 
 ```bash
 moleditpy -r job_server gui          # the Job Server window
@@ -111,7 +112,7 @@ moleditpy -r job_manager -m          # the Job Manager's Host Monitor
 
 > `action="store_true"` — "List the installed plugins, marking those --run-plugin can run, then exit"
 
-Prints the plugin folder and every installed plugin — package or single file, enabled or not — with its name, `PLUGIN_NAME`, `PLUGIN_VERSION` and location. Metadata is read without importing the plugin, so this also works with `--safe`. Plugins `--run-plugin` can start are marked `[run]`, disabled ones `[disabled]`:
+Prints the startup banner, the plugin folder and every installed plugin — package or single file, enabled or not — with its name, `PLUGIN_NAME`, `PLUGIN_VERSION` and location. Metadata is read without importing the plugin, so this also works with `--safe`. Plugins `--run-plugin` can start are marked `[run]`, disabled ones `[disabled]`:
 
 ```
 Plugin folder: /home/me/.moleditpy/plugins

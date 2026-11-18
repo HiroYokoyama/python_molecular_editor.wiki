@@ -93,13 +93,14 @@ moleditpy --install-plugin ~/Downloads/some_plugin_folder/
 
 > `nargs=argparse.REMAINDER, metavar="NAME [ARGS]"` — "Run a plugin's command line without opening the editor"
 
-インストール済みのプラグインを単独で実行します。**`QApplication` もメインウィンドウも作らず**、プラグインの `initialize()` も呼びません。プラグインの親フォルダで `python -m 名前 引数` を実行したのと同じ動作です（`runpy.run_module(名前, run_name="__main__")`）。
+インストール済みのプラグインを単独で実行します。**`QApplication` もメインウィンドウも作らず**、プラグインの `initialize()` も呼びません。プラグインの親フォルダを `sys.path` に加えて `python -m 名前 引数` を実行したのと同じ動作です（`runpy.run_module(名前, run_name="__main__")`）。
 
 - 実行できるのは **`__main__.py` を持つ、有効なフォルダ型プラグイン** だけです。`名前` はフォルダ名で、カテゴリーフォルダの中にあるものも見つかります。単一ファイルのプラグインは実行できません。
 - `名前` 以降の引数は、オプションも含めてそのままプラグインに渡されます。`moleditpy -r job_server serve --config x.json` なら、`serve --config x.json` は MoleditPy ではなくプラグインが受け取ります。
 - プラグインの `sys.exit(code)` が MoleditPy の終了コードになります。名前が見つからない、同じ名前のプラグインが2つある、`名前` がない、の場合はエラーを表示して `2` で終了します。
 - `--safe` はプラグインを読み込まないため、`--safe --run-plugin` はエラー（終了コード `2`）です。
-- 通常の起動バナーが最初に表示されます。
+- 作業ディレクトリは変わりません。`sys.path` にプラグインの親フォルダを加えるだけなので、相対パスのファイル引数はコマンドを実行した場所から解決されます。
+- 起動バナーは表示しません。プラグインの出力をそのまま別のプログラムに渡せます（`moleditpy -r job_server status | jq`）。
 
 ```bash
 moleditpy -r job_server gui          # Job Server のウィンドウ
@@ -111,7 +112,7 @@ moleditpy -r job_manager -m          # Job Manager の Host Monitor
 
 > `action="store_true"` — "List the installed plugins, marking those --run-plugin can run, then exit"
 
-プラグインフォルダと、インストール済みのすべてのプラグイン（フォルダ型・単一ファイル、有効・無効を問わず）を、名前・`PLUGIN_NAME`・`PLUGIN_VERSION`・場所とともに表示します。メタデータはプラグインを import せずに読むため、`--safe` と一緒でも使えます。`--run-plugin` で起動できるものには `[run]`、無効化されているものには `[disabled]` が付きます：
+起動バナーに続けて、プラグインフォルダと、インストール済みのすべてのプラグイン（フォルダ型・単一ファイル、有効・無効を問わず）を、名前・`PLUGIN_NAME`・`PLUGIN_VERSION`・場所とともに表示します。メタデータはプラグインを import せずに読むため、`--safe` と一緒でも使えます。`--run-plugin` で起動できるものには `[run]`、無効化されているものには `[disabled]` が付きます：
 
 ```
 Plugin folder: /home/me/.moleditpy/plugins
