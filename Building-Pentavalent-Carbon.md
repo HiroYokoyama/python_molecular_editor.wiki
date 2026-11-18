@@ -39,22 +39,23 @@ The example is the S<sub>N</sub>2 transition state
    by numbers instead, open **3D Edit > XYZ Editor...**, type the chloride's
    X, Y, Z (for example about 2.4 Å from the carbon, on the line through the
    carbon opposite the existing chlorine) and press **Apply to View**. Apply
-   keeps every existing bond, including a fifth one added later.
+   changes only coordinates and keeps the bonds the molecule already has.
 4. **Add the fifth bond.** Open **3D Edit > Bond Editor...**, turn on
    **Interactive mode**, set **3D click** to **Create bond** and
    **New bond type** to **Single**, then click the carbon and then the chloride.
    The carbon now has five bonds. RDKit cannot sanitize it, but the Bond Editor
    keeps the bond anyway.
-5. **Adjust hydrogens, if a piece needs it.** **Adjust H** in the Bond Editor
-   removes hydrogens from any atom that has more bonds than it normally
-   allows, and adds missing ones. Use it when joining pieces left another atom
-   with a hydrogen too many. **It treats the five-bond carbon the same way and
-   removes one of its hydrogens**, so press it *before* adding the five-bond
-   carbon's last bond, not after. In this example no adjustment is needed:
-   CH<sub>3</sub>Cl already has the three hydrogens the transition state needs.
-   If you need it after the fifth bond exists, use **Adjust H** in the XYZ
-   Editor instead: with rows selected it works on those atoms only, so select
-   the atoms that need fixing and leave the five-bond carbon out.
+5. **Adjust hydrogens, if a piece needs it.** **Adjust H** removes hydrogens
+   from any atom that has more bonds than it normally allows, and adds missing
+   ones. Use it when joining pieces left another atom with a hydrogen too many.
+   Now that the carbon has five bonds, Adjust H would also remove one of *its*
+   hydrogens, so limit it to the atoms that need fixing: open the XYZ Editor,
+   select those atoms' rows, leave the five-bond carbon out, and press
+   **Adjust H** there. With rows selected it works on those atoms only. (The
+   Bond Editor's **Adjust H**, or the XYZ Editor's with nothing selected, works
+   on every atom; use those only before step 4.) In this example no adjustment
+   is needed: CH<sub>3</sub>Cl already has the three hydrogens the transition
+   state needs.
 6. **Check the charge.** Open **3D Edit > Charge Editor...** and read the total
    charge and multiplicity at the top: here **−1** and **1**. A quantum-chemistry
    program only reads the total, so it does not matter which atom the editor
@@ -78,9 +79,12 @@ The example is the S<sub>N</sub>2 transition state
 The fifth bond is not needed for the DFT calculation itself. A
 quantum-chemistry program reads only the elements and coordinates (plus the
 charge and multiplicity); bonds are not part of its input. You can place the
-chloride, skip step 4 and export the coordinates directly. The bond matters
-inside MoleditPy: it is what makes PMEFF hold the chloride at bonding distance
-while optimizing, and what the 3D view draws.
+chloride, skip step 4 and export the coordinates directly. Without the bond
+there is nothing to optimize with, though: PMEFF would not hold the chloride at
+bonding distance, so skip step 7 as well. The geometry you send is then the one
+you placed by hand, which is fine as the starting guess for a transition-state
+search that refines it anyway. The bond is what makes PMEFF's pre-optimization
+possible, and what the 3D view draws.
 
 A cation such as CH<sub>5</sub><sup>+</sup> is built the same way from pieces
 RDKit accepts: for example a methyl cation (C with charge +1) and H<sub>2</sub>,
