@@ -14,7 +14,7 @@ the pieces as ordinary molecules, convert those, and make the fifth bond in 3D.
 
 ## Plugins used
 
-All three are official plugins; install them with the Plugin Installer
+All are official plugins; install them with the Plugin Installer
 (**Plugin > Plugin Installer...**, see [Install and manage plugins](./Using-Plugins)).
 
 | Plugin | Menu | Used for |
@@ -22,6 +22,7 @@ All three are official plugins; install them with the Plugin Installer
 | Bond Editor | **3D Edit > Bond Editor...** | adding the fifth bond in the 3D view; **Adjust H** |
 | Charge Editor | **3D Edit > Charge Editor...** | checking the total charge and multiplicity |
 | PMEFF Plugin | an optimization method, **PMEFF (v…)** | optimizing a structure RDKit's force fields reject |
+| XYZ Editor (optional) | **3D Edit > XYZ Editor...** | typing exact coordinates, adding a lone atom, **Adjust H** on chosen atoms only |
 
 ## Step by step
 
@@ -34,7 +35,11 @@ The example is the S<sub>N</sub>2 transition state
 2. **Convert 2D to 3D.** Both molecules get 3D coordinates in the same scene.
 3. **Put them where the bond will go.** Use **3D Edit > Move Group...** to drag
    the chloride to the far side of the carbon from the existing chlorine.
-   It does not need to be exact; the optimization does the rest.
+   It does not need to be exact; the optimization does the rest. To place it
+   by numbers instead, open **3D Edit > XYZ Editor...**, type the chloride's
+   X, Y, Z (for example about 2.4 Å from the carbon, on the line through the
+   carbon opposite the existing chlorine) and press **Apply to View**. Apply
+   keeps every existing bond, including a fifth one added later.
 4. **Add the fifth bond.** Open **3D Edit > Bond Editor...**, turn on
    **Interactive mode**, set **3D click** to **Create bond** and
    **New bond type** to **Single**, then click the carbon and then the chloride.
@@ -47,6 +52,9 @@ The example is the S<sub>N</sub>2 transition state
    removes one of its hydrogens**, so press it *before* adding the five-bond
    carbon's last bond, not after. In this example no adjustment is needed:
    CH<sub>3</sub>Cl already has the three hydrogens the transition state needs.
+   If you need it after the fifth bond exists, use **Adjust H** in the XYZ
+   Editor instead: with rows selected it works on those atoms only, so select
+   the atoms that need fixing and leave the five-bond carbon out.
 6. **Check the charge.** Open **3D Edit > Charge Editor...** and read the total
    charge and multiplicity at the top: here **−1** and **1**. A quantum-chemistry
    program only reads the total, so it does not matter which atom the editor
@@ -58,7 +66,8 @@ The example is the S<sub>N</sub>2 transition state
    optimizes the five-bond carbon. For this example the two C–Cl bonds come out
    the same length, as expected for the symmetric transition state.
 8. **Use the result.** Save the project, and export coordinates (for example
-   XYZ) or build an input file with an input-generator plugin. The PMEFF
+   XYZ, or **Save as XYZ...** in the XYZ Editor) or build an input file with an
+   input-generator plugin. The PMEFF
    geometry is a starting point for the transition-state search, not the
    result.
 
@@ -68,7 +77,10 @@ The example is the S<sub>N</sub>2 transition state
 
 A cation such as CH<sub>5</sub><sup>+</sup> is built the same way from pieces
 RDKit accepts: for example a methyl cation (C with charge +1) and H<sub>2</sub>,
-bonding the carbon to the hydrogen atoms in step 4.
+bonding the carbon to the hydrogen atoms in step 4. A single extra atom can
+also be added in the XYZ Editor (**Add Atom**, type its symbol and
+coordinates, **Apply to View**); a new atom has no bonds, so bond it with the
+Bond Editor afterwards.
 
 ## Why RDKit refuses it
 
