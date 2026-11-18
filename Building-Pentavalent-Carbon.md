@@ -75,6 +75,13 @@ The example is the S<sub>N</sub>2 transition state
 > in the 3D structure; converting again rebuilds 3D from the 2D drawing, which
 > does not have it.
 
+The fifth bond is not needed for the DFT calculation itself. A
+quantum-chemistry program reads only the elements and coordinates (plus the
+charge and multiplicity); bonds are not part of its input. You can place the
+chloride, skip step 4 and export the coordinates directly. The bond matters
+inside MoleditPy: it is what makes PMEFF hold the chloride at bonding distance
+while optimizing, and what the 3D view draws.
+
 A cation such as CH<sub>5</sub><sup>+</sup> is built the same way from pieces
 RDKit accepts: for example a methyl cation (C with charge +1) and H<sub>2</sub>,
 bonding the carbon to the hydrogen atoms in step 4. A single extra atom can
