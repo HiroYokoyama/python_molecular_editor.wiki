@@ -73,6 +73,17 @@ moleditpy --install-plugin path/to/plugin_folder/
 
 同じ名前/作者/バージョン/説明/SHA-256 のサマリーを表示し、ファイルを `~/.moleditpy/plugins/` にコピーする前にターミナルで `y` の確認を求めます。フラグの完全なリファレンスは [Command-Line Options](./Command-Line-Options-JP) を参照してください。
 
+### コマンドラインからプラグインを実行する（MoleditPy 5.3 以降）
+
+一部のプラグインは、エディタを開かずに単独で実行することもできます。たとえば Job Server のデーモンや Job Manager のモニターです：
+
+```bash
+moleditpy --list-plugins             # インストール済みの全プラグイン。[run] が実行可能なもの
+moleditpy -r job_server serve        # 実行する。名前以降の引数はプラグインに渡される
+```
+
+`__main__.py` を持つフォルダ型プラグインがこれに対応しています。詳しくは [Command-Line Options](./Command-Line-Options-JP#-r---run-plugin-名前-引数) を参照してください。
+
 -----
 
 ## 5. セーフモード — 壊れたプラグインからの復旧

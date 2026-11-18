@@ -73,6 +73,17 @@ moleditpy --install-plugin path/to/plugin_folder/
 
 This prints the same name/author/version/description/SHA-256 summary and asks for a `y` confirmation in the terminal before copying the file(s) into `~/.moleditpy/plugins/`. See [Command-Line Options](./Command-Line-Options) for the full flag reference.
 
+### Running a plugin from the command line (MoleditPy 5.3+)
+
+Some plugins can also run on their own, without opening the editor — for example the Job Server daemon or the Job Manager monitor:
+
+```bash
+moleditpy --list-plugins             # every installed plugin; [run] marks the runnable ones
+moleditpy -r job_server serve        # run one; everything after its name goes to the plugin
+```
+
+A plugin supports this when it is a folder plugin that ships a `__main__.py`. See [Command-Line Options](./Command-Line-Options#-r---run-plugin-name-args) for the details.
+
 -----
 
 ## 5. Safe Mode — recovering from a broken plugin
