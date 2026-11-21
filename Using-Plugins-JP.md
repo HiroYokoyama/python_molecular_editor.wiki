@@ -82,7 +82,7 @@ moleditpy --list-plugins             # インストール済みの全プラグ�
 moleditpy -r job_server serve        # 実行する。名前以降の引数はプラグインに渡される
 ```
 
-`__main__.py` を持つフォルダ型プラグインがこれに対応しています。詳しくは [Command-Line Options](./Command-Line-Options-JP#-r---run-plugin-名前-引数) を参照してください。
+`__main__.py` を持つフォルダ型プラグインと、（5.3.2 以降）トップレベルに `if __name__ == "__main__":` ブロックを持つ単一ファイルのプラグインがこれに対応しています。詳しくは [Command-Line Options](./Command-Line-Options-JP#-r---run-plugin-名前-引数) を参照してください。
 
 -----
 

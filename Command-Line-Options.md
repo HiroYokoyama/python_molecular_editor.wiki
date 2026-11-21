@@ -93,9 +93,9 @@ moleditpy --install-plugin ~/Downloads/some_plugin_folder/
 
 > `nargs=argparse.REMAINDER, metavar="NAME [ARGS]"` — "Run a plugin's command line without opening the editor"
 
-Runs an installed plugin on its own, **without creating `QApplication` or the main window** and without calling the plugin's `initialize()`. It behaves like `python -m NAME ARGS` with the plugin's parent folder on `sys.path` (`runpy.run_module(NAME, run_name="__main__")`):
+Runs an installed plugin on its own, **without creating `QApplication` or the main window** and without calling the plugin's `initialize()`. For a package plugin it behaves like `python -m NAME ARGS` with the plugin's parent folder on `sys.path` (`runpy.run_module(NAME, run_name="__main__")`); for a single-file plugin, like `python NAME.py ARGS` (`runpy.run_path`, with `sys.argv[0]` the file's path and its folder on `sys.path`):
 
-- Only an **enabled package plugin with a `__main__.py`** can be run. `NAME` is its folder name; folders inside category folders are found too. Single-file plugins cannot be run.
+- Only an **enabled package plugin with a `__main__.py`**, or (5.3.2+) an **enabled single-file plugin with a top-level `if __name__ == "__main__":` block**, can be run. `NAME` is the folder name, or the file name without `.py`; plugins inside category folders are found too. The guard is found by parsing the file, without running it.
 - Everything after `NAME` goes to the plugin unchanged, options included — `moleditpy -r job_server serve --config x.json` hands `serve --config x.json` to the plugin, not to MoleditPy.
 - The plugin's `sys.exit(code)` becomes MoleditPy's exit status. An unknown name, two plugins sharing one name, or a missing `NAME` print an error and exit `2`.
 - `--safe` loads no plugins, so `--safe --run-plugin` is an error (exit `2`).

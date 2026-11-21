@@ -95,7 +95,7 @@ The first launch may take some time while libraries like RDKit are initialized; 
 | `moleditpy --version` | Print the version number and exit |
 | `moleditpy --safe` | Start in safe mode: all plugins are skipped on launch. Use this if a plugin is causing a crash or preventing startup |
 | `moleditpy --install-plugin PATH` | Install a plugin from a `.py`, `.zip`, or folder in headless mode (requires manual confirmation) |
-| `moleditpy --run-plugin NAME [ARGS]` (`-r`) | Run an installed plugin on its own, without opening the editor; everything after `NAME` goes to the plugin. Only folder plugins with a `__main__.py` can be run (5.3+) |
+| `moleditpy --run-plugin NAME [ARGS]` (`-r`) | Run an installed plugin on its own, without opening the editor; everything after `NAME` goes to the plugin. Only folder plugins with a `__main__.py` (5.3+) and single-file plugins with a top-level `if __name__ == "__main__":` block (5.3.2+) can be run |
 | `moleditpy --list-plugins` | List every installed plugin with its name, version and folder; `[run]` marks those `--run-plugin` can start, `[disabled]` the disabled ones. Works in safe mode too (5.3+) |
 
 See [Command-Line Options](./Command-Line-Options) for the complete reference, including environment variables.

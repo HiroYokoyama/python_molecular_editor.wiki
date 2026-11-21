@@ -93,9 +93,9 @@ moleditpy --install-plugin ~/Downloads/some_plugin_folder/
 
 > `nargs=argparse.REMAINDER, metavar="NAME [ARGS]"` — "Run a plugin's command line without opening the editor"
 
-インストール済みのプラグインを単独で実行します。**`QApplication` もメインウィンドウも作らず**、プラグインの `initialize()` も呼びません。プラグインの親フォルダを `sys.path` に加えて `python -m 名前 引数` を実行したのと同じ動作です（`runpy.run_module(名前, run_name="__main__")`）。
+インストール済みのプラグインを単独で実行します。**`QApplication` もメインウィンドウも作らず**、プラグインの `initialize()` も呼びません。フォルダ型プラグインでは、プラグインの親フォルダを `sys.path` に加えて `python -m 名前 引数` を実行したのと同じ動作です（`runpy.run_module(名前, run_name="__main__")`）。単一ファイルのプラグインでは `python 名前.py 引数` と同じ動作で（`runpy.run_path`）、`sys.argv[0]` はファイルのパス、そのフォルダが `sys.path` に加わります。
 
-- 実行できるのは **`__main__.py` を持つ、有効なフォルダ型プラグイン** だけです。`名前` はフォルダ名で、カテゴリーフォルダの中にあるものも見つかります。単一ファイルのプラグインは実行できません。
+- 実行できるのは **`__main__.py` を持つ、有効なフォルダ型プラグイン**、または（5.3.2 以降）**トップレベルに `if __name__ == "__main__":` ブロックを持つ、有効な単一ファイルのプラグイン** だけです。`名前` はフォルダ名、または `.py` を除いたファイル名で、カテゴリーフォルダの中にあるものも見つかります。このブロックはファイルを実行せず、構文解析して見つけます。
 - `名前` 以降の引数は、オプションも含めてそのままプラグインに渡されます。`moleditpy -r job_server serve --config x.json` なら、`serve --config x.json` は MoleditPy ではなくプラグインが受け取ります。
 - プラグインの `sys.exit(code)` が MoleditPy の終了コードになります。名前が見つからない、同じ名前のプラグインが2つある、`名前` がない、の場合はエラーを表示して `2` で終了します。
 - `--safe` はプラグインを読み込まないため、`--safe --run-plugin` はエラー（終了コード `2`）です。

@@ -82,7 +82,7 @@ moleditpy --list-plugins             # every installed plugin; [run] marks the r
 moleditpy -r job_server serve        # run one; everything after its name goes to the plugin
 ```
 
-A plugin supports this when it is a folder plugin that ships a `__main__.py`. See [Command-Line Options](./Command-Line-Options#-r---run-plugin-name-args) for the details.
+A plugin supports this when it is a folder plugin that ships a `__main__.py`, or (5.3.2+) a single-file plugin with a top-level `if __name__ == "__main__":` block. See [Command-Line Options](./Command-Line-Options#-r---run-plugin-name-args) for the details.
 
 -----
 
