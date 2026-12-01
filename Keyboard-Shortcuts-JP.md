@@ -144,6 +144,7 @@
 | `Ctrl+C`（プラットフォーム標準の `Copy`） | コピー |
 | `Ctrl+V`（プラットフォーム標準の `Paste`） | 貼り付け |
 | `Ctrl+E` | Adjust Charge (B/C/N/O の曖昧でない不正な形式電荷を補正) |
+| `Ctrl+F` | Fuse Atoms（選択した2つの原子を1つに融合。5.3.3 以降） |
 | `Ctrl+R` | 2D を回転...（2D 回転ダイアログを開く） |
 | `Ctrl+J` | 2D をクリーンアップ（`Edit ▸ Clean Up 2D`、RDKit の `Compute2DCoords` による再レイアウト） |
 | `Ctrl+K` | 2D を 3D に変換 |

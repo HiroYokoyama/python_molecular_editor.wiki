@@ -167,6 +167,7 @@ MoleditPy のメインウィンドウは、主に以下の要素で構成され�
 - **Add Hydrogens** — **Edit > Add Hydrogens** で、各原子の現在の暗黙原子価に基づき（RDKit の `AddHs`）水素原子を明示的に追加します。
 - **Remove Hydrogens** — **Edit > Remove Hydrogens** ですべての水素原子を削除します。
 - **Adjust Charge** — Remove Hydrogens の下にある **Edit > Adjust Charge** (`Ctrl+E`) は、B/C/N/O 原子の形式電荷が不正で、-1、0、+1 のうち RDKit の原子価チェックを通過する候補が一つだけの場合に補正します（例：結合次数の合計が 4 の窒素を +1 に補正）。有効な既存電荷、ラジカル、未対応元素、曖昧なケースは維持します。結合や水素は変更せず、Undo/Redo に対応します。プロトン化状態や部分電荷を予測する機能ではありません。
+- **Fuse Atoms**（5.3.3 以降） — 原子をちょうど2つ選択し、**Edit > Fuse Atoms**（`Ctrl+F`）を実行すると1つの原子に融合します。原子番号の大きい方が残ります（炭素はより重いヘテロ原子に、水素はより重い元素に置き換わります）。同じ元素同士では先に描いた方が残ります。削除された原子の結合は残った原子へ付け替えられるため、重複した原子を残さずに2つのフラグメントをつなげられます。両方の原子が同じ隣接原子と結合している場合は、削除される側の結合が落とされ、残る側の結合の次数と立体はそのまま維持されます。Undo/Redo に対応します。2D 編集がロックされている間（3D ビューアーモード）は使えません。
 - **Select All / Clear All** — **Edit > Select All**（`Ctrl+A`）ですべて選択、**Edit > Clear All**（`Ctrl+Shift+C`）でキャンバス上のすべてを削除します。
 - **Show Chiral Labels** — **View > Show Chiral Labels** で、3D ビューに不斉中心の R/S ラベルを表示します。ラベルの色・フォント・サイズは **Settings > 3D Labels** で設定できます。
 
@@ -440,7 +441,7 @@ MoleditPy は Python スクリプトによる機能拡張をサポートして�
 
 ### 9.1. プラグイン管理
 
-**Plugin > Plugin Manager...** からプラグインマネージャーを開くと、インストール済みプラグインの表示・再読み込み・削除や、各プラグインの読み込み状態を確認できます。セーフモードを含む全体像は [Using Plugins](./Using-Plugins-JP) を参照してください。
+**Plugin > Plugin Manager...** からプラグインマネージャーを開くと、インストール済みプラグインの表示・再読み込み・削除や、各プラグインの読み込み状態を確認できます。そこで行ったインストール・削除・有効/無効の変更は、ダイアログを閉じたときに反映されます（5.3.3 以降）。**Reload Plugins** は即座に反映します。セーフモードを含む全体像は [Using Plugins](./Using-Plugins-JP) を参照してください。
 
 ### 9.2. プラグインのインストール
 
@@ -462,6 +463,7 @@ MoleditPy は Python スクリプトによる機能拡張をサポートして�
 | `1` / `2` / `3` | 単結合 / 二重結合 / 三重結合 |
 | `W` / `D` | Wedge / Dash 結合 |
 | `Ctrl+E` | Adjust Charge |
+| `Ctrl+F` | Fuse Atoms |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / Redo |
 | `Ctrl+J` | Clean Up 2D |
 | `Ctrl+K` | Convert 2D to 3D |

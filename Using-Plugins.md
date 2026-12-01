@@ -48,8 +48,9 @@ Every plugin action starts from the **Plugin** menu in the main window. `Plugin 
 
 - **Search Box** — filter plugins in real time by name, author, location, status, or description.
 - **Enabled Column Checkbox** — each row has a dedicated checkbox in the **Enabled** column (enabled by default). Unchecking a plugin disables it so it is not loaded or executed, keeping it visible in the manager. Preferences are saved to `~/.moleditpy/disabled_plugins.json` and applied automatically when closing the dialog or on next launch.
-- **Status** is color-coded: green **Loaded** (working normally), gray **Disabled** (unchecked/disabled), gray **No Entry Point** (the file has none of `initialize()`/`run()`/`autorun()` — nothing happened), or red **Error (Init): ...** / **Error (Autorun): ...** (the plugin raised an exception while starting up; the message is shown right there in the table, and the same exception is logged — see [Troubleshooting](./Troubleshooting-Common-Issues) for where to find full detail).
-- **Reload Plugins** — re-scans the plugin folder and re-executes everything from scratch, without restarting MoleditPy. Use this after manually editing or dropping in a plugin file.
+- **Changes apply on close** (5.3.3+) — installs, removals and enable/disable changes made in the dialog are applied together when it closes, like the Plugin Installer. The reload runs once, and only if something actually changed: closing the dialog without changes does not re-run every plugin's `initialize()`. A plugin you remove stays loaded until the dialog closes.
+- **Status** is color-coded: green **Loaded** (working normally), gray **Disabled** (unchecked/disabled), gray **No Entry Point** (the file has none of `initialize()`/`run()`/`autorun()` — nothing happened), gray **Pending** (installed in this dialog, loaded when it closes; 5.3.3+), or red **Error (Init): ...** / **Error (Autorun): ...** (the plugin raised an exception while starting up; the message is shown right there in the table, and the same exception is logged — see [Troubleshooting](./Troubleshooting-Common-Issues) for where to find full detail).
+- **Reload Plugins** — re-scans the plugin folder and re-executes everything from scratch immediately, without restarting MoleditPy or closing the dialog. Use this after manually editing or dropping in a plugin file.
 - **Open Plugin Folder** — opens `~/.moleditpy/plugins/` in your OS file browser.
 - **Remove Plugin** — select a row and click this to delete that plugin's file (or, for a package plugin, its entire folder) after a confirmation prompt. This is permanent.
 - **Explore Plugins Online** — opens the official [Plugin Explorer](https://hiroyokoyama.github.io/moleditpy-plugins/explorer/) in your browser, where you can browse the full catalogue and download `.py`/`.zip` files to install manually.
@@ -57,7 +58,7 @@ Every plugin action starts from the **Plugin** menu in the main window. `Plugin 
 
 ### Installing by drag-and-drop
 
-The Plugin Manager window itself accepts drag-and-drop: drop a `.py` file, a `.zip` archive, or a folder (or its `__init__.py`) onto the window, confirm the name/author/version/description/SHA-256 shown in the prompt, and it's copied into your plugin folder and loaded on the next reload.
+The Plugin Manager window itself accepts drag-and-drop: drop a `.py` file, a `.zip` archive, or a folder (or its `__init__.py`) onto the window, confirm the name/author/version/description/SHA-256 shown in the prompt, and it's copied into your plugin folder. It appears in the table as **Pending** right away — also when it replaces a plugin that is already loaded — and is loaded when the dialog closes (or on **Reload Plugins**).
 
 -----
 
@@ -100,7 +101,7 @@ This skips plugin discovery entirely — `plugin_manager` is left `None`, so no 
 
 ## 6. Disabling and removing a plugin
 
-For a temporary change, uncheck **Enabled** in **Plugin > Plugin Manager...**. This keeps the files and saves the preference in `~/.moleditpy/disabled_plugins.json`. Close the dialog to apply it and restart if needed. Check the box again to re-enable the plugin.
+For a temporary change, uncheck **Enabled** in **Plugin > Plugin Manager...**. This keeps the files and saves the preference in `~/.moleditpy/disabled_plugins.json`. Close the dialog to apply it; the plugin is unloaded at that point. Check the box again to re-enable the plugin.
 
 To remove it permanently, select its row and use **Remove Plugin**. After confirmation, the file/folder is deleted. For diagnosis, disabling first gives you an easier way to reverse the change.
 

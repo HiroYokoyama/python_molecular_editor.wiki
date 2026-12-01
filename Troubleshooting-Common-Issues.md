@@ -61,6 +61,7 @@ Open **Plugin > Plugin Manager...** and check the **Status** column:
 | --- | --- |
 | **Loaded** (green) | Working normally. |
 | **No Entry Point** (gray) | The plugin file defines none of `initialize()`, `run()`, or `autorun()` — it did nothing, by design or by mistake in the plugin itself. |
+| **Pending** (gray) | Installed in this dialog and not loaded yet; it loads when the dialog closes or on **Reload Plugins** (5.3.3+). |
 | **Error (Init): ...** / **Error (Autorun): ...** (red) | The plugin's `initialize()`/`autorun()` raised an exception during startup; the message is shown in that cell, and the full traceback is written to the log (console, or the log file if enabled — see [Log files and debug logging](#log-files-and-debug-logging)). |
 | *(missing entirely)* | A plugin whose file fails to even import (a syntax error, a missing required third-party package, etc.) never appears in this table at all — it is caught, logged as a warning, and silently skipped. If you expect a plugin to appear and it doesn't, check the console output or log file for a `Failed to load plugin ...` warning. |
 

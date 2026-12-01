@@ -165,6 +165,7 @@ In **Select** mode, select atoms or bonds and use **Edit > Copy** (`Ctrl+C`) or 
 - **Add Hydrogens** — **Edit > Add Hydrogens** adds explicit hydrogen atoms based on each atom's current implicit valence (RDKit's `AddHs`).
 - **Remove Hydrogens** — **Edit > Remove Hydrogens** removes all hydrogen atoms.
 - **Adjust Charge** — **Edit > Adjust Charge** (`Ctrl+E`), below Remove Hydrogens, repairs invalid B/C/N/O formal charges when exactly one of -1, 0, or +1 passes RDKit's valence check (for example, four-bonded nitrogen becomes +1). Valid existing charges, radicals, unsupported elements, and ambiguous cases are preserved. Bonds and hydrogens are unchanged. Supports Undo/Redo; this does not predict protonation states or partial charges.
+- **Fuse Atoms** (5.3.3+) — select exactly two atoms and choose **Edit > Fuse Atoms** (`Ctrl+F`) to merge them into one. The atom with the larger atomic number survives — a carbon gives way to a heavier heteroatom, a hydrogen to anything heavier — and between atoms of the same element the one drawn first survives. The removed atom's bonds are re-attached to the survivor, so fusing joins two fragments instead of leaving a duplicate atom. If both atoms are bonded to the same neighbour, the removed atom's bond to it is dropped and the survivor's bond keeps its order and stereo. Supports Undo/Redo. Not available while 2D editing is locked (3D viewer mode).
 - **Select All / Clear All** — **Edit > Select All** (`Ctrl+A`) selects everything; **Edit > Clear All** (`Ctrl+Shift+C`) deletes everything on the canvas.
 - **Show Chiral Labels** — **View > Show Chiral Labels** displays R/S labels for chiral centers in the 3D view. Label colors, font and size are set in **Settings > 3D Labels**.
 
@@ -438,7 +439,7 @@ MoleditPy supports extending its functionality through Python scripts.
 
 ### 9.1. Plugin management
 
-Open the Plugin Manager via **Plugin > Plugin Manager...** to view, reload, and remove installed plugins, and see each one's load status. See [Using Plugins](./Using-Plugins) for the full picture, including safe mode.
+Open the Plugin Manager via **Plugin > Plugin Manager...** to view, reload, and remove installed plugins, and see each one's load status. Installs, removals and enable/disable changes made there take effect when the dialog closes (5.3.3+); **Reload Plugins** applies them immediately. See [Using Plugins](./Using-Plugins) for the full picture, including safe mode.
 
 ### 9.2. Installing plugins
 
@@ -460,6 +461,7 @@ See [Keyboard Shortcuts](./Keyboard-Shortcuts) for the complete reference. The m
 | `1` / `2` / `3` | Single / double / triple bond |
 | `W` / `D` | Wedge / dash bond |
 | `Ctrl+E` | Adjust Charge |
+| `Ctrl+F` | Fuse Atoms |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / Redo |
 | `Ctrl+J` | Clean Up 2D |
 | `Ctrl+K` | Convert 2D to 3D |

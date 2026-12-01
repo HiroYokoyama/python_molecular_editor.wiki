@@ -144,6 +144,7 @@ These are standard `QAction` shortcuts, active anywhere in the main window (not 
 | `Ctrl+C` (platform standard `Copy`) | Copy |
 | `Ctrl+V` (platform standard `Paste`) | Paste |
 | `Ctrl+E` | Adjust Charge (repair unambiguous invalid B/C/N/O formal charges) |
+| `Ctrl+F` | Fuse Atoms (fuse the two selected atoms into one; 5.3.3+) |
 | `Ctrl+R` | Rotate 2D... (opens the 2D-rotation dialog) |
 | `Ctrl+J` | Clean Up 2D (`Edit ▸ Clean Up 2D`, RDKit `Compute2DCoords`-based re-layout) |
 | `Ctrl+K` | Convert 2D to 3D |

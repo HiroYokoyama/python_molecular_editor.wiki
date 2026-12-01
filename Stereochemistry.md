@@ -37,7 +37,7 @@ Use the **E/Z** tool on a stereogenic double bond and check the label. Then conv
 
 *The lower part of the tab controls checking; the 3D Labels tab controls label appearance.*
 
-When a specified center or double bond is inverted or loses its configuration, **Stereochemistry Check** lists it. Ambiguous wedge drawings are also reported. While the window is open, stereo labels are displayed in 3D, with mismatches highlighted in red. Closing it restores the prior label-display setting.
+When a specified center or double bond is inverted or loses its configuration, **Stereochemistry Check** lists it. Ambiguous wedge drawings are also reported. Wedges and hashes are read the way RDKit reads them, including a stereo bond whose narrow end is on the neighbour rather than the stereocenter; before 5.3.3 such drawings (common in RDKit depictions, e.g. tetrodotoxin) could convert to the inverted isomer. A stereocenter's own wedge or hash takes precedence over wedges pointing into it from neighbouring centers, and an atom that only ends a wedge is not given a configuration RDKit does not read there. While the window is open, stereo labels are displayed in 3D, with mismatches highlighted in red. Closing it restores the prior label-display setting.
 
 ## Resolve a mismatch
 
