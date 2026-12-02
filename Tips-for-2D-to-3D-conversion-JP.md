@@ -38,7 +38,7 @@ MoleditPyは、3D構造を生成するために複数の外部ライブラリ（
 
 **Settings > 3D Conversion** から RDKit・Direct・Fallback を選択します。Fallback は RDKit → Direct の順に試行します。埋め込みが繰り返し失敗する構造には Direct が有効で、適切なパラメーターがあれば後から最適化できます。
 
-> MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.14 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。
+> MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.15 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。
 
 ---
 

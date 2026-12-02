@@ -38,7 +38,7 @@ MoleditPy supports multiple external libraries (backends) to generate 3D structu
 
 Choose RDKit, Direct, or Fallback from **Settings > 3D Conversion**. Fallback tries RDKit and then Direct. Direct is useful when embedding repeatedly fails, followed by optimization when suitable parameters are available.
 
-> MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.14 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins.
+> MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.15 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins.
 
 ---
 

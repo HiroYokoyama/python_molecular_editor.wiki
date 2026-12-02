@@ -42,7 +42,7 @@ The force field/backend selectors live in **Settings > 3D Optimization Settings*
 | **RDKit** (always available) | MMFF94s (default), MMFF94, UFF |
 | **Plugins** | Some installed plugins register their own optimizers, which then appear alongside the built-in force fields in both menus above. |
 
-> MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.14 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins.
+> MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.15 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins.
 
 If MMFF94/MMFF94s setup fails because the molecule contains an element the parameterization doesn't cover (most transition metals), MoleditPy automatically falls back to UFF rather than crashing — you'll typically want to just switch to UFF yourself for such molecules going forward.
 

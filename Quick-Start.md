@@ -5,7 +5,7 @@ MoleditPy 5 uses PySide6. Installer 4.x installs the same MoleditPy package on e
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Quick-Start-JP)
 
 
-Start here for a fresh installation. You need Python **3.9–3.14** and a graphical desktop. If Python is missing, follow [Installing Python and pip](./Installing-Python-and-pip) first.
+Start here for a fresh installation. You need Python **3.9–3.15** and a graphical desktop. If Python is missing, follow [Installing Python and pip](./Installing-Python-and-pip) first.
 
 
 
