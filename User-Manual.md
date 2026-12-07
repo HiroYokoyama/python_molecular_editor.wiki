@@ -307,7 +307,7 @@ Perform file operations from the **File** menu. See [File Formats and Import/Exp
 ### 6.2. Import
 
 - **Import > MOL/SDF File...** — loads a MOL/SDF file as a 2D structure (2D coordinates are recalculated; stereochemistry is preserved). Appended to the canvas, not overwritten. If an SDF file holds more than one molecule, a **Select Molecule** window lists them (number, name and formula) so you can choose which one to load; records that cannot be read are greyed out.
-- **Import > SMILES...** / **Import > InChI...** — dialog to input a string, added to the canvas as a 2D structure.
+- **Import > SMILES...** / **Import > InChI...** — dialog to input a string, added to the canvas as a 2D structure, to the right of anything already drawn. Stereocenters the string specifies are drawn with wedges and given their R/S labels, so their configuration is fixed. Pseudo-asymmetric (r/s) centers keep their wedges but get no label.
 - **Import > 3D MOL/SDF (3D View Only)...** — loads a MOL/SDF file with 3D coordinates into the 3D view only (clears the 2D editor); enters 3D viewer mode. A multi-molecule SDF asks which molecule to open, as above.
 - **Import > 3D XYZ (3D View Only)...** — loads an XYZ file into the 3D view only, with bonds estimated from interatomic distances; enters 3D viewer mode.
 

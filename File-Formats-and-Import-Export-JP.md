@@ -74,7 +74,7 @@
 
 ### SMILES / InChI — インポートのみ
 
-`File ▸ Import ▸ SMILES...` / `InChI...`（`string_importers.py`）：`QInputDialog` のテキスト入力が `Chem.MolFromSmiles`/`Chem.MolFromInchi` に渡されます。成功すると 2D 座標が計算され、分子はケクレ化され、立体表示は再割り当て/再くさび形化され、MOL インポートと同じ方法（既存内容の右側にオフセット、キャンバスが空ならビューポート中央）で 2D キャンバスに追加されます。空文字列やパースできない文字列は、例外を投げる代わりにステータスバーで「Invalid SMILES」/「Invalid InChI」と報告されます。**メイン app 自体には SMILES/InChI のエクスポート機能はありません** — 分子解析ウィンドウは現在の分子の計算済み SMILES/InChI 文字列を表示します（読み取り専用、コピー可能）が、専用の「SMILES としてエクスポート」というファイルアクションはありません。PubChem 系プラグインや MCP Server プラグインが SMILES の相互変換機能を追加します。
+`File ▸ Import ▸ SMILES...` / `InChI...`（`string_importers.py`）：`QInputDialog` のテキスト入力が `Chem.MolFromSmiles`/`Chem.MolFromInchi` に渡されます。成功すると 2D 座標が計算され、分子はケクレ化され、立体表示は再割り当て/再くさび形化され、MOL インポートと同じ方法（左端が既存内容の 80 px 右から始まるので重ならない、キャンバスが空ならビューポート中央）で 2D キャンバスに追加されます。文字列で指定された不斉中心にはそれぞれ CIP の R/S ラベル（RDKit の新しい CIP ラベラー）も付くので、配置がキャンバスに表示され、後で Wedge/Dash を編集しても固定されたままです。指定のない中心と擬不斉（r/s）中心にはラベルは付きません。空文字列やパースできない文字列は、例外を投げる代わりにステータスバーで「Invalid SMILES」/「Invalid InChI」と報告されます。**メイン app 自体には SMILES/InChI のエクスポート機能はありません** — 分子解析ウィンドウは現在の分子の計算済み SMILES/InChI 文字列を表示します（読み取り専用、コピー可能）が、専用の「SMILES としてエクスポート」というファイルアクションはありません。PubChem 系プラグインや MCP Server プラグインが SMILES の相互変換機能を追加します。
 
 -----
 
