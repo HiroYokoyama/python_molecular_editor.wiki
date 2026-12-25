@@ -93,12 +93,7 @@ Safe mode skips all plugin loading. It keeps the built-in 2D drawing, 3D convers
 Activate the same environment before using these commands; or substitute its explicit Python path:
 
 ```bash
-# Windows/macOS
-python -m pip install MoleditPy
-python -m pip install moleditpy-installer
-# Linux
-python -m pip install MoleditPy
-python -m pip install moleditpy-installer
+python -m pip install --upgrade MoleditPy moleditpy-installer
 # Refresh the launcher after an environment/path change
 python -m moleditpy_installer
 ```

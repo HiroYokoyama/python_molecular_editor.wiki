@@ -38,7 +38,7 @@ There are two supported ways to install MoleditPy on Windows:
     python -m pip install moleditpy-installer
     ```
 
-    This automatically installs the `moleditpy` package (the Windows/macOS build) as a dependency.
+    This automatically installs the `moleditpy` package as a dependency.
 
 2.  **Run the installer**
 
@@ -66,8 +66,7 @@ There are two supported ways to install MoleditPy on Windows:
 4.  **Upgrade**
 
     ```powershell
-    python -m pip install MoleditPy
-python -m pip install moleditpy-installer
+    python -m pip install --upgrade MoleditPy moleditpy-installer
     ```
 
 5.  **Uninstall**
@@ -141,7 +140,7 @@ Once the installation is complete, launch moleditpy as a GUI application. The in
 
 ```powershell
 conda activate moleditpy-env
-python -m pip install MoleditPy
+python -m pip install --upgrade MoleditPy
 ```
 
 To remove the environment entirely (this also removes moleditpy and every pinned dependency):

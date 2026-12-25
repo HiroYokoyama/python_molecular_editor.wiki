@@ -2,20 +2,35 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Shortcut-Windows-JP)
 
-> **Tip:** As of `moleditpy-installer` v3.0, running `moleditpy-installer` (or `moleditpy-installer --no-tui`) does all of the following automatically — Start Menu shortcut, optional Desktop shortcut (`--desktop`), and the `.pmeprj` file association with its own icon — with no registry editing required. See **[Installation for Windows](./Installation-for-Windows)**. The manual steps below are for setting things up by hand (e.g. custom shortcut placement, or if you installed with plain `python -m pip install MoleditPy` and skipped the installer).
 
 This document explains how to associate files with a specific extension (**.pmeprj**) with a Python application (`moleditpy.exe`) so they can be opened by double-clicking, and how to set the icon to be used.
 
 
 ## On this page
 
+- [Recommended: create launchers with the same Python](#recommended-create-launchers-with-the-same-python)
 - [1. Target Executable and File Association](#1-target-executable-and-file-association)
 - [2. Icon to Use](#2-icon-to-use)
 - [3. File Association Steps (Windows)](#3-file-association-steps-windows)
 - [4. Desktop Shortcut Creation Steps](#4-desktop-shortcut-creation-steps)
 - [5. How to Place the Shortcut in the Start Menu](#5-how-to-place-the-shortcut-in-the-start-menu)
 - [See also](#see-also)
-- [Recommended: create launchers with the same Python](#recommended-create-launchers-with-the-same-python)
+
+## Recommended: create launchers with the same Python
+
+`moleditpy-installer` (3.0 or later) creates the Start Menu shortcut, an optional Desktop shortcut (`--desktop`) and the `.pmeprj` file association with its icon, with no registry editing. See [Installation for Windows](./Installation-for-Windows). The manual steps below are for setting things up by hand.
+
+Prefer `python -m moleditpy_installer`. The console script `moleditpy-installer` is also valid; the module form also works when the script is absent from PATH. Run these in the Python environment holding MoleditPy.
+
+```bash
+python -m moleditpy_installer --check
+python -m moleditpy_installer
+python -m moleditpy_installer --exe-path "<path-to-moleditpy>"
+```
+
+Replace `<path-to-moleditpy>` with the actual executable or Scripts/bin directory; use `--exe-path` only when auto-detection fails. Recreate launchers if the environment moves. Before removing the environment, run `python -m moleditpy_installer --uninstall` to remove its associations.
+
+-----
 
 ## 1. Target Executable and File Association
 
@@ -113,9 +128,7 @@ Enter one of the following paths into the File Explorer address bar and press En
 Placing the shortcut here will make it appear only in the Start Menu for the currently logged-in user.
 
 ```
-
-%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs
-
+%APPDATA%\Microsoft\Windows\Start Menu\Programs
 ```
 
 #### B. Start Menu for All Users (May require administrator privileges)
@@ -123,9 +136,7 @@ Placing the shortcut here will make it appear only in the Start Menu for the cur
 Placing the shortcut here will make it appear in the Start Menu for all users on the PC.
 
 ```
-
-%ALLUSERSPROFILE%\\Microsoft\\Windows\\Start Menu\\Programs
-
+%ALLUSERSPROFILE%\Microsoft\Windows\Start Menu\Programs
 ```
 
 ### Step 2: Copy or Move the Shortcut
@@ -146,15 +157,3 @@ You have now completed the process, from creating a desktop shortcut to placing 
 - [Installation for Windows](./Installation-for-Windows) — the `moleditpy-installer` route that automates all of this
 - [Shortcut for macOS](./Shortcut-MacOS) / [Linux](./Shortcut-Linux)
 - [Keyboard Shortcuts](./Keyboard-Shortcuts)
-
-## Recommended: create launchers with the same Python
-
-Prefer `python -m moleditpy_installer`. The console script `moleditpy-installer` is also valid; the module form also works when the script is absent from PATH. Run these in the Python environment holding MoleditPy.
-
-```bash
-python -m moleditpy_installer --check
-python -m moleditpy_installer
-python -m moleditpy_installer --exe-path "<path-to-moleditpy>"
-```
-
-Replace `<path-to-moleditpy>` with the actual executable or Scripts/bin directory; use `--exe-path` only when auto-detection fails. Recreate launchers if the environment moves. Before removing the environment, run `python -m moleditpy_installer --uninstall` to remove its associations.

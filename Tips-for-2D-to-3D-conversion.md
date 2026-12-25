@@ -27,18 +27,16 @@ MoleditPy provides several ways to generate a 3D structure from a 2D drawing, an
 
 ## 3D structure generation methods
 
-MoleditPy supports multiple external libraries (backends) to generate 3D structures. The choice of library impacts the processing speed and the accuracy of the resulting structure.
+MoleditPy generates 3D structures with RDKit or with the Direct method. The choice affects speed and the accuracy of the result.
 
 ### Overview
 
-| Library | Processing Speed | Structural Accuracy | Key Features |
+| Method | Processing Speed | Structural Accuracy | Key Features |
 | :--- | :--- | :--- | :--- |
 | **RDKit** | Slower (esp. for strained molecules) | Relatively Accurate | Generates chemically plausible initial structures based on Distance Geometry. |
 | **Direct Method** | Instantaneous | Depends on 2D Drawing | Bypasses 3D embedding. Uses 2D (X,Y) coordinates directly. |
 
 Choose RDKit, Direct, or Fallback from **Settings > 3D Conversion**. Fallback tries RDKit and then Direct. Direct is useful when embedding repeatedly fails, followed by optimization when suitable parameters are available.
-
-> MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.15 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins.
 
 ---
 
@@ -105,4 +103,3 @@ This feature automatically corrects distorted structures (from manual dragging) 
 - [User Manual](./User-Manual#51-2d-to-3d-conversion) — the 2D-to-3D conversion and optimization sections in full
 - [Tips for 3D editing](./Tips-for-3D-editing)
 - [Force Field Selection: MMFF vs. UFF](./Tips-for-force-field-selection-in-3D-optimization)
-- [Installation for Linux](./Installation-for-Linux) — why only RDKit/Direct are available there

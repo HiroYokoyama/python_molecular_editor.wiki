@@ -7,7 +7,7 @@
 
 - [Learn these first](#learn-these-first)
 - [1. 2D Editor — Context-Sensitive Keys](#1-2d-editor--context-sensitive-keys)
-- [2. Menu Shortcuts (global, defined in ui/main_window_init.py)](#2-menu-shortcuts-global-defined-in-uimain_window_initpy)
+- [2. Menu Shortcuts (global)](#2-menu-shortcuts-global)
 - [3. 3D View Mouse/Modifier Controls](#3-3d-view-mousemodifier-controls)
 - [4. Practical notes](#4-practical-notes)
 - [5. See also](#5-see-also)
@@ -28,15 +28,13 @@ Keys entered into a text field edit that field. For atom/bond shortcuts, move th
 
 *Measurements use the numbered picking order; they do not require a keyboard chord.*
 
-This page is a complete reference of every keyboard shortcut wired into MoleditPy's main window (`ui/main_window_init.py`) and the 2D editor's `keyPressEvent` handler (`ui/molecular_scene_handler.py`, key maps defined in `ui/molecule_scene.py`). It does not cover the `Shortcut-*` pages, which are about creating **desktop launcher icons** (`.exe`/file-association shortcuts), a completely different topic.
-
-Plugins can also register their own shortcuts via `context.add_menu_action(path, callback, shortcut=...)` (see `ui/plugin_menu_manager.py`); those vary by which plugins you have installed and are not listed here — check `Plugin` menu items for an assigned shortcut shown next to the entry.
+This page lists the keyboard shortcuts of the main window and the 2D editor. (The `Shortcut-*` pages are about desktop launcher icons.) Plugins can add their own shortcuts; they are shown next to the entry in the `Plugin` menu.
 
 -----
 
 ## 1. 2D Editor — Context-Sensitive Keys
 
-These are handled directly by the 2D scene's `keyPressEvent` and only fire when the mouse cursor is over the 2D canvas (or, for selection-based ones, when items are selected). Most of them act on **whatever atom/bond is under the mouse cursor**, falling back to the current selection.
+These only work when the mouse cursor is over the 2D canvas (or, for selection-based ones, when items are selected). Most of them act on **whatever atom/bond is under the mouse cursor**, falling back to the current selection.
 
 ### 1.1 Change element under cursor / switch atom-draw mode
 
@@ -59,7 +57,7 @@ If the cursor is over an atom, pressing one of these keys changes that atom's el
 
 ### 1.2 Bond order / stereo under cursor or on selected bond(s)
 
-If one or more bonds are selected, or the cursor hovers a bond, these change its order/stereo. Bonds are matched by looking up `(atom1_id, atom2_id)` in the data model in either direction.
+If one or more bonds are selected, or the cursor hovers a bond, these change its order/stereo.
 
 | Key | Effect |
 | :--- | :--- |
@@ -75,7 +73,7 @@ If no bond is targeted, `1`/`2`/`3` fall through to §1.3 (add a new atom+bond f
 
 ### 1.3 Add atom/bond from the current atom
 
-If the cursor is over an atom (or exactly one atom is selected) and no bond was targeted by §1.2, `1`/`2`/`3` create a new bond of that order from that atom: to an existing nearby atom if one is found within the snap tolerance (`bond_snapping_distance_2d` setting, default 14.0 px), otherwise a brand-new carbon atom is created at the calculated position and bonded. Placement direction alternates (clockwise/counter-clockwise) between successive single/double-bond placements so chains zig-zag naturally; this alternation is skipped for triple bonds.
+If the cursor is over an atom (or exactly one atom is selected) and no bond was targeted by §1.2, `1`/`2`/`3` create a new bond of that order from that atom: to an existing nearby atom if one is found within the atom hit/snap distance (default 14.0 px), otherwise a brand-new carbon atom is created at the calculated position and bonded. Placement direction alternates (clockwise/counter-clockwise) between successive single/double-bond placements so chains zig-zag naturally; this alternation is skipped for triple bonds.
 
 ### 1.4 Charge / radical on hovered or selected atom(s)
 
@@ -86,7 +84,7 @@ If the cursor is over an atom (or exactly one atom is selected) and no bond was 
 | `.` (period) | Cycle radical electron count 0 → 1 → 2 → 0 |
 | `R` | On a **hovered** atom only: cycle its R/S label R → S → none (stereocenters only; redraws wedges/hashes that disagree) |
 
-`+`/`-`/`.` apply to every selected `AtomItem` if there is a selection, otherwise to the atom under the cursor.
+`+`/`-`/`.` apply to every selected atom if there is a selection, otherwise to the atom under the cursor.
 
 ### 1.5 Benzene template one-shot placement
 
@@ -110,17 +108,17 @@ If the cursor is over an atom (or exactly one atom is selected) and no bond was 
 
 If none of the above consume the key, and no modifier other than `Shift` is held, an element key (§1.1) or a bond-order key switches the **current drawing mode** for subsequent clicks (rather than acting on something under the cursor) — this is how `1`/`2`/`3` behave when nothing is selected and the cursor isn't over an atom.
 
-Internally there is also a raw key→bond-mode map (`key_to_bond_mode_map` in `ui/molecule_scene.py`) that additionally defines `4` → Wedge and `5` → Dash mode-switch entries. The `4` entry is unreachable in practice (it's intercepted earlier by the benzene one-shot handler in §1.5), but **`5` is live**: with no modifier held and no bond/atom target consuming the key first, pressing `5` switches the current drawing mode to Dash-bond placement. This is not exposed on any toolbar button shortcut label — it only works as a bare keypress.
+`5` with no modifier switches to Dash-bond drawing mode.
 
 ### 1.9 Alt key — suppress template auto-fusing
 
-Holding `Alt` while placing a ring template (or moving the live preview) suppresses the automatic double-bond/fusion adjustment logic (`template_fusing_enabled_2d` setting) that normally kicks in when a template preview is dropped over existing bonds. This is a modifier held during drag, not a standalone shortcut.
+Holding `Alt` while placing a ring template (or moving the live preview) suppresses the automatic double-bond/fusion adjustment logic that normally kicks in when a template preview is dropped over existing bonds. This is a modifier held during drag, not a standalone shortcut.
 
 -----
 
-## 2. Menu Shortcuts (global, defined in `ui/main_window_init.py`)
+## 2. Menu Shortcuts (global)
 
-These are standard `QAction` shortcuts, active anywhere in the main window (not scoped to the 2D canvas).
+These are active anywhere in the main window (not scoped to the 2D canvas).
 
 ### File menu
 
@@ -128,7 +126,7 @@ These are standard `QAction` shortcuts, active anywhere in the main window (not 
 | :--- | :--- |
 | `Ctrl+N` | New |
 | `Ctrl+O` | Open Project... |
-| `Ctrl+S` | Save Project — on a document opened from `.pmeraw` this opens **Save As** instead, since 4.7.0 never writes the legacy pickle back |
+| `Ctrl+S` | Save Project — on a document opened from `.pmeraw` this opens **Save As** instead |
 | `Ctrl+Shift+S` | Save Project As... |
 | `Ctrl+Q` | Quit |
 
@@ -154,7 +152,7 @@ These are standard `QAction` shortcuts, active anywhere in the main window (not 
 
 `Add Hydrogens` and `Remove Hydrogens` have no shortcut.
 
-> **Note:** the shortcut for the 3D camera reset lives in the **View** menu as `Ctrl+Shift+R` (see below), not `Ctrl+R` — `Ctrl+R` is "Rotate 2D...". Some older MoleditPy documentation (pre-4.x) lists `Ctrl+R` as "Reset 3D View"; that has since moved to `Ctrl+Shift+R`.
+> **Note:** the shortcut for the 3D camera reset lives in the **View** menu as `Ctrl+Shift+R` (see below), not `Ctrl+R` — `Ctrl+R` is "Rotate 2D...".
 
 ### View menu
 
@@ -164,7 +162,7 @@ These are standard `QAction` shortcuts, active anywhere in the main window (not 
 | Platform standard `ZoomOut` (typically `Ctrl+-`) | Zoom Out — scales the **2D** view by ÷1.2 |
 | `Ctrl+0` | Reset Zoom — resets the 2D view transform to a fixed 0.75 scale |
 | `Ctrl+9` | Fit to View — fits all visible 2D scene items into the viewport (falls back to Reset Zoom if the scene is empty) |
-| `Ctrl+Shift+R` | Reset 3D View — calls `plotter.reset_camera()` on the 3D view |
+| `Ctrl+Shift+R` | Reset 3D View |
 | `Ctrl+1` | Panel Layout: Equal Panels (50:50) |
 | `Ctrl+2` | Panel Layout: 2D Focus (70:30) |
 | `Ctrl+3` | Panel Layout: 3D Focus (30:70) |
@@ -194,9 +192,9 @@ Not strictly "keyboard shortcuts," but documented here since they're the 3D-view
 
 ## 4. Practical notes
 
-- Shortcuts are consumed in a strict order inside `keyPressEvent`: benzene one-shot (`4`) → radical (`.`) → charge (`+`/`-`) → R/S label (`R`, hovered atom) → atom-symbol change → bond-order/stereo change → Z/E on hover → new-atom-from-bond-order → delete/cancel → `Space` → global mode switch. A key can be "eaten" by an earlier rule even if you expect a later one — e.g. if a bond is selected, `1`/`2`/`3` always retarget that bond's order rather than adding a new atom.
-- All 2D-editor key handling requires the 2D panel to be in an editable state (`ui_manager.is_2d_editable`); once you enter 3D-viewer-only mode (via `Import ▸ 3D MOL/SDF` or `3D XYZ`, which clears the 2D editor), these keys stop responding until you start a new 2D structure.
-- Standard-key shortcuts (`Undo`, `Redo`, `Cut`, `Copy`, `Paste`, `SelectAll`, `ZoomIn`, `ZoomOut`) resolve through Qt's `QKeySequence.StandardKey`, so their exact key combination follows the OS convention (e.g. `Cmd` instead of `Ctrl` on macOS) rather than being hardcoded.
+- When one key has several meanings, the more specific target wins. For example, if a bond is selected, `1`/`2`/`3` change that bond's order and do not add an atom.
+- 2D-editor keys stop working in 3D-viewer-only mode (after `Import ▸ 3D MOL/SDF` or `3D XYZ`, which clears the 2D editor) until you start a new 2D structure.
+- `Undo`, `Redo`, `Cut`, `Copy`, `Paste`, `Select All` and zoom follow the OS convention (for example `Cmd` instead of `Ctrl` on macOS).
 
 -----
 

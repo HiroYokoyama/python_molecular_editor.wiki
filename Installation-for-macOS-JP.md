@@ -61,8 +61,7 @@ macOS でのインストール方法は2通りサポートされています。
 4.  **アップグレード**
 
     ```bash
-    python -m pip install MoleditPy
-python -m pip install moleditpy-installer
+    python -m pip install --upgrade MoleditPy moleditpy-installer
     python -m moleditpy_installer          # 必要に応じて再実行し、アプリバンドル/署名を更新する
     ```
 
@@ -133,7 +132,7 @@ python -m pip install moleditpy-installer
 
 ```shell
 conda activate moleditpy-env
-python -m pip install MoleditPy
+python -m pip install --upgrade MoleditPy
 ```
 
 環境ごと削除する場合。

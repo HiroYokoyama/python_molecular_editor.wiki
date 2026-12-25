@@ -1,8 +1,5 @@
 # MoleditPy ユーザーマニュアル
 
-初めて使う場合は [画像付き入門](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Your-First-Molecule-JP) と [クイックスタート](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Quick-Start-JP) を参照してください。`python -m moleditpy_installer` を推奨します。`moleditpy-installer` も利用できますが、モジュール形式は指定した Python を使い、実行ファイルの PATH 問題を避けられます。導入も同じ環境の `python -m pip` を使ってください。
-
-
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./User-Manual)
 
 このページは、メイン app リポジトリで公開されているマニュアル（`manual/manual-JP.md`）の構成に対応した完全なリファレンスです。初回起動から高度な 3D 編集まで、アプリケーションを使うすべての人向けです。
@@ -42,7 +39,6 @@
 - [10. キーボードショートカット](#10-キーボードショートカット)
 - [11. バージョン情報・ライセンス](#11-バージョン情報ライセンス)
 - [関連ページ](#関連ページ)
-- [操作の画像ガイド](#操作の画像ガイド)
 
 ## 1. はじめに
 
@@ -79,7 +75,7 @@ python -m moleditpy_installer
 - [Installation for Windows](./Installation-for-Windows-JP)
 - [Installation for macOS](./Installation-for-macOS-JP)
 - [Installation for Linux](./Installation-for-Linux-JP)
-- [Installation with Docker](./Installation-with-Docker)
+- [Installation with Docker](./Installation-with-Docker-JP)
 
 **起動:**
 
@@ -277,17 +273,17 @@ MMFF と UFF の比較・使い分けは [Force Field Selection: MMFF vs. UFF](.
 
 ![3D Edit メニュー](https://raw.githubusercontent.com/HiroYokoyama/python_molecular_editor/main/manual/img/3d-edit-menu.png)
 
-### 5.8. 制約付き最適化
-
 Undo、Redo、ドキュメントのインポート、計算結果の反映によって分子が置き換わると、形状編集ダイアログは閉じます。現在の分子を編集するには、ツールを開き直してください。
 
-特定の原子間距離・角度・二面角の値を固定（制約）したまま構造最適化（力場計算）を行う高度な機能です。
+### 5.8. 制約付き最適化
 
-最適化の実行中にダイアログを閉じると、分子の座標を変更せずに結果を破棄します。完了前に分子やその形状が変わった場合も、結果を破棄します。反映された結果は Undo で元に戻せます。通常のダイアログ終了では、制約リストへの変更は保持されます。 最適化の実行中に閉じても操作は応答し続け、アプリケーションの終了はワーカーの停止後に完了します。
+特定の原子間距離・角度・二面角の値を固定（制約）したまま構造最適化（力場計算）を行う高度な機能です。
 
 - **制約の追加** — **3D Edit > Constrained Optimization...** を選択し、3D ビューで原子を 2/3/4 個クリック（距離/角度/二面角）した後、**Add Constraint** を押して現在の値をテーブルに追加します。
 - **編集と削除** — **Value** 列をダブルクリック（または選択して `Enter`）すると直接編集できます。行を選択して **Remove Selected** または `Delete`/`Backspace` で削除。行を選択すると対応する原子が水色でハイライトされます。
 - **実行** — 力場（MMFF94s、MMFF94、UFF。デフォルトは **Settings** から）を選び、**Optimize**（または `Enter`）を押すと、すべての制約を保持したまま最適化します。
+
+最適化の実行中にダイアログを閉じると、分子の座標を変更せずに結果を破棄します。完了前に分子やその形状が変わった場合も、結果を破棄します。反映された結果は Undo で元に戻せます。通常のダイアログ終了では、制約リストへの変更は保持されます。 最適化の実行中に閉じても操作は応答し続け、アプリケーションの終了はワーカーの停止後に完了します。
 
 ![制約付き最適化](https://raw.githubusercontent.com/HiroYokoyama/python_molecular_editor/main/manual/img/constrained-opt.png)
 
@@ -363,7 +359,7 @@ Undo、Redo、ドキュメントのインポート、計算結果の反映によ
 | 原子フォントの太字/斜体/下線 | 太字オン、斜体・下線オフ |
 | 原子ラベルに結合色を使うか | オフ |
 | テンプレートのスナップ距離 (px) | `14.0` |
-| 原子の判定・スナップ距離 (px)（旧「結合スナップ距離」） | `14.0` |
+| 原子の判定・スナップ距離 (px) | `14.0` |
 | テンプレートの原子融合 | オン |
 | テンプレートの融合距離 (px) | `5.0` |
 
@@ -427,9 +423,12 @@ Undo、Redo、ドキュメントのインポート、計算結果の反映によ
 | 設定項目 | デフォルト値 |
 | --- | --- |
 | XYZ インポート時の化学的妥当性チェックをスキップ | オフ |
+| XYZ インポート時に常に分子電荷を尋ねる | オフ |
 | 芳香環をケクレ構造で表示 | オフ |
 | 芳香環をトーラス（円環）で 3D 表示 | オフ |
 | 芳香環トーラスの太さ係数 | `0.6` |
+| ログをファイルに保存（`~/.moleditpy/moleditpy.log`） | オフ |
+| DEBUG レベルのログ | オフ |
 
 原子の色は **Settings > CPK Colors...**、デフォルトの 2D→3D 変換/3D 最適化手法は **Settings > 3D Conversion** と **Settings > 3D Optimization Settings** から変更できます（[5.1](#51-2d-から-3d-への変換)、[5.2](#52-3d-構造の最適化) 参照）。
 
@@ -486,39 +485,4 @@ MoleditPy は Python スクリプトによる機能拡張をサポートして�
 - [Using Plugins](./Using-Plugins-JP) — プラグインのインストール、管理、使い方
 - [Command-Line Options](./Command-Line-Options-JP) — すべての CLI フラグと環境変数
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP)
-
-## 操作の画像ガイド
-
-### 例1: ベンゼンの描画・変換・測定・出力
-
-以下の5枚は、同じベンゼンを使った連続操作です。[画像付き入門](./Your-First-Molecule-JP) の手順に対応します。距離は H–C の 1.087 Å、4 原子の選択順は H–C–C–H です。
-
-![2D drawing / 2D 描画](images/tutorial-benzene-2d.png)
-
-![3D conversion / 3D 変換](images/tutorial-benzene-3d.png)
-
-![H–C distance / H–C 距離](images/tutorial-benzene-distance.png)
-
-![H–C–C–H angle and dihedral / 角度と二面角](images/tutorial-benzene-dihedral.png)
-
-![Bottom-right Export 3D / 右下の Export 3D](images/tutorial-benzene-export.png)
-
-### 例2: エタンの拘束付き最適化
-
-ここからは別の例です。[3D 編集の例2](./Tips-for-3D-editing-JP) に従ってエタンを用意します。画像は二面角 0° の操作例で、ベンゼンの測定結果の続きではありません。
-
-![Ethane dihedral constraint / エタンの二面角拘束](images/constrained-optimization.png)
-
-### 例3: キラル分子の立体配置
-
-これは Br・Cl・F・I を持つ立体中心の独立した例です。[立体化学ガイド](./Stereochemistry-JP) を参照してください。
-
-![S configuration / S 配置](images/stereochemistry.png)
-
-### 表示と確認の設定
-
-分子共通の設定画面です。
-
-![3D Scene settings / 3D Scene 設定](images/settings-3d-scene.png)
-
-[セキュリティとプラグインの信頼](./Security-and-Trust-JP)
+- [セキュリティとプラグインの信頼](./Security-and-Trust-JP)

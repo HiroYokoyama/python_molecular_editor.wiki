@@ -48,8 +48,9 @@ MoleditPy's 3D panel is built directly at startup, with no fallback if the under
 
 What to check:
 
+- **On Linux**, if the error says `libxcb-cursor.so.0` is missing, run `sudo apt install libxcb-cursor0` (Debian/Ubuntu). Any other missing `.so` needs the OS package that provides it.
 - **On Linux**, make sure Mesa/OpenGL userspace drivers are installed (`libgl1-mesa-dev` or your distro's equivalent), and that you are not running in an environment with no GPU/software-rendering path at all. Remote sessions (VNC/RDP/X-forwarding) sometimes lack proper GLX support — a local session is the most reliable environment.
-- **If you are on a Wayland session** (`echo $XDG_SESSION_TYPE` prints `wayland`), try forcing Qt onto the X11 platform plugin: `QT_QPA_PLATFORM=xcb moleditpy`. Separately, if `glxinfo | grep "OpenGL version"` reports a version below 3.2 — common under software rendering (llvmpipe), a VM, VNC, or WSLg — try `MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy`. These fix different causes and are independent — WSLg, or a VM running a Wayland desktop on software rendering, needs both at once. Written inline like this they apply to that one launch only, so they are safe to try; make them permanent (`~/.bashrc`, or the `.desktop` `Exec=` line) once you know which you need. Set only what the checks above call for: the Mesa variables *pin* the reported version and will downgrade a healthy driver. See [Installation for Linux](./Installation-for-Linux).
+- **If you are on a Wayland session** (`echo $XDG_SESSION_TYPE` prints `wayland`), try forcing Qt onto the X11 platform plugin: `QT_QPA_PLATFORM=xcb moleditpy`. Separately, if `glxinfo | grep "OpenGL version"` reports a version below 3.2 — common under software rendering (llvmpipe), a VM, VNC, or WSLg — try `MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy`. These fix different causes and are independent — WSLg, or a VM running a Wayland desktop on software rendering, needs both at once. Written inline like this they apply to that one launch only, so they are safe to try; make them permanent (`~/.bashrc`, or the `.desktop` `Exec=` line) once you know which you need. Set only what the checks above call for: the Mesa variables *pin* the reported version (they add no driver capabilities) and will downgrade a healthy driver. See [Installation for Linux](./Installation-for-Linux).
 - If the crash happens only with certain **advanced 3D display styles or effects** (PBR, SSAO, EDL, Depth Peeling — added by the official Advanced Rendering/Cube File Viewer Advanced plugins), switch back to a built-in style (Ball & Stick, CPK, Wireframe, Stick) first, to isolate whether the problem is in the base VTK pipeline or in one of those effects.
 - To confirm whether a crash is graphics-related at all, launch with `QT_QPA_PLATFORM=offscreen` set (see [Qt platform plugin errors](#qt-platform-plugin-errors-headlessssh-or-ci) below). If it launches fine that way, the problem is specific to your display/OpenGL setup, not MoleditPy — though note that mode has no visible window, so it only isolates the cause, it isn't a usable workaround for normal desktop use.
 
@@ -63,7 +64,7 @@ Open **Plugin > Plugin Manager...** and check the **Status** column:
 | **No Entry Point** (gray) | The plugin file defines none of `initialize()`, `run()`, or `autorun()` — it did nothing, by design or by mistake in the plugin itself. |
 | **Pending** (gray) | Installed in this dialog and not loaded yet; it loads when the dialog closes or on **Reload Plugins** (5.3.3+). |
 | **Error (Init): ...** / **Error (Autorun): ...** (red) | The plugin's `initialize()`/`autorun()` raised an exception during startup; the message is shown in that cell, and the full traceback is written to the log (console, or the log file if enabled — see [Log files and debug logging](#log-files-and-debug-logging)). |
-| *(missing entirely)* | A plugin whose file fails to even import (a syntax error, a missing required third-party package, etc.) never appears in this table at all — it is caught, logged as a warning, and silently skipped. If you expect a plugin to appear and it doesn't, check the console output or log file for a `Failed to load plugin ...` warning. |
+| **Error (Load): ...** (red) | The plugin file could not be imported (a syntax error, a missing third-party package, an unsupported Qt binding such as PyQt6, and so on). The message is shown in that cell; the log has a `Failed to load plugin ...` warning. |
 
 **Reload Plugins** in the same dialog re-scans and re-executes everything without restarting — useful after fixing a plugin file in place.
 
@@ -101,7 +102,7 @@ See [File Formats and Import/Export](./File-Formats-and-Import-Export) for the f
 
 ## Linux: 3D conversion and Open Babel
 
-MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.15 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins.
+MoleditPy does not include Open Babel. 3D conversion uses RDKit with the Direct fallback. If an older Linux setup still has `moleditpy-linux` or `openbabel-wheel`, remove them before installing `moleditpy` (see [Installation for Linux](./Installation-for-Linux)).
 
 ## Advanced / diagnostic
 
@@ -137,13 +138,3 @@ Every `ERROR`/`CRITICAL`-level log record (including uncaught exceptions) also p
 - [Using Plugins](./Using-Plugins) — installing, removing, and safe-mode recovery
 - [File Formats and Import/Export](./File-Formats-and-Import-Export) — every format MoleditPy reads and writes
 - [Installation for Linux](./Installation-for-Linux) / [Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [with Docker](./Installation-with-Docker)
-
-## Qt binding warning
-
-If an older environment contains `QT_API=pyqt6`, MoleditPy 5 selects `pyside6` inside its own process before importing Qt adapters. This keeps PyVista and native widgets on the same binding without changing the operating system's persistent environment variables. Update the app if the old binding fallback warning still appears.
-
-## Ubuntu: xcb libraries and display selection
-
-If `libxcb-cursor.so.0` is missing, install its OS package with `sudo apt install libxcb-cursor0`. Other missing `.so` names require their corresponding OS packages too.
-
-For a Wayland-specific display problem, try `QT_QPA_PLATFORM=xcb moleditpy` for that launch only. This still requires X11/XWayland and the xcb libraries. `MESA_GL_VERSION_OVERRIDE` and `MESA_GLSL_VERSION_OVERRIDE` do not add driver capabilities and are not part of the standard launch settings.

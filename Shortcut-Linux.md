@@ -2,17 +2,30 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Shortcut-Linux-JP)
 
-> **Tip:** As of `moleditpy-installer` v3.0, running `moleditpy-installer` does all of the following automatically — an application-menu `.desktop` entry, optional Desktop shortcut (`--desktop`), and a `.pmeprj` MIME type registration with its own file icon (per-user via `~/.local/share/applications`, or system-wide with `sudo moleditpy-installer --system`). See **[Installation for Linux](./Installation-for-Linux)**. The manual steps below are for building the `.desktop` file by hand.
-
-
 ## On this page
 
+- [Recommended: create launchers with the same Python](#recommended-create-launchers-with-the-same-python)
 - [1. Creating the .desktop Entry File (moleditpy.desktop)](#1-creating-the-desktop-entry-file-moleditpydesktop)
 - [2. Verifying the Executable (Exec) and Icon (Icon) Paths](#2-verifying-the-executable-exec-and-icon-icon-paths)
 - [3. Placing the Launcher (Registering in the Application Menu)](#3-placing-the-launcher-registering-in-the-application-menu)
 - [4. Creating a Desktop Shortcut](#4-creating-a-desktop-shortcut)
 - [See also](#see-also)
-- [Recommended: create launchers with the same Python](#recommended-create-launchers-with-the-same-python)
+
+## Recommended: create launchers with the same Python
+
+`moleditpy-installer` (3.0 or later) creates an application-menu `.desktop` entry, an optional Desktop shortcut (`--desktop`) and the `.pmeprj` file association. See [Installation for Linux](./Installation-for-Linux). The manual steps below are for building the `.desktop` file by hand.
+
+Prefer `python -m moleditpy_installer`. The console script `moleditpy-installer` is also valid; the module form also works when the script is absent from PATH. Run these in the Python environment holding MoleditPy.
+
+```bash
+python -m moleditpy_installer --check
+python -m moleditpy_installer
+python -m moleditpy_installer --exe-path "<path-to-moleditpy>"
+```
+
+Replace `<path-to-moleditpy>` with the actual executable or Scripts/bin directory; use `--exe-path` only when auto-detection fails. Recreate launchers if the environment moves. Before removing the environment, run `python -m moleditpy_installer --uninstall` to remove its associations.
+
+-----
 
 ## 1. Creating the .desktop Entry File (moleditpy.desktop)
 
@@ -109,15 +122,3 @@ Once registered in the application menu (Step 3), you can create a desktop short
 - [Installation for Linux](./Installation-for-Linux) — the `moleditpy-installer` route that automates all of this
 - [Shortcut for Windows](./Shortcut-Windows) / [macOS](./Shortcut-MacOS)
 - [Keyboard Shortcuts](./Keyboard-Shortcuts)
-
-## Recommended: create launchers with the same Python
-
-Prefer `python -m moleditpy_installer`. The console script `moleditpy-installer` is also valid; the module form also works when the script is absent from PATH. Run these in the Python environment holding MoleditPy.
-
-```bash
-python -m moleditpy_installer --check
-python -m moleditpy_installer
-python -m moleditpy_installer --exe-path "<path-to-moleditpy>"
-```
-
-Replace `<path-to-moleditpy>` with the actual executable or Scripts/bin directory; use `--exe-path` only when auto-detection fails. Recreate launchers if the environment moves. Before removing the environment, run `python -m moleditpy_installer --uninstall` to remove its associations.

@@ -12,8 +12,8 @@
 - [前提条件](#前提条件)
 - [インストール手順](#インストール手順)
 - [トラブルシューティング](#トラブルシューティング)
-- [関連ページ](#関連ページ)
 - [データと起動確認](#データと起動確認)
+- [関連ページ](#関連ページ)
 
 ## 前提条件
 
@@ -135,13 +135,13 @@ docker build -t moleditpy-app .
 
       * Docker DesktopまたはDockerサービスが起動していることを確認してください。
 
-## 関連ページ
-
-- [Installation for Windows](./Installation-for-Windows-JP) / [macOS](./Installation-for-macOS-JP) / [Linux](./Installation-for-Linux-JP) — Docker を使わない方法
-- [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP)
-
 ## データと起動確認
 
 コンテナ内の `/data` にプロジェクトを保存すると、例の `moleditpy-data` ボリュームに残ります。`/root/.moleditpy` は設定とプラグイン用です。`--rm` は停止したコンテナを削除しますが、名前付きボリュームを自動削除するものではありません。大切なプロジェクトはホストへコピーしてバックアップしてください。
 
 GUI が表示されない場合は、まず表示接続と OpenGL を確認します。コンテナ化はホストの描画互換性を保証しません。ビルドしたイメージ内のアプリの版は `docker run --rm moleditpy-app moleditpy --version` で確認できます。通常の Dockerfile はパッケージ版を固定しているため、Wiki の最新機能と一致するとは限りません。
+
+## 関連ページ
+
+- [Installation for Windows](./Installation-for-Windows-JP) / [macOS](./Installation-for-macOS-JP) / [Linux](./Installation-for-Linux-JP) — Docker を使わない方法
+- [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP)

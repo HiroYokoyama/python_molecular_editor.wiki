@@ -93,12 +93,7 @@ moleditpy --safe
 同じ環境を有効化するか、その Python を明示的に指定します。
 
 ```bash
-# Windows/macOS
-python -m pip install MoleditPy
-python -m pip install moleditpy-installer
-# Linux
-python -m pip install MoleditPy
-python -m pip install moleditpy-installer
+python -m pip install --upgrade MoleditPy moleditpy-installer
 # 環境やパスを変更したらランチャーを更新
 python -m moleditpy_installer
 ```

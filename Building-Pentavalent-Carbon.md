@@ -139,17 +139,7 @@ that goes through RDKit — 2D-to-3D conversion, SMILES export, RDKit's MMFF and
 UFF optimization — therefore fails for such a structure. That is why the steps
 above convert only ordinary molecules and optimize with PMEFF.
 
-Turning sanitization off does not rescue 3D embedding (checked with RDKit
-2026.09.2):
-
-- An unsanitized molecule fails inside `EmbedMolecule` with a pre-condition
-  violation, because the implicit-valence property cache has not been computed.
-- Sanitizing with the valence step skipped, or computing the property cache
-  with `strict=False`, does not help either: embedding recomputes the cache
-  strictly and raises the same valence error.
-
-So within RDKit a pentavalent carbon can be *held* (an unsanitized `Mol`) but
-not *used*: no embedding, and tools that sanitize reject it.
+Turning sanitization off does not help: RDKit still cannot embed such a molecule in 3D.
 
 ### Why RDKit is built this way
 

@@ -38,7 +38,7 @@ Windows でのインストール方法は2通りサポートされています�
     python -m pip install moleditpy-installer
     ```
 
-    これにより `moleditpy` パッケージ（Windows/macOS 向けビルド）が依存関係として自動的にインストールされます。
+    これにより `moleditpy` パッケージが依存関係として自動的にインストールされます。
 
 2.  **インストーラーの実行**
 
@@ -66,8 +66,7 @@ Windows でのインストール方法は2通りサポートされています�
 4.  **アップグレード**
 
     ```powershell
-    python -m pip install MoleditPy
-python -m pip install moleditpy-installer
+    python -m pip install --upgrade MoleditPy moleditpy-installer
     ```
 
 5.  **アンインストール**
@@ -141,7 +140,7 @@ python -m pip install moleditpy-installer
 
 ```powershell
 conda activate moleditpy-env
-python -m pip install MoleditPy
+python -m pip install --upgrade MoleditPy
 ```
 
 環境ごと削除する場合（moleditpy と固定したすべての依存関係も一緒に削除されます）。

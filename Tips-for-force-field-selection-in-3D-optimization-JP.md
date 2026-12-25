@@ -12,7 +12,6 @@
 - [力場を選択する場所](#力場を選択する場所)
 - [バックエンドと対応する力場](#バックエンドと対応する力場)
 - [関連ページ](#関連ページ)
-- [画像で確認](#画像で確認)
 
 ## 力場を選ぶ基準
 
@@ -42,8 +41,6 @@ RDKit は `MMFFHasAllMoleculeParams` と `UFFHasAllMoleculeParams` でパラメ�
 | **RDKit**（常に利用可能） | MMFF94s（デフォルト）、MMFF94、UFF |
 | **プラグイン** | インストールされたプラグインが独自の最適化手法を提供する場合、上記2つのメニューで組み込みの力場と並んで表示されます。 |
 
-> MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.15 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。
-
 MMFF94/MMFF94s のパラメータが対応していない元素（多くの遷移金属など）を分子が含んでいてセットアップに失敗した場合、MoleditPy はクラッシュせずに自動的に UFF へフォールバックします。そのような分子を継続して扱う場合は、最初から UFF を選んでおくのがよいでしょう。
 
 ## 関連ページ
@@ -51,10 +48,3 @@ MMFF94/MMFF94s のパラメータが対応していない元素（多くの遷�
 - [User Manual](./User-Manual-JP#52-3d-構造の最適化) — 3D 構造最適化の文脈での説明
 - [Tips for 3D editing](./Tips-for-3D-editing-JP)
 - [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion-JP)
-- [Installation for Linux](./Installation-for-Linux-JP) — Linux で GAFF/Ghemical が使えない理由
-
-## 画像で確認
-
-![Constrained Optimization: MMFF94s and dihedral target](images/constrained-optimization.png)
-
-画像はエタン（C2H6）の独立した拘束例です。H–C–C–H の二面角を 0° に設定しています。力場の選択と幾何拘束は別の設定です。具体的な作成・測定手順は [3D 編集の例2](./Tips-for-3D-editing-JP) を参照してください。

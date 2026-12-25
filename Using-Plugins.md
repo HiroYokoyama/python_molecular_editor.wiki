@@ -2,7 +2,7 @@
 
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./Using-Plugins-JP)
 
-MoleditPy 5 GUI plugins must use PySide6. PyQt6/PyQt5/PySide2 plugins cannot load into the host. The core is LGPL-3.0-or-later; independently developed plugins may choose their own licenses. Each plugin carries its own license; historical releases retain their original terms. See the [core licensing policy](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/LICENSING.md).
+MoleditPy 5 GUI plugins must use PySide6. PyQt6/PyQt5/PySide2 plugins cannot load into the host.
 
 This page is for **end users** who want to install, manage, and use MoleditPy plugins. If you want to *write* a plugin, see `docs/PLUGIN_DEVELOPMENT_MANUAL_V5.md` in the main app repository instead — this page deliberately does not duplicate the plugin-authoring API.
 
@@ -19,7 +19,8 @@ This page is for **end users** who want to install, manage, and use MoleditPy pl
 - [6. Disabling and removing a plugin](#6-disabling-and-removing-a-plugin)
 - [7. The official plugin collection](#7-the-official-plugin-collection)
 - [8. A note on trust](#8-a-note-on-trust)
-- [9. See also](#9-see-also)
+- [9. Plugin licenses](#9-plugin-licenses)
+- [10. See also](#10-see-also)
 
 ## 1. What a plugin is
 
@@ -34,7 +35,7 @@ Your plugin folder is:
 - **Windows:** `C:\Users\<you>\.moleditpy\plugins\`
 - **macOS/Linux:** `~/.moleditpy/plugins/`
 
-(`plugins/plugin_manager.py`: `self.plugin_dir = os.path.join(os.path.expanduser("~"), ".moleditpy", "plugins")`.) The folder is created automatically the first time it's needed. Each plugin is either:
+The folder is created automatically the first time it's needed. Each plugin is either:
 
 - a single `.py` file directly inside `plugins/`, or
 - a subfolder containing an `__init__.py` (a "package" plugin — several of the larger official plugins, e.g. ORCA Result Analyzer, ship this way), or
@@ -49,7 +50,7 @@ Every plugin action starts from the **Plugin** menu in the main window. `Plugin 
 - **Search Box** — filter plugins in real time by name, author, location, status, or description.
 - **Enabled Column Checkbox** — each row has a dedicated checkbox in the **Enabled** column (enabled by default). Unchecking a plugin disables it so it is not loaded or executed, keeping it visible in the manager. Preferences are saved to `~/.moleditpy/disabled_plugins.json` and applied automatically when closing the dialog or on next launch.
 - **Changes apply on close** (5.3.3+) — installs, removals and enable/disable changes made in the dialog are applied together when it closes, like the Plugin Installer. The reload runs once, and only if something actually changed: closing the dialog without changes does not re-run every plugin's `initialize()`. A plugin you remove stays loaded until the dialog closes.
-- **Status** is color-coded: green **Loaded** (working normally), gray **Disabled** (unchecked/disabled), gray **No Entry Point** (the file has none of `initialize()`/`run()`/`autorun()` — nothing happened), gray **Pending** (installed in this dialog, loaded when it closes; 5.3.3+), or red **Error (Init): ...** / **Error (Autorun): ...** (the plugin raised an exception while starting up; the message is shown right there in the table, and the same exception is logged — see [Troubleshooting](./Troubleshooting-Common-Issues) for where to find full detail).
+- **Status** is color-coded: green **Loaded** (working normally), gray **Disabled** (unchecked/disabled), gray **No Entry Point** (the file has none of `initialize()`/`run()`/`autorun()` — nothing happened), gray **Pending** (installed in this dialog, loaded when it closes; 5.3.3+), or red **Error (Load): ...** / **Error (Init): ...** / **Error (Autorun): ...** (the file could not be imported, or the plugin raised an exception while starting up; the message is shown right there in the table, and the same exception is logged — see [Troubleshooting](./Troubleshooting-Common-Issues) for where to find full detail).
 - **Reload Plugins** — re-scans the plugin folder and re-executes everything from scratch immediately, without restarting MoleditPy or closing the dialog. Use this after manually editing or dropping in a plugin file.
 - **Open Plugin Folder** — opens `~/.moleditpy/plugins/` in your OS file browser.
 - **Remove Plugin** — select a row and click this to delete that plugin's file (or, for a package plugin, its entire folder) after a confirmation prompt. This is permanent.
@@ -132,7 +133,7 @@ Plugins run with the same privileges as MoleditPy itself and have no sandboxing 
 
 MoleditPy 5 uses LGPL-3.0-or-later. Independently developed plugins using its documented API may choose their own license, including proprietary licenses. This permission does not relicense copied host code or third-party libraries, models, or data.
 
-Read each plugin's own license and dependency notices. The maintained official plugins are being migrated individually where their source and dependency terms permit it; collection exceptions and historical versions retain their existing terms. An LGPL distribution includes both `LICENSE` and `COPYING`, with `LICENSING.md` explaining its scope. See the main application's [licensing policy](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/LICENSING.md).
+Read each plugin's own license and dependency notices. Licenses differ between official plugins, and older releases keep the terms they were published under. An LGPL distribution includes both `LICENSE` and `COPYING`, with `LICENSING.md` explaining its scope. See the main application's [licensing policy](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/LICENSING.md).
 
 -----
 
@@ -143,5 +144,4 @@ Read each plugin's own license and dependency notices. The maintained official p
 - [Command-Line Options](./Command-Line-Options) — `--safe` and `--install-plugin` in full
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues) — diagnosing a plugin that fails to load
 - `docs/PLUGIN_DEVELOPMENT_MANUAL_V5.md` (main app repo) — for plugin authors
-
-[Security and plugin trust](./Security-and-Trust)
+- [Security and plugin trust](./Security-and-Trust)

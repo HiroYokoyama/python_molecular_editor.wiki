@@ -12,8 +12,8 @@ GUI applications like `moleditpy` depend on many complex system libraries for gr
 - [Prerequisites](#prerequisites)
 - [Installation steps](#installation-steps)
 - [Troubleshooting](#troubleshooting)
-- [See also](#see-also)
 - [Data and startup checks](#data-and-startup-checks)
+- [See also](#see-also)
 
 ## Prerequisites
 
@@ -135,13 +135,13 @@ Follow the instructions for your operating system to launch the container and ru
 
       * Make sure the Docker Desktop application or the Docker service is running.
 
-## See also
-
-- [Installation for Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [Linux](./Installation-for-Linux) — non-Docker alternatives
-- [Troubleshooting Common Issues](./Troubleshooting-Common-Issues)
-
 ## Data and startup checks
 
 Save projects under `/data` to retain them in the example’s `moleditpy-data` volume. `/root/.moleditpy` holds settings and plugins. `--rm` removes the stopped container, not named volumes automatically; back up important projects to the host as well.
 
 If the GUI does not appear, check the display connection and OpenGL first. A container does not guarantee host graphics compatibility. Inspect the built app version with `docker run --rm moleditpy-app moleditpy --version`. The Dockerfile pins package versions, so the image may differ from the newest wiki features.
+
+## See also
+
+- [Installation for Windows](./Installation-for-Windows) / [macOS](./Installation-for-macOS) / [Linux](./Installation-for-Linux) — non-Docker alternatives
+- [Troubleshooting Common Issues](./Troubleshooting-Common-Issues)

@@ -2,7 +2,7 @@
 
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Using-Plugins)
 
-MoleditPy 5 の GUI プラグインは PySide6 を使用してください。PyQt6/PyQt5/PySide2 のプラグインは本体に読み込めません。本体は LGPL-3.0-or-later ですが、独立に開発されたプラグインは作者がライセンスを選べます。各プラグインには独自のライセンス条件が適用され、過去の公開版の条件は維持されます。詳細は [本体のライセンス方針](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/LICENSING.md) を参照してください。
+MoleditPy 5 の GUI プラグインは PySide6 を使用してください。PyQt6/PyQt5/PySide2 のプラグインは本体に読み込めません。
 
 このページは、MoleditPy プラグインを **インストールして使う** ユーザー向けのページです。プラグインを *開発* したい場合は、メイン app リポジトリの `docs/PLUGIN_DEVELOPMENT_MANUAL_V5.md` を参照してください — このページではプラグイン開発 API はあえて重複させていません。
 
@@ -19,7 +19,8 @@ MoleditPy 5 の GUI プラグインは PySide6 を使用してください。PyQ
 - [6. プラグインの無効化と削除](#6-プラグインの無効化と削除)
 - [7. 公式プラグインコレクション](#7-公式プラグインコレクション)
 - [8. 信頼についての注意](#8-信頼についての注意)
-- [9. 関連ページ](#9-関連ページ)
+- [9. プラグインのライセンス](#9-プラグインのライセンス)
+- [10. 関連ページ](#10-関連ページ)
 
 ## 1. プラグインとは何か
 
@@ -34,7 +35,7 @@ MoleditPy のプラグインは、あなたの個人用プラグインフォル�
 - **Windows：** `C:\Users\<あなた>\.moleditpy\plugins\`
 - **macOS/Linux：** `~/.moleditpy/plugins/`
 
-（`plugins/plugin_manager.py`：`self.plugin_dir = os.path.join(os.path.expanduser("~"), ".moleditpy", "plugins")`。）このフォルダは必要になった時点で自動的に作成されます。各プラグインは以下のいずれかです：
+このフォルダは必要になった時点で自動的に作成されます。各プラグインは以下のいずれかです：
 
 - `plugins/` 直下に置かれた単一の `.py` ファイル、または
 - `__init__.py` を含むサブフォルダ（「パッケージ」プラグイン — 大型の公式プラグインのいくつか、例えば ORCA Result Analyzer はこの形式です）、または
@@ -49,7 +50,7 @@ MoleditPy のプラグインは、あなたの個人用プラグインフォル�
 - **検索ボックス** — プラグイン名、作者、場所/パス、ステータス、または説明文からリアルタイムに絞り込み検索が行えます。
 - **Enabled（有効化）列のチェックボックス** — 各行の **Enabled** 列に独立したチェックボックスがあります（デフォルトで有効）。チェックを外すとそのプラグインが無効化され、インポートやコード実行を行わずにマネージャー上には表示されたままとなります。設定は `~/.moleditpy/disabled_plugins.json` に保存され、ダイアログを閉じた際および次回起動時に自動反映されます。
 - **変更は閉じたときに反映**（5.3.3 以降） — このダイアログで行ったインストール・削除・有効/無効の変更は、Plugin Installer と同様に、ダイアログを閉じたときにまとめて反映されます。再読み込みは1回だけで、実際に何か変更があった場合に限られます。変更せずに閉じても、すべてのプラグインの `initialize()` が再実行されることはありません。削除したプラグインは、ダイアログを閉じるまで読み込まれたままです。
-- **Status** は色分けされています：緑色の **Loaded**（正常動作）、灰色の **Disabled**（チェック解除により無効化中）、灰色の **No Entry Point**（ファイルに `initialize()`/`run()`/`autorun()` のいずれも定義されておらず、何も起きなかった）、灰色の **Pending**（このダイアログでインストールされ、閉じたときに読み込まれる。5.3.3 以降）、赤色の **Error (Init): ...** / **Error (Autorun): ...**（起動時にプラグインが例外を投げた。メッセージはその表のセルにそのまま表示され、同じ例外はログにも記録されます — 詳細を探す場所は [Troubleshooting](./Troubleshooting-Common-Issues-JP) を参照）。
+- **Status** は色分けされています：緑色の **Loaded**（正常動作）、灰色の **Disabled**（チェック解除により無効化中）、灰色の **No Entry Point**（ファイルに `initialize()`/`run()`/`autorun()` のいずれも定義されておらず、何も起きなかった）、灰色の **Pending**（このダイアログでインストールされ、閉じたときに読み込まれる。5.3.3 以降）、赤色の **Error (Load): ...** / **Error (Init): ...** / **Error (Autorun): ...**（ファイルを import できなかった、または起動時にプラグインが例外を投げた。メッセージはその表のセルにそのまま表示され、同じ例外はログにも記録されます — 詳細を探す場所は [Troubleshooting](./Troubleshooting-Common-Issues-JP) を参照）。
 - **Reload Plugins** — プラグインフォルダを再スキャンし、すべてを最初から即座に再実行します。MoleditPy の再起動もダイアログを閉じる必要もありません。プラグインファイルを手動で編集/追加した後に使用します。
 - **Open Plugin Folder** — OS のファイルブラウザで `~/.moleditpy/plugins/` を開きます。
 - **Remove Plugin** — 行を選択してクリックすると、確認プロンプトの後にそのプラグインのファイル（パッケージプラグインの場合はフォルダ全体）を削除します。これは元に戻せません。
@@ -132,7 +133,7 @@ MoleditPy の公式プラグインは、別リポジトリ [`moleditpy-plugins`]
 
 MoleditPy 5 本体は LGPL-3.0-or-later です。公開 API を使う独立したプラグインは、プロプライエタリを含め、作者が独自にライセンスを選べます。この許可は、本体からコピーしたコードや、第三者のライブラリ・モデル・データのライセンスを変更するものではありません。
 
-各プラグインのライセンスと依存関係の通知を確認してください。保守中の公式プラグインは、ソースと依存関係の条件が許すものを個別に移行しています。コレクション内の除外対象と過去の版には従来の条件が適用されます。LGPL の配布物には `LICENSE` と `COPYING` の両方を含め、`LICENSING.md` で適用範囲を説明します。本体の[ライセンス方針](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/LICENSING.md)も参照してください。
+各プラグインのライセンスと依存関係の通知を確認してください。公式プラグインのライセンスはプラグインごとに異なり、過去の版には公開時の条件が適用されます。LGPL の配布物には `LICENSE` と `COPYING` の両方を含め、`LICENSING.md` で適用範囲を説明します。本体の[ライセンス方針](https://github.com/HiroYokoyama/python_molecular_editor/blob/main/LICENSING.md)も参照してください。
 
 -----
 
@@ -143,5 +144,4 @@ MoleditPy 5 本体は LGPL-3.0-or-later です。公開 API を使う独立し�
 - [Command-Line Options](./Command-Line-Options-JP) — `--safe` と `--install-plugin` の詳細
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues-JP) — 読み込みに失敗したプラグインの診断
 - `docs/PLUGIN_DEVELOPMENT_MANUAL_V5.md`（メイン app リポジトリ）— プラグイン開発者向け
-
-[セキュリティとプラグインの信頼](./Security-and-Trust-JP)
+- [セキュリティとプラグインの信頼](./Security-and-Trust-JP)

@@ -27,18 +27,16 @@ MoleditPy には、2D の描画から 3D 構造を生成するいくつかの方
 
 ## 3D 構造の生成方法
 
-MoleditPyは、3D構造を生成するために複数の外部ライブラリ（バックエンド）をサポートしています。ライブラリの選択は、処理速度と結果として得られる構造の精度に影響します。
+MoleditPy は RDKit または Direct で 3D 構造を生成します。どちらを選ぶかで、処理速度と構造の精度が変わります。
 
 ### 概要
 
-| ライブラリ | 処理速度 | 構造の正確性 | 主な特徴 |
+| 方法 | 処理速度 | 構造の正確性 | 主な特徴 |
 | :--- | :--- | :--- | :--- |
 | **RDKit** | 遅い（特に歪んだ分子） | 比較的正確 | 距離幾何学に基づき、化学的に妥当な初期構造を生成する。 |
 | **Direct** | 瞬時 | 2D描画に依存 | 3D埋め込みをバイパス。2D（X,Y）座標を直接使用する。 |
 
 **Settings > 3D Conversion** から RDKit・Direct・Fallback を選択します。Fallback は RDKit → Direct の順に試行します。埋め込みが繰り返し失敗する構造には Direct が有効で、適切なパラメーターがあれば後から最適化できます。
-
-> MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.15 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。
 
 ---
 
@@ -105,4 +103,3 @@ RDKitは、高品質な3D座標を生成するための強力なケモインフ�
 - [User Manual](./User-Manual-JP#51-2d-から-3d-への変換) — 2D から 3D への変換と最適化のセクション全体
 - [Tips for 3D editing](./Tips-for-3D-editing-JP)
 - [Force Field Selection: MMFF vs. UFF](./Tips-for-force-field-selection-in-3D-optimization-JP)
-- [Installation for Linux](./Installation-for-Linux-JP) — Linux で RDKit/Direct のみが利用可能な理由

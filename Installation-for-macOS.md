@@ -61,8 +61,7 @@ There are two supported ways to install MoleditPy on macOS:
 4.  **Upgrade**
 
     ```bash
-    python -m pip install MoleditPy
-python -m pip install moleditpy-installer
+    python -m pip install --upgrade MoleditPy moleditpy-installer
     python -m moleditpy_installer          # re-run to refresh the app bundle/signature if needed
     ```
 
@@ -133,7 +132,7 @@ Once the installation is complete, launch moleditpy as a GUI application.
 
 ```shell
 conda activate moleditpy-env
-python -m pip install MoleditPy
+python -m pip install --upgrade MoleditPy
 ```
 
 To remove the environment entirely:

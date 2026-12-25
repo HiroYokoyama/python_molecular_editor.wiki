@@ -17,17 +17,17 @@
 
 以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。[クイックスタート](./Quick-Start-JP) に導入・設定の 2 行を掲載しています。仮想環境は任意の選択肢です。
 
-MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.15 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。
-
 > **Python を使うのが初めての場合:** `python --version`（または `python3 --version`）が動かないときは、先に **[Python と pip のインストール](./Installing-Python-and-pip-JP)** を済ませてください。
 
 MoleditPy は **Python 3.9〜3.15** に対応します。GUI は PySide6-Essentials を使い、Python 3.9 では Qt 6.9、それ以外では Qt 6.10〜6.12 を pip が自動選択します（Python 3.15 では 6.12.1 以降。6.12.0 は除外）。
+
+MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。
 
 > **はじめに — Linux では起動時のトラブルがよくあります。** Linux のデスクトップ環境は多様で（X11 か Wayland か、GPU ドライバ、Mesa のバージョン、仮想マシンやリモートセッションか）、MoleditPy は起動時に 3D ビューを OpenGL/VTK 上に直接構築し、フォールバックを持ちません。そのため、初回起動でウィンドウが真っ白になったり、そのままクラッシュしたりすることが結構な確率で起こります。その原因はほぼ常にインストールの失敗ではなくグラフィックススタック側です。該当した場合は、入れ直す前にまず下の **[起動時にウィンドウが真っ白になる、または GL エラーが出る](#起動時にウィンドウが真っ白になるまたは-gl-エラーが出る)** を参照してください。
 
 ### 前提条件
 
-* Python 3.x がインストールされていること。  
+* Python 3.9〜3.15 がインストールされていること。  
 * pip が使えること。venv は仮想環境を選ぶ場合に使います。
 
 ## 方法 A: moleditpy-installer（推奨）
@@ -57,7 +57,7 @@ Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場
    source moleditpy/bin/activate
    ```
 2. パッケージをインストールする  
-   pip で Linux 専用パッケージをインストールします。  
+   pip で MoleditPy をインストールします。  
    ```bash
    python -m pip install MoleditPy
    ```
@@ -78,7 +78,7 @@ Debian/Ubuntu では Qt 用に `sudo apt install libxcb-cursor0` が必要な場
 ### アップグレードとアンインストール
 
 ```bash
-python -m pip install MoleditPy
+python -m pip install --upgrade MoleditPy
 ```
 
 ```bash

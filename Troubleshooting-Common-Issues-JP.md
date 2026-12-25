@@ -48,8 +48,9 @@ MoleditPy の 3D パネルは起動時に直接構築され、基盤となる Op
 
 確認すべき点。
 
+- **Linux で** `libxcb-cursor.so.0` が見つからないと表示される場合は、`sudo apt install libxcb-cursor0`（Debian/Ubuntu）を実行してください。ほかの `.so` 名が出る場合は、それを提供する OS パッケージを導入してください。
 - **Linux では**、Mesa/OpenGL のユーザースペースドライバがインストールされていること（ディストロに応じた `libgl1-mesa-dev` 等）、GPU/ソフトウェアレンダリングの経路がまったくない環境で実行しようとしていないことを確認してください。リモートセッション（VNC/RDP/X 転送）は適切な GLX サポートを欠くことがあります — ローカルセッションが最も信頼できる環境です。
-- **Wayland セッションの場合**（`echo $XDG_SESSION_TYPE` が `wayland` を返す）、Qt を X11 プラットフォームプラグインに固定してみてください：`QT_QPA_PLATFORM=xcb moleditpy`。これとは別に、`glxinfo | grep "OpenGL version"` が 3.2 未満を報告する場合（ソフトウェアレンダリング（llvmpipe）、仮想マシン、VNC、WSLg でよくあります）は `MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy` を試してください。両者は原因が異なる独立したもので、WSLg やソフトウェアレンダリングで Wayland デスクトップを動かす仮想マシンでは両方同時に必要です。この書き方ではその1回の起動にしか適用されないので気軽に試せます。必要なものが分かったら `~/.bashrc` や `.desktop` の `Exec=` 行に書いて恒久化してください。ただし上記のチェックで該当したものだけを設定してください — Mesa の変数は報告バージョンを*固定*するため、正常なドライバでは逆に機能を落とします。
+- **Wayland セッションの場合**（`echo $XDG_SESSION_TYPE` が `wayland` を返す）、Qt を X11 プラットフォームプラグインに固定してみてください：`QT_QPA_PLATFORM=xcb moleditpy`。これとは別に、`glxinfo | grep "OpenGL version"` が 3.2 未満を報告する場合（ソフトウェアレンダリング（llvmpipe）、仮想マシン、VNC、WSLg でよくあります）は `MESA_GL_VERSION_OVERRIDE=3.2 MESA_GLSL_VERSION_OVERRIDE=150 moleditpy` を試してください。両者は原因が異なる独立したもので、WSLg やソフトウェアレンダリングで Wayland デスクトップを動かす仮想マシンでは両方同時に必要です。この書き方ではその1回の起動にしか適用されないので気軽に試せます。必要なものが分かったら `~/.bashrc` や `.desktop` の `Exec=` 行に書いて恒久化してください。ただし上記のチェックで該当したものだけを設定してください — Mesa の変数は報告バージョンを*固定*するだけで機能は追加しないため、正常なドライバでは逆に機能を落とします。
 - 特定の**高度な 3D 表示スタイルやエフェクト**（PBR、SSAO、EDL、Depth Peeling — 公式の Advanced Rendering/Cube File Viewer Advanced プラグインが追加するもの）でのみクラッシュする場合は、まず組み込みのスタイル（Ball & Stick、CPK、Wireframe、Stick）に切り替えて、問題が基本の VTK パイプラインにあるのかそれらのエフェクトにあるのかを切り分けてください。
 - クラッシュがそもそもグラフィック関連かどうかを確認するには、`QT_QPA_PLATFORM=offscreen` を設定して起動してみてください（下記[Qt platform plugin のエラー](#qt-platform-plugin-のエラーヘッドレスsshまたは-ci)参照）。それで問題なく起動するなら、問題は MoleditPy ではなくディスプレイ/OpenGL の設定に固有のものです — ただしこのモードには表示されるウィンドウがないため、原因の切り分けにしか使えず、通常のデスクトップ利用の回避策にはならない点に注意してください。
 
@@ -63,7 +64,7 @@ MoleditPy の 3D パネルは起動時に直接構築され、基盤となる Op
 | **No Entry Point**（灰） | プラグインファイルに `initialize()`、`run()`、`autorun()` のいずれもない — プラグイン自体の設計上または誤りにより、何も起きていません。 |
 | **Pending**（灰） | このダイアログでインストールされ、まだ読み込まれていません。ダイアログを閉じたとき、または **Reload Plugins** で読み込まれます（5.3.3 以降）。 |
 | **Error (Init): ...** / **Error (Autorun): ...**（赤） | 起動時にプラグインの `initialize()`/`autorun()` が例外を投げました。メッセージはそのセルに表示され、完全なトレースバックはログ（コンソール、または有効化していればログファイル — [ログファイルとデバッグログ](#ログファイルとデバッグログ)参照）に書き込まれます。 |
-| *（表に現れない）* | ファイルが import 自体に失敗するプラグイン（構文エラー、必須のサードパーティパッケージが見つからない、など）は、この表にはまったく現れません — 捕捉されて警告としてログに記録され、静かにスキップされます。プラグインが表示されるはずなのに表示されない場合は、コンソール出力やログファイルで `Failed to load plugin ...` という警告を確認してください。 |
+| **Error (Load): ...**（赤） | プラグインファイルを import できませんでした（構文エラー、サードパーティパッケージの不足、PyQt6 などの未対応の Qt バインディングなど）。メッセージはそのセルに表示され、ログには `Failed to load plugin ...` の警告が残ります。 |
 
 同じダイアログの **Reload Plugins** は、再起動せずにすべてを再スキャン・再実行します — プラグインファイルをその場で修正した後に便利です。
 
@@ -101,7 +102,7 @@ MoleditPy が読み書きできる全形式と、各プラグインが追加す�
 
 ## Linux: 3D 変換と Open Babel
 
-MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.15 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。
+MoleditPy は Open Babel を含みません。3D 変換は RDKit と Direct フォールバックを使います。以前の Linux 環境に `moleditpy-linux` や `openbabel-wheel` が残っている場合は、削除してから `moleditpy` を導入してください（[Linux へのインストール](./Installation-for-Linux-JP)）。
 
 ## 上級者向け/診断
 
@@ -136,14 +137,4 @@ moleditpy
 - [Command-Line Options](./Command-Line-Options-JP) — `--safe`、`MOLEDITPY_HEADLESS`、`QT_QPA_PLATFORM`
 - [Using Plugins](./Using-Plugins-JP) — インストール、削除、セーフモードでの復旧
 - [File Formats and Import/Export](./File-Formats-and-Import-Export-JP) — MoleditPy が読み書きできる全形式
-- [Installation for Linux](./Installation-for-Linux-JP) / [Windows](./Installation-for-Windows-JP) / [macOS](./Installation-for-macOS-JP) / [with Docker](./Installation-with-Docker)
-
-## Qt バインディングの警告
-
-以前の環境に `QT_API=pyqt6` が残っていても、MoleditPy 5 は Qt アダプターの読み込み前に自身のプロセス内で `pyside6` を選択します。PyVista と本体のウィジェットを同じバインディングに揃え、OS 全体の永続的な環境変数は変更しません。古いバインディングへのフォールバック警告が残る場合は、本体を更新してください。
-
-## Ubuntu: xcb ライブラリと描画方式
-
-`libxcb-cursor.so.0` が見つからない場合は、`sudo apt install libxcb-cursor0` で対応ライブラリを導入してください。他の `.so` 名が出る場合は、そのライブラリを提供する OS パッケージも必要です。
-
-Wayland 側で表示できない場合は、その起動だけ `QT_QPA_PLATFORM=xcb moleditpy` を試せます。X11/XWayland と xcb の依存ライブラリは別途必要です。`MESA_GL_VERSION_OVERRIDE` と `MESA_GLSL_VERSION_OVERRIDE` は機能を追加する設定ではなく、標準の起動設定には含めません。
+- [Installation for Linux](./Installation-for-Linux-JP) / [Windows](./Installation-for-Windows-JP) / [macOS](./Installation-for-macOS-JP) / [with Docker](./Installation-with-Docker-JP)

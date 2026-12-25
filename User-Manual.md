@@ -1,8 +1,5 @@
 # MoleditPy user manual
 
-For a first session, follow the [illustrated tutorial](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Your-First-Molecule) and [Quick start](https://github.com/HiroYokoyama/python_molecular_editor/wiki/Quick-Start). Prefer `python -m moleditpy_installer`; `moleditpy-installer` is also supported, but the module form selects the intended Python and avoids console-script PATH problems. Install with the same environment’s `python -m pip`.
-
-
 [Home](./Home) · [Quick start](./Quick-Start) · [Illustrated tutorial](./Your-First-Molecule) · [日本語](./User-Manual-JP)
 
 This is the complete reference for MoleditPy's features, mirroring the structure of the published manual in the main app repository (`manual/manual.md`). It is for anyone using the application, from first launch through advanced 3D editing.
@@ -275,17 +272,17 @@ Available from the **3D Edit** menu when a 3D structure is displayed. Many open 
 
 ![3D Edit menu](https://raw.githubusercontent.com/HiroYokoyama/python_molecular_editor/main/manual/img/3d-edit-menu.png)
 
-### 5.8. Constrained optimization
-
 Geometry dialogs close when Undo, Redo, importing a document, or a calculation replaces the molecule. Reopen the tool to edit the current molecule.
 
-An advanced feature that optimizes the structure (force-field calculation) while holding specific distances, angles, or dihedral angles fixed.
+### 5.8. Constrained optimization
 
-Closing the dialog while optimization is running discards its result without changing the molecule's coordinates. A result is also discarded if the molecule or its geometry changes before completion. Accepted results can be undone. Closing the dialog normally keeps changes made to the constraint list. Closing a running optimization stays responsive; application shutdown completes after the worker exits.
+An advanced feature that optimizes the structure (force-field calculation) while holding specific distances, angles, or dihedral angles fixed.
 
 - **Adding constraints** — select **3D Edit > Constrained Optimization...**, click 2/3/4 atoms in the 3D view (for distance/angle/dihedral), then press **Add Constraint** to record the current value in the table.
 - **Editing and deleting** — double-click (or select + `Enter`) the **Value** column to edit directly; select row(s) and press **Remove Selected** or `Delete`/`Backspace` to remove; selecting a row highlights its atoms in cyan.
 - **Running** — pick the force field (MMFF94s, MMFF94, or UFF; default from **Settings**), then press **Optimize** (or `Enter`) to optimize while preserving all listed constraints.
+
+Closing the dialog while optimization is running discards its result without changing the molecule's coordinates. A result is also discarded if the molecule or its geometry changes before completion. Accepted results can be undone. Closing the dialog normally keeps changes made to the constraint list. Closing a running optimization stays responsive; application shutdown completes after the worker exits.
 
 ![Constrained optimization](https://raw.githubusercontent.com/HiroYokoyama/python_molecular_editor/main/manual/img/constrained-opt.png)
 
@@ -361,7 +358,7 @@ Configure 2D and 3D display settings via **Settings > Settings...**. Click **App
 | Atom font bold / italic / underline | Bold on, italic/underline off |
 | Use bond color for atom labels | Off |
 | Template snapping distance (px) | `14.0` |
-| Atom hit / snap distance (px) (was "Bond snapping distance") | `14.0` |
+| Atom hit / snap distance (px) | `14.0` |
 | Enable atom fusing for templates | On |
 | Template fusing distance (px) | `5.0` |
 
@@ -425,9 +422,12 @@ Controls how **Clean Up 2D** (`Ctrl+J`) regenerates the layout.
 | Setting | Default |
 | --- | --- |
 | Skip chemical validity checks on XYZ import | Off |
+| Always ask molecular charge on XYZ import | Off |
 | Display aromatic rings as Kekulé structures | Off |
 | Display aromatic rings as circles (torus) in 3D | Off |
 | Aromatic torus thickness factor | `0.6` |
+| Save log to file (`~/.moleditpy/moleditpy.log`) | Off |
+| Enable DEBUG level logging | Off |
 
 You can also change atom colors via **Settings > CPK Colors...**, and the default 2D-to-3D conversion / 3D optimization method via **Settings > 3D Conversion** and **Settings > 3D Optimization Settings** (see [5.1](#51-2d-to-3d-conversion) and [5.2](#52-3d-structure-optimization)).
 
@@ -484,39 +484,4 @@ Check the version from **Help > About**, or via `moleditpy --version` on the com
 - [Using Plugins](./Using-Plugins) — installing, managing, and using plugins
 - [Command-Line Options](./Command-Line-Options) — every CLI flag and environment variable
 - [Troubleshooting Common Issues](./Troubleshooting-Common-Issues)
-
-## Illustrated workflow reference
-
-### Example 1: benzene drawing, conversion, measurement, and export
-
-These five images follow the same benzene molecule and correspond to the [illustrated tutorial](./Your-First-Molecule). The distance is 1.087 Å for H–C; the four-atom selection is H–C–C–H.
-
-![2D drawing / 2D 描画](images/tutorial-benzene-2d.png)
-
-![3D conversion / 3D 変換](images/tutorial-benzene-3d.png)
-
-![H–C distance / H–C 距離](images/tutorial-benzene-distance.png)
-
-![H–C–C–H angle and dihedral / 角度と二面角](images/tutorial-benzene-dihedral.png)
-
-![Bottom-right Export 3D / 右下の Export 3D](images/tutorial-benzene-export.png)
-
-### Example 2: constrained ethane
-
-This is a separate example. Prepare ethane using [example 2 in the 3D editing guide](./Tips-for-3D-editing). The image demonstrates a 0° dihedral target, rather than continuing the benzene measurements.
-
-![Ethane dihedral constraint / エタンの二面角拘束](images/constrained-optimization.png)
-
-### Example 3: a chiral molecule
-
-This separate example has a stereocenter bonded to Br, Cl, F, and I. Follow the [stereochemistry guide](./Stereochemistry).
-
-![S configuration / S 配置](images/stereochemistry.png)
-
-### Display and checking settings
-
-These settings apply across molecules.
-
-![3D Scene settings / 3D Scene 設定](images/settings-3d-scene.png)
-
-[Security and plugin trust](./Security-and-Trust)
+- [Security and plugin trust](./Security-and-Trust)

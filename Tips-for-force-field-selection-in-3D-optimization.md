@@ -12,7 +12,6 @@ When you run **Optimize 3D**, you choose a force field to calculate the molecule
 - [Where to choose the force field](#where-to-choose-the-force-field)
 - [Backends and their force fields](#backends-and-their-force-fields)
 - [See also](#see-also)
-- [Illustrated controls](#illustrated-controls)
 
 ## Choose by parameter coverage
 
@@ -42,8 +41,6 @@ The force field/backend selectors live in **Settings > 3D Optimization Settings*
 | **RDKit** (always available) | MMFF94s (default), MMFF94, UFF |
 | **Plugins** | Some installed plugins register their own optimizers, which then appear alongside the built-in force fields in both menus above. |
 
-> MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. It supports Python 3.9–3.15 and uses PySide6-Essentials. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins.
-
 If MMFF94/MMFF94s setup fails because the molecule contains an element the parameterization doesn't cover (most transition metals), MoleditPy automatically falls back to UFF rather than crashing — you'll typically want to just switch to UFF yourself for such molecules going forward.
 
 ## See also
@@ -51,10 +48,3 @@ If MMFF94/MMFF94s setup fails because the molecule contains an element the param
 - [User Manual](./User-Manual#52-3d-structure-optimization) — 3D structure optimization in context
 - [Tips for 3D editing](./Tips-for-3D-editing)
 - [Tips for 2D to 3D conversion](./Tips-for-2D-to-3D-conversion)
-- [Installation for Linux](./Installation-for-Linux) — why GAFF/Ghemical aren't available there
-
-## Illustrated controls
-
-![Constrained Optimization: MMFF94s and dihedral target](images/constrained-optimization.png)
-
-This is a separate ethane (C2H6) example with an H–C–C–H dihedral target of 0°. Force-field choice and geometric restraints are separate settings. Follow [example 2 in the 3D editing guide](./Tips-for-3D-editing) to create and inspect that molecule.
