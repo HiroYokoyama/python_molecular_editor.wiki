@@ -19,7 +19,7 @@ Below, `python` means the interpreter of the intended environment. On macOS/Linu
 
 > **New to Python?** If `python --version` (or `python3 --version`) does not work, set up Python and pip first: **[Installing Python and pip](./Installing-Python-and-pip)**.
 
-MoleditPy supports **Python 3.9–3.15**. The GUI uses PySide6-Essentials: pip selects Qt 6.9 on Python 3.9 and Qt 6.10–6.12 on newer supported interpreters (6.12.1 or later on Python 3.15; 6.12.0 is excluded). The `moleditpy-installer` helper supports only Python 3.9–3.14; on Python 3.15, run `python -m pip install moleditpy` and start the app with `moleditpy`.
+MoleditPy supports **Python 3.9–3.15**. The GUI uses PySide6-Essentials: pip selects Qt 6.9 on Python 3.9 and Qt 6.10–6.12 on newer supported interpreters (6.12.1 or later on Python 3.15; 6.12.0 is excluded).
 
 MoleditPy 5 uses the same `moleditpy` package on Windows, macOS, and Linux. Open Babel is not a core dependency or bundled library. For an existing Linux installation, remove `moleditpy-linux` and `openbabel-wheel` before installing the unified package. Core conversion uses RDKit with Direct fallback; additional optimizer engines require separate plugins.
 

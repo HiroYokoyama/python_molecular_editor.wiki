@@ -17,7 +17,7 @@
 
 Below, `python` means the interpreter of the intended environment. On macOS/Linux outside an activated environment, use `python3` or the environment's explicit Python path. The [Quick start](./Quick-Start) shows the two-line install and setup procedure; a virtual environment is a separate option.
 
-MoleditPy supports **Python 3.9–3.15**. The GUI uses PySide6-Essentials: pip selects Qt 6.9 on Python 3.9 and Qt 6.10–6.12 on newer supported interpreters (6.12.1 or later on Python 3.15; 6.12.0 is excluded). On Intel Macs, use Python 3.9–3.14: RDKit publishes no Intel macOS wheel for Python 3.15. The `moleditpy-installer` helper supports only Python 3.9–3.14; on Python 3.15, run `python -m pip install moleditpy` and start the app with `moleditpy`.
+MoleditPy supports **Python 3.9–3.15**. The GUI uses PySide6-Essentials: pip selects Qt 6.9 on Python 3.9 and Qt 6.10–6.12 on newer supported interpreters (6.12.1 or later on Python 3.15; 6.12.0 is excluded). On Intel Macs, use Python 3.9–3.14: RDKit publishes no Intel macOS wheel for Python 3.15.
 
 > **New to Python?** If `python --version` (or `python3 --version`) does not work, set up Python and pip first: **[Installing Python and pip](./Installing-Python-and-pip)**.
 >

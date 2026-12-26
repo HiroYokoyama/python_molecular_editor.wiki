@@ -5,7 +5,7 @@ MoleditPy 5 は PySide6 を使い、Installer 4.x は全 OS で同じ MoleditPy 
 [ホーム](./Home-JP) · [クイックスタート](./Quick-Start-JP) · [画像付き入門](./Your-First-Molecule-JP) · [English](./Quick-Start)
 
 
-初めて使う場合はこのページから始めてください。**Python 3.9～3.15** と GUI を表示できるデスクトップ環境が必要です。Python がまだない場合は、先に [Python と pip のインストール](./Installing-Python-and-pip-JP) を確認してください。ショートカット作成ツール `moleditpy-installer` が対応するのは Python 3.9–3.14 のみです。Python 3.15 では `python -m pip install moleditpy` でインストールし、`moleditpy` で起動してください。
+初めて使う場合はこのページから始めてください。**Python 3.9～3.15** と GUI を表示できるデスクトップ環境が必要です。Python がまだない場合は、先に [Python と pip のインストール](./Installing-Python-and-pip-JP) を確認してください。
 
 
 

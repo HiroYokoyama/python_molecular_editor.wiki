@@ -60,7 +60,7 @@ MoleditPy は、Python で開発された分子編集アプリケーションで
 
 ## 2. インストールと起動
 
-MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.15 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。 インストーラーヘルパーはショートカットとファイルの関連付けを作成します。ショートカット作成ツール `moleditpy-installer` が対応するのは Python 3.9–3.14 のみです。Python 3.15 では `python -m pip install moleditpy` でインストールし、`moleditpy` で起動してください。
+MoleditPy 5 は Windows・macOS・Linux で同じ `moleditpy` パッケージを使用します。Python 3.9〜3.15 に対応し、GUI は PySide6-Essentials を使用します。Open Babel は本体の依存関係にも同梱ライブラリにも含まれません。既存の Linux 環境では `moleditpy-linux` と `openbabel-wheel` を削除してから統合パッケージを導入してください。本体の変換は RDKit と Direct フォールバックを使い、追加の最適化エンジンは別プラグインで導入します。 インストーラーヘルパーはショートカットとファイルの関連付けを作成します。
 
 
 どの OS でも、次の手順で MoleditPy を導入し、ショートカットを設定できます。

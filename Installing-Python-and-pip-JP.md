@@ -4,12 +4,11 @@
 
 MoleditPy は `pip` でインストールするため、先に Python が使える状態になっている必要があります。このページでは、Windows・macOS・Linux への Python と pip のインストール方法と、その途中でよく起きる問題を説明します。すでに Python が入っている場合は、下の手順でバージョンを確認し、各 OS のインストールページに進んでください。
 
-MoleditPy は **Python 3.9〜3.15** に対応しています。どれでも動作しますが、3.12 や 3.13 などの新しめのバージョンがおすすめです。ショートカット作成ツール `moleditpy-installer` が対応するのは Python 3.9–3.14 のみです。Python 3.15 では `python -m pip install moleditpy` でインストールし、`moleditpy` で起動してください。
+MoleditPy は **Python 3.9〜3.15** に対応しています。どれでも動作しますが、3.12 や 3.13 などの新しめのバージョンがおすすめです。
 
 > **conda を使っている場合:** Anaconda や Miniconda を使っていれば、Python と pip はすでに入っています。[Windows](./Installation-for-Windows-JP) または [macOS](./Installation-for-macOS-JP) のページにある Conda を使う方法に従ってください。
 
 -----
-
 
 ## 目次
 
@@ -114,8 +113,6 @@ MoleditPy をインストールします。
 python -m pip install moleditpy-installer
 python -m moleditpy_installer
 ```
-
-ショートカット作成ツール `moleditpy-installer` が対応するのは Python 3.9–3.14 のみです。Python 3.15 では `python -m pip install moleditpy` でインストールし、`moleditpy` で起動してください。
 
 （macOS と Linux では `python3`。）オプションやアップグレード・アンインストールの方法は、各 OS のページで説明しています。
 
