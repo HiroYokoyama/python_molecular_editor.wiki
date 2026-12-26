@@ -139,7 +139,7 @@ docker build -t moleditpy-app .
 
 コンテナ内の `/data` にプロジェクトを保存すると、例の `moleditpy-data` ボリュームに残ります。`/root/.moleditpy` は設定とプラグイン用です。`--rm` は停止したコンテナを削除しますが、名前付きボリュームを自動削除するものではありません。大切なプロジェクトはホストへコピーしてバックアップしてください。
 
-GUI が表示されない場合は、まず表示接続と OpenGL を確認します。コンテナ化はホストの描画互換性を保証しません。ビルドしたイメージ内のアプリの版は `docker run --rm moleditpy-app moleditpy --version` で確認できます。通常の Dockerfile はパッケージ版を固定しているため、Wiki の最新機能と一致するとは限りません。
+GUI が表示されない場合は、まず表示接続と OpenGL を確認します。コンテナ化はホストの描画互換性を保証しません。ビルドしたイメージ内のアプリの版は `docker run --rm moleditpy-app moleditpy --version` で確認できます。通常の Dockerfile はイメージのビルド時点の最新版 MoleditPy をインストールします（版を固定するのは `pinned-version/` のみ）。そのため、以前にビルドしたイメージは Wiki の最新機能と一致するとは限りません。
 
 ## 関連ページ
 

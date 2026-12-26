@@ -17,7 +17,7 @@
 
 以下の `python` は導入先の Python を指します。macOS/Linux で環境を有効化していない場合は `python3` または環境内の Python を明示します。[クイックスタート](./Quick-Start-JP) に導入・設定の 2 行を掲載しています。仮想環境は任意の選択肢です。
 
-MoleditPy は **Python 3.9〜3.15** に対応します。GUI は PySide6-Essentials を使い、Python 3.9 では Qt 6.9、それ以外では Qt 6.10〜6.12 を pip が自動選択します（Python 3.15 では 6.12.1 以降。6.12.0 は除外）。Intel Mac では Python 3.9〜3.14 を使ってください。RDKit に Intel macOS 向けの Python 3.15 用 wheel がありません。
+MoleditPy は **Python 3.9〜3.15** に対応します。GUI は PySide6-Essentials を使い、Python 3.9 では Qt 6.9、それ以外では Qt 6.10〜6.12 を pip が自動選択します（Python 3.15 では 6.12.1 以降。6.12.0 は除外）。Intel Mac では Python 3.9〜3.14 を使ってください。RDKit に Intel macOS 向けの Python 3.15 用 wheel がありません。ショートカット作成ツール `moleditpy-installer` が対応するのは Python 3.9–3.14 のみです。Python 3.15 では `python -m pip install moleditpy` でインストールし、`moleditpy` で起動してください。
 
 > **Python を使うのが初めての場合:** `python --version`（または `python3 --version`）が動かないときは、先に **[Python と pip のインストール](./Installing-Python-and-pip-JP)** を済ませてください。
 >

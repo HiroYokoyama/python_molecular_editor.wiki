@@ -139,7 +139,7 @@ Follow the instructions for your operating system to launch the container and ru
 
 Save projects under `/data` to retain them in the example’s `moleditpy-data` volume. `/root/.moleditpy` holds settings and plugins. `--rm` removes the stopped container, not named volumes automatically; back up important projects to the host as well.
 
-If the GUI does not appear, check the display connection and OpenGL first. A container does not guarantee host graphics compatibility. Inspect the built app version with `docker run --rm moleditpy-app moleditpy --version`. The Dockerfile pins package versions, so the image may differ from the newest wiki features.
+If the GUI does not appear, check the display connection and OpenGL first. A container does not guarantee host graphics compatibility. Inspect the built app version with `docker run --rm moleditpy-app moleditpy --version`. The default Dockerfile installs the latest MoleditPy release available when the image is built (only `pinned-version/` pins versions), so an older image may differ from the newest wiki features.
 
 ## See also
 

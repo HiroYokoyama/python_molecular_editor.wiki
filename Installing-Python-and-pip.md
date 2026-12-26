@@ -4,7 +4,7 @@
 
 MoleditPy is installed with `pip`, so you need a working Python first. This page covers getting Python and pip onto Windows, macOS and Linux, and the problems people most often hit along the way. If you already have Python, check the version below and go straight to your platform's installation page.
 
-MoleditPy supports **Python 3.9 through 3.15**. Any of them works; a recent version such as 3.12 or 3.13 is a good choice.
+MoleditPy supports **Python 3.9 through 3.15**. Any of them works; a recent version such as 3.12 or 3.13 is a good choice. The `moleditpy-installer` helper supports only Python 3.9–3.14; on Python 3.15, run `python -m pip install moleditpy` and start the app with `moleditpy`.
 
 > **Prefer conda?** If you use Anaconda or Miniconda, you already have Python and pip. Follow the Conda method on the [Windows](./Installation-for-Windows) or [macOS](./Installation-for-macOS) page instead.
 
@@ -114,6 +114,8 @@ Install MoleditPy with:
 python -m pip install moleditpy-installer
 python -m moleditpy_installer
 ```
+
+The `moleditpy-installer` helper supports only Python 3.9–3.14; on Python 3.15, run `python -m pip install moleditpy` and start the app with `moleditpy`.
 
 (`python3` on macOS and Linux.) The platform pages explain the options and how to upgrade and uninstall:
 
